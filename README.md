@@ -4,6 +4,8 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 [Play now on GitHub Pages](https://va3fod.github.io/Science-Math-Adventure/)
 
+More apps by Val: [Val apps hub](https://va3fod.github.io/)
+
 ## Features
 
 - **Adaptive difficulty** that grows as you get answers right
