@@ -220,6 +220,7 @@ nav button .done{font-size:.8em;margin-left:3px}
 .problem-area p.q{font-size:1.3em;margin:6px 0 12px;color:var(--q);font-weight:600}
 .problem-area input, .modal-content input{padding:10px;font-size:18px;border-radius:10px;border:2px solid var(--input-border);margin:5px;background:var(--input-bg);color:var(--text);font-family:inherit}
 .problem-area input{width:160px;text-align:center}
+.problem-area input::placeholder,.modal-content input::placeholder{color:var(--muted);opacity:1}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:8px auto}
 .choices button{background:var(--choice-bg);border:2px solid var(--choice-bd);color:var(--choice-fg);border-radius:12px;padding:10px;font-size:1.05em;font-weight:700;cursor:pointer}
 .choices button.picked{background:var(--choice-picked-bg);border-color:var(--choice-bd)}
@@ -4646,6 +4647,8 @@ window.SMA = {
   debugLoadQuestion: debugLoadQuestion,
   debugSubmit: debugSubmit,
   currentQuestion: currentQuestion,
+  save: save,
+  cancelAutoNext: cancelAutoNext,
   KEY: KEY,
   LIVING: LIVING,
   PLANET_FACTS: PLANET_FACTS,
