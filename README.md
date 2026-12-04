@@ -6,14 +6,18 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
+**V2.5.0** adds three things: answered questions do not come back, every quiz section has Easy / Intermediate / Advanced levels, and a new Geometry section with diagrams.
+
 ## Features
 
-- **Adaptive difficulty** that grows as you get answers right
+- **No repeated questions.** An answered question stays answered on this device, including after the browser is closed
+- **Adaptive levels** on every quiz section: Easy, Intermediate, and Advanced. The current level is shown on the lesson and on each question
+- **Geometry:** 2D shapes, angles, measuring (perimeter, area, and circles), and 3D solids, with inline diagrams
 - **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, shapes, fractions, angles, perimeter, and triangle area
 - **Science and space:** living things, states of matter, magnets, the water cycle, planets, sun/moon/stars, day and night, and a **Moon Phases** lab
 - **Physics labs:** gears, pulleys, levers, gravity, forces, and simple machines
-- **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. *(v2.3.1: lab quiz answers and finished builds now count on the Score / Streak bar. v2.3.3: finished lab levels also fill the overall progress bar.)* Covers gravity, height → speed (energy), momentum, bounce and elasticity, levers, angles in degrees, springs, and chain reactions
-- **Light and Dark themes (v2.4.0):** a sun/moon button in the header switches the whole app, including labs and canvas drawings. On a first visit it follows the device setting; after that it remembers your choice on this device
+- **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. Lab quiz answers and finished builds count on the Score / Streak bar, and finished lab levels fill the overall progress bar. The lab keeps its own 9-level star system and does not use the quiz Easy / Intermediate / Advanced levels
+- **Light and Dark themes:** a sun/moon button in the header switches the whole app, including labs, geometry diagrams, and canvas drawings. On a first visit it follows the device setting; after that it remembers your choice on this device
 - Colours are chosen to stay readable in both themes (WCAG AA contrast)
 - On a phone or tablet, picking a topic or starting a question jumps the view to the lesson or the answer box, so you do not have to scroll to find it
 - Enter a **player name** (saved only in this browser)
@@ -23,13 +27,93 @@ More apps by Val: [Val apps hub](https://va3fod.github.io/)
 - Progress is saved **locally in the browser only** — nothing is uploaded
 - A tiny, anonymous **visit counter** (no cookies, no personal data) is shown in the credit line
 - A small **About** button at the bottom of the page explains the app and how to send an optional Interac e-Transfer tip
+- **Settings → Reset progress** lets a parent or teacher clear answered questions and put every section back to Easy
+
+## How levels move
+
+Each quiz section remembers its own level. A new section starts at Easy.
+
+| From | What happens |
+| --- | --- |
+| Easy | 3 correct answers in a row moves up to Intermediate. Easy never drops |
+| Intermediate | 4 correct answers in a row moves up to Advanced. 2 missed questions in a row moves down to Easy |
+| Advanced | Advanced never rises. 2 missed questions in a row moves down to Intermediate |
+
+These thresholds are the constants `LEVEL_UP_STREAK` (`{1: 3, 2: 4, 3: 0}`) and `LEVEL_DOWN_STREAK` (`{1: 0, 2: 2, 3: 2}`).
+
+A question counts as a **correct** only when it is right on the **first try**. A miss that the player then fixes clears both streaks and counts as neither. A question whose answer is shown counts as one wrong. Number questions and questions with 4 choices allow 2 tries, so the first miss does not count yet. Questions with 2 or 3 choices show the answer after 1 miss, and that counts as the wrong.
+
+Moving up shows: “Wonderful! You moved up to Intermediate. These questions will be a little more challenging.” Moving down shows: “That's okay! You moved to Easy. Extra practice will make you strong.” The badge on the question updates immediately, and the same note is shown once on the next question.
+
+## Questions that do not repeat
+
+Progress is stored in this browser under the key `sciMathAdventureV2`.
+
+- **Math and measuring questions are generated.** Each concrete question has a signature such as `add|3|5`. The level is not part of the signature, so the same sum will not return at Intermediate after it was answered at Easy. Easy addition is 100 questions (1–10 plus 1–10). Easy subtraction is 77 questions. The old Shapes topic has 16 questions and then stops. Generator history keeps the newest 1,200 signatures (`GENERATOR_SEEN_CAP`). Older generator signatures can return after that cap; fixed questions are not dropped
+- **Science, space, physics facts, and a small Geometry bank are fixed lists.** Each item has a stable id. Those lists are at least twice as long as in V2.4.0, and each level of each list has questions. A finished fixed list does not start over
+- When a section and level has nothing left, the page says **“You've answered every question here! No more questions”** and offers another level or another section
+- A player who already had a V2.4.0 “seen” list keeps those questions blocked, so updating the page does not immediately repeat them
+
+### Fixed questions per section and level
+
+Geometry practice is mostly generated (shapes, side lengths, angles, perimeter, area, volume). The counts below are the extra curated facts in that section. Gears and levers also add generated number questions on top of the fixed counts.
+
+| Section | Easy | Intermediate | Advanced | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 2D Shapes (curated) | 4 | 5 | 1 | 10 |
+| Angles (curated) | 3 | 2 | 3 | 8 |
+| Measure (curated) | 2 | 3 | 2 | 7 |
+| 3D Shapes (curated) | 2 | 4 | 4 | 10 |
+| Living Things | 28 | 28 | 28 | 84 |
+| Solid, Liquid, Gas | 36 | 36 | 36 | 108 |
+| Magnets | 26 | 26 | 28 | 80 |
+| Water Cycle | 26 | 26 | 28 | 80 |
+| Planets | 19 | 17 | 18 | 54 |
+| Sun, Moon & Stars | 36 | 36 | 39 | 111 |
+| Day & Night | 28 | 28 | 28 | 84 |
+| Moon Phases | 25 | 25 | 23 | 73 |
+| Gears (facts) | 10 | 10 | 11 | 31 |
+| Pulleys | 27 | 27 | 28 | 82 |
+| Levers (facts) | 9 | 9 | 10 | 28 |
+| Gravity | 26 | 26 | 28 | 80 |
+| Push & Pull | 28 | 28 | 29 | 85 |
+| Simple Machines | 28 | 28 | 29 | 85 |
+
+## Geometry facts used in the questions
+
+Diagrams use the theme colours, so the shapes and labels stay readable in light and dark.
+
+- Triangle side names: equilateral (all sides equal), isosceles (at least two sides equal), scalene (all different). An equilateral triangle is a special isosceles triangle; if all three sides match, the most exact name is equilateral
+- Angles: acute (under 90°), right (90°), obtuse (over 90° and under 180°). The angles in any triangle add up to 180°
+- Perimeter is the distance around. Rectangle area is length × width. Triangle area is (base × height) ÷ 2
+- Circles at the advanced level use π = 3.14. Circumference = 2 × π × radius. Area = π × radius × radius
+- Solids: cube 6 faces, 12 edges, 8 vertices; cuboid the same with rectangle faces; sphere 0 flat faces, 0 edges, 0 vertices; cylinder 3 faces, 2 edges, 0 vertices; cone 2 faces, 1 edge, 1 vertex; square pyramid 5 faces, 8 edges, 5 vertices; triangular pyramid 4 faces, 6 edges, 4 vertices; triangular prism 5 faces, 9 edges, 6 vertices
+- Volume: cube = side × side × side; cuboid = length × width × height; cylinder at the advanced level = π × radius × radius × height
+
+## Reset progress
+
+Settings is in the top row. A parent or teacher types `RESET` (capital or small letters both work) and presses Reset progress.
+
+That clears answered questions, sets every quiz section back to Easy, and clears topic medals and topic progress. It keeps the player name, score, best score, stickers, Chain Reaction Lab stars, sound, and theme.
 
 ## How to use
 
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.4.0, as `Science_Math_Adventure_V2.4.0.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.5.0, as `Science_Math_Adventure_V2.5.0.html`).
+
+## Tests
+
+The page is one classic script, so the tests open it in Chrome and call the game from the page.
+
+```
+npm test
+npm run test:e2e
+npm run test:contrast
+```
+
+`npm test` is 24 unit tests: generators, no-repeat storage, the exhaustion message, level moves in both directions, and geometry answers. `npm run test:e2e` is 6 browser tests, including Geometry and the level badge. `npm run test:contrast` checks welcome, Geometry lessons and diagrams, the level-change notes, the exhaustion message, and Settings in light and dark. This repository did not have an older test suite to keep.
 
 ## Screenshots
 
@@ -40,6 +124,18 @@ Welcome screen on a computer:
 Welcome screen on a phone:
 
 ![Science & Math Adventure welcome screen on a phone](screenshots/phone-welcome.png)
+
+Geometry on a phone, light theme:
+
+![Geometry practice: an isosceles triangle with side labels, Easy level, light theme](screenshots/geometry-light-phone.png)
+
+Geometry on a phone, dark theme:
+
+![Geometry practice: an isosceles triangle with side labels, Easy level, dark theme](screenshots/geometry-dark-phone.png)
+
+Moving up to Intermediate:
+
+![Level-up message after three correct addition answers](screenshots/level-up-phone.png)
 
 Chain Reaction Lab (Grand Machine level, mid-run):
 
