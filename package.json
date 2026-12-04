@@ -1,0 +1,14 @@
+{
+  "name": "science-math-adventure",
+  "private": true,
+  "version": "2.5.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "node --test tests/e2e.test.js",
+    "test:contrast": "node tests/contrast.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1"
+  }
+}
