@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.5.0 · Ages 6–10</title>
+<title>Science &amp; Math Adventure! V2.5.1 · Ages 6–10</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -445,7 +445,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.5.0</p>
+    <p id="about-version" class="about-ver">Version 2.5.1</p>
     <p class="about-lead">A free science and math learning game for kids. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
@@ -507,7 +507,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle">V2.5.0 · Ages 6–10 · Learn, play, and collect stickers!</p>
+    <p class="subtitle">V2.5.1 · Ages 6–10 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
@@ -981,26 +981,6 @@ const LEVER_MC = [
   ['Your arm bending at the elbow works like a…', 'Lever', ['Pulley','Screw','Wedge']],
 ];
 /* ================= SVG VISUALS ================= */
-function angleSVG(deg) {
-  const r = 70, cx = 20, cy = 90, rad = deg * Math.PI / 180;
-  const x2 = cx + r * Math.cos(rad), y2 = cy - r * Math.sin(rad);
-  const ar = 22, ax = cx + ar * Math.cos(rad), ay = cy - ar * Math.sin(rad);
-  const mark = deg === 90
-    ? `<polyline points="${cx},${cy - 14} ${cx + 14},${cy - 14} ${cx + 14},${cy}" class="ghot"/>`
-    : `<path d="M ${cx + ar} ${cy} A ${ar} ${ar} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" class="ghot"/>`;
-  return `<svg class="geo-svg" viewBox="0 0 120 100" width="180" role="img" aria-label="${deg} degree angle"><line x1="${cx}" y1="${cy}" x2="${cx + r + 10}" y2="${cy}" class="ga"/><line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ga"/>${mark}</svg>`;
-}
-function shapeSVG(name) {
-  const s = {
-    circle: '<circle cx="50" cy="50" r="38" class="gf"/>',
-    square: '<rect x="15" y="15" width="70" height="70" class="gf"/>',
-    rectangle: '<rect x="5" y="28" width="90" height="45" class="gf"/>',
-    triangle: '<polygon points="50,12 90,85 10,85" class="gf"/>',
-    pentagon: '<polygon points="50,10 90,40 75,88 25,88 10,40" class="gf"/>',
-    hexagon: '<polygon points="28,12 72,12 94,50 72,88 28,88 6,50" class="gf"/>'
-  }[name];
-  return `<svg class="geo-svg" viewBox="0 0 100 100" width="130" role="img" aria-label="${esc(name)} shape">${s}</svg>`;
-}
 function rectSVG(w, h) {
   const sc = Math.min(140 / w, 80 / h), W = w * sc, H = h * sc, x0 = (200 - W) / 2, y0 = (115 - H) / 2;
   return `<svg class="geo-svg" viewBox="0 0 200 130" width="220" role="img" aria-label="Rectangle ${w} by ${h} centimeters"><rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" class="gf3"/>${'<text x="100" y="' + (y0 + H + 16).toFixed(1) + '" text-anchor="middle" class="gi">' + w + ' cm</text>'}<text x="${(x0 - 6).toFixed(1)}" y="${(y0 + H / 2).toFixed(1)}" text-anchor="end" class="gi">${h} cm</text></svg>`;
@@ -1222,20 +1202,6 @@ function genFactors() {
   const n = got[2], k = got[3];
   return { type:'num', q:`Count by ${n}s: ${n * (k - 1)}, ${n * k}, … what is next?`, a:n * (k + 1), sig:got[0], pool:'gen', level:lvl, hints:[`Add ${n}.`, `${n * k} + ${n}`] };
 }
-function genShapes() {
-  const shapes = [['circle', 0], ['triangle', 3], ['square', 4], ['rectangle', 4], ['pentagon', 5], ['hexagon', 6]];
-  const cap = s => s[0].toUpperCase() + s.slice(1);
-  const opts = [];
-  shapes.forEach(([name]) => opts.push(['shape|name|' + name, 'name', name, 0]));
-  shapes.forEach(([name, sides]) => { if (sides) { opts.push(['shape|sides|' + name, 'sides', name, sides]); opts.push(['shape|corners|' + name, 'corners', name, sides]); } });
-  const got = chooseBuild(opts);
-  if (!got) return null;
-  const name = got[2], sides = got[3];
-  if (got[1] === 'name') return { type:'mc', q:'What shape is this?', a:cap(name), options:mcOptions(cap(name), shapes.map(s => cap(s[0]))), visual:shapeSVG(name), sig:got[0], pool:'gen', level:GEN_LEVEL,
-    hints:['Count the sides!', 'A square has 4 equal sides; a rectangle has 2 long and 2 short.'] };
-  return { type:'num', q:`How many ${got[1]} does a <b>${name}</b> have?`, a:sides, visual:shapeSVG(name), sig:got[0], pool:'gen', level:GEN_LEVEL,
-    hints:[`Touch each ${got[1] === 'sides' ? 'side' : 'corner'} and count.`, 'Shapes with straight sides have the same number of sides and corners.'] };
-}
 function genWordProblem() {
   const names = ['Mia', 'Leo', 'Ava', 'Sam', 'Zoe', 'Max', 'Lily', 'Noah'];
   const lvl = GEN_LEVEL;
@@ -1295,20 +1261,6 @@ function genAddFractions() {
   return { type:'num', q:`${frac(a, d)} + ${frac(b, d)} = ${frac('?', d)}`, a:a + b, sig:got[0], pool:'gen', level:lvl,
     visual:`<div>${fracBar(a, d)}</div><div>${fracBar(b, d, '#86efac')}</div>`,
     hints:['When the bottoms are the same, keep the bottom!', `Just add the tops: ${a} + ${b}.`] };
-}
-function genAngles() {
-  const lvl = GEN_LEVEL;
-  const degs = [];
-  if (lvl === 1) [20, 30, 40, 60, 90, 100, 120, 140, 150, 160].forEach(d => degs.push(d));
-  else if (lvl === 2) { for (let d = 10; d <= 170; d += 10) degs.push(d); }
-  else { for (let d = 5; d <= 175; d += 5) degs.push(d); }
-  const opts = degs.map(deg => ['ang|' + deg, deg]);
-  const got = chooseBuild(opts);
-  if (!got) return null;
-  const deg = got[1];
-  const kind = deg === 90 ? 'Right' : deg < 90 ? 'Acute' : 'Obtuse';
-  return { type:'mc', q:`This angle is ${deg}°. What kind of angle is it?`, a:kind, options:['Acute', 'Right', 'Obtuse'], visual:angleSVG(deg), sig:got[0], pool:'gen', level:lvl,
-    hints:['A right angle is a perfect square corner (90°).', 'Smaller than a corner = acute. Bigger (but less than a straight line) = obtuse.'] };
 }
 function genPerimeter() {
   const lvl = GEN_LEVEL;
@@ -2457,7 +2409,33 @@ function shapesForLevel(lvl) {
   if (lvl === 2) return SHAPE_2D.filter(s => s.id !== 'ellipse');
   return SHAPE_2D;
 }
+/* ----- Old Math "Shapes" questions (moved to Geometry in V2.5.1) -----
+   Each old question maps to the matching 2D Shapes signature (g2|name|x, g2|sides|x, g2|corners|x),
+   so an old answered shape question counts as answered here. Offered at every level, as before. */
+const LEGACY_SHAPES = [['circle', 0], ['triangle', 3], ['square', 4], ['rectangle', 4], ['pentagon', 5], ['hexagon', 6]];
+function legacyShapeOptions() {
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  const names = LEGACY_SHAPES.map(x => cap(x[0]));
+  const opts = [];
+  LEGACY_SHAPES.forEach(([name, sides]) => {
+    const sig = 'g2|name|' + name;
+    opts.push([sig, () => mcPack('What shape is this?', cap(name), names, sig, shapeDiagram(name), ['Count the sides!', 'A square has 4 equal sides; a rectangle has 2 long and 2 short.'], 0)]);
+    if (sides) ['sides', 'corners'].forEach(kind => {
+      const sg = 'g2|' + kind + '|' + name;
+      opts.push([sg, () => qPack('num', `How many ${kind} does a <b>${name}</b> have?`, sides, { sig: sg, visual: shapeDiagram(name), hints: [`Touch each ${kind === 'sides' ? 'side' : 'corner'} and count.`, 'Shapes with straight sides have the same number of sides and corners.'] })]);
+    });
+  });
+  return opts;
+}
 function makeGeo2d() {
+  const opts = geo2dOptions();
+  /* V2.5.1: the old Math 'Shapes' questions live here too. Same concept = same signature, so nothing repeats. */
+  const have = Object.create(null);
+  opts.forEach(o => { have[o[0]] = 1; });
+  legacyShapeOptions().forEach(o => { if (!have[o[0]]) opts.push(o); });
+  return pickFresh(opts);
+}
+function geo2dOptions() {
   const lvl = GEN_LEVEL;
   const opts = [];
   shapesForLevel(lvl).forEach(s => {
@@ -2493,15 +2471,16 @@ function makeGeo2d() {
       opts.push([sig, () => mcPack(`How many lines of symmetry does a ${name} have?`, ans, shuffle(choices.filter(c => c !== ans)).slice(0, 3).concat([ans]), sig, null, ['A line of symmetry folds the shape into two matching halves.', 'A circle has more lines of symmetry than we can count.'])]);
     });
   }
-  return pickFresh(opts);
+  return opts;
 }
 function makeGeoAngles() {
   const lvl = GEN_LEVEL;
   const opts = [];
   const degs = [];
-  if (lvl === 1) [30, 45, 60, 90, 120, 135, 150].forEach(d => degs.push(d));
-  else if (lvl === 2) { for (let d = 20; d <= 160; d += 10) degs.push(d); }
-  else { for (let d = 15; d <= 165; d += 5) degs.push(d); }
+  /* V2.5.1: union of the old Math Angles sizes and the Geometry Angles sizes. */
+  if (lvl === 1) [20, 30, 40, 45, 60, 90, 100, 120, 135, 140, 150, 160].forEach(d => degs.push(d));
+  else if (lvl === 2) { for (let d = 10; d <= 170; d += 10) degs.push(d); }
+  else { for (let d = 5; d <= 175; d += 5) degs.push(d); }
   degs.forEach(deg => {
     const kind = angleKind(deg);
     const sig = 'ga|kind|' + deg;
@@ -2738,14 +2717,12 @@ const TOPICS = [
   {id:'division', cat:'math', name:'➗ Sharing', gen:genDivision, learn:`<h3>➗ Division (Fair Sharing)</h3><p>Dividing means sharing into <b>equal groups</b>.</p><div class="example">12 ÷ 3 = 4 → 12 cookies shared by 3 friends = 4 each 🍪</div><p>Tip: use times tables backwards! 3 × 4 = 12, so 12 ÷ 3 = 4.</p>`},
   {id:'factorsMultiples', cat:'math', name:'🧩 Multiples', gen:genFactors, learn:`<h3>🧩 Factors & Multiples</h3><p><b>Multiples</b> are the numbers you say when you skip count: multiples of 3 are 3, 6, 9, 12…</p><p><b>Factors</b> split a number into equal groups with none left over. 2 is a factor of 8 because 8 = 2 + 2 + 2 + 2.</p>`},
   {id:'wordProblems', cat:'math', name:'📖 Word Problems', gen:genWordProblem, learn:`<h3>📖 Word Problems</h3><p>Look for clue words!</p><ul><li><b>more, in all, together</b> → add ➕</li><li><b>left, gave away</b> → subtract ➖</li><li><b>each bag has, groups of</b> → multiply ✖️</li><li><b>share equally</b> → divide ➗</li></ul>`},
-  {id:'shapes', cat:'math', name:'🔷 Shapes', gen:genShapes, learn:`<h3>🔷 Shapes</h3><ul><li>⚪ Circle: round, no corners</li><li>🔺 Triangle: 3 sides, 3 corners</li><li>🟥 Square: 4 equal sides</li><li>▭ Rectangle: 4 sides, 2 long + 2 short</li><li>Pentagon: 5 sides · Hexagon: 6 sides (like a honeycomb 🐝)</li></ul>`},
   {id:'equivalentFractions', cat:'math', name:'🍕 Same Fractions', gen:genEqFractions, learn:`<h3>🍕 Equivalent Fractions</h3><p>Different fractions can show the <b>same amount</b>!</p><div class="example">${frac(1,2)} = ${frac(2,4)} — half a pizza is the same as 2 out of 4 slices.</div><p>Multiply the top and the bottom by the <b>same</b> number.</p>`},
   {id:'addFractions', cat:'math', name:'🍰 Add Fractions', gen:genAddFractions, learn:`<h3>🍰 Adding Fractions (same bottom)</h3><p>If the bottoms match, <b>keep the bottom</b> and <b>add the tops</b>.</p><div class="example">${frac(1,5)} + ${frac(2,5)} = ${frac(3,5)}</div>`},
-  {id:'angles', cat:'math', name:'📐 Angles', gen:genAngles, learn:`<h3>📐 Angles</h3><ul><li><b>Right</b> angle = 90°, a square corner (like a book corner)</li><li><b>Acute</b> = smaller than a right angle (a-CUTE little angle!)</li><li><b>Obtuse</b> = bigger than a right angle, but less than a straight line</li></ul><div class="visual">${angleSVG(40)}${angleSVG(90)}${angleSVG(140)}</div>`},
-  {id:'perimeter', cat:'math', name:'📏 Perimeter', gen:genPerimeter, learn:`<h3>📏 Perimeter</h3><p>Perimeter is the distance <b>all the way around</b> a shape. Add every side!</p><div class="example">A rectangle 5 cm by 3 cm: 5 + 3 + 5 + 3 = 16 cm</div>`},
-  {id:'triangleArea', cat:'math', name:'🔺 Triangle Area', gen:genTriangleArea, learn:`<h3>🔺 Triangle Area (bonus!)</h3><p>A triangle is <b>half</b> of a rectangle! Area = (base × height) ÷ 2.</p><div class="example">Base 6, height 4: 6 × 4 = 24, half of 24 is 12 square cm.</div>`},
   {id:'geo2d', cat:'geometry', name:'🔷 2D Shapes', gen:genGeo2d, learn:geoLearn('2d')},
   {id:'geoAngles', cat:'geometry', name:'📐 Angles', gen:genGeoAngles, learn:geoLearn('ang')},
+  {id:'perimeter', cat:'geometry', name:'📏 Perimeter', gen:genPerimeter, learn:`<h3>📏 Perimeter</h3><p>Perimeter is the distance <b>all the way around</b> a shape. Add every side!</p><div class="example">A rectangle 5 cm by 3 cm: 5 + 3 + 5 + 3 = 16 cm</div>`},
+  {id:'triangleArea', cat:'geometry', name:'🔺 Triangle Area', gen:genTriangleArea, learn:`<h3>🔺 Triangle Area (bonus!)</h3><p>A triangle is <b>half</b> of a rectangle! Area = (base × height) ÷ 2.</p><div class="example">Base 6, height 4: 6 × 4 = 24, half of 24 is 12 square cm.</div>`},
   {id:'geoMeasure', cat:'geometry', name:'📏 Measure', gen:genGeoMeasure, learn:geoLearn('meas')},
   {id:'geo3d', cat:'geometry', name:'🧊 3D Shapes', gen:genGeo3d, learn:geoLearn('3d')},
   {id:'livingThings', cat:'science', name:'🌱 Living Things', gen:genLiving, learn:`<h3>🌱 Living Things</h3><p>Living things <b>grow</b>, need <b>food/energy</b>, <b>water</b> and <b>air</b>, and make new living things.</p><ul><li>🌻 Plants need sunlight, water, air and (usually) soil. They make their own food using sunlight!</li><li>🐶 Animals eat food, drink water and breathe air.</li><li>🪨 Rocks are NOT living — they don't grow or eat.</li></ul>`},
@@ -3398,9 +3375,9 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.5.1';
 const DEV_EMAIL = 'aschiuta@gmail.com';
-const SCHEMA_V = 3;
+const SCHEMA_V = 4;
 const toInt = x => { const n = Math.floor(Number(x)); return Number.isFinite(n) && n > 0 ? n : 0; };
 let storageOK = true;
 function readStore(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; return null; } }
@@ -3447,8 +3424,70 @@ function normalizeState(s) {
   s.soundOn = s.soundOn !== false;
   s.lab = normalizeLab(s.lab);
   s.theme = normalizeTheme(s.theme) || normalizeTheme(typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-theme')) || preferredTheme();
+  migrateMergedTopics(s);
   s.v = SCHEMA_V;
   return s;
+}
+/* ================= V2.5.1 TOPIC MERGES (localStorage migration) =================
+   Math "Angles" (id angles) is now part of Geometry "Angles" (geoAngles).
+   Math "Shapes" (id shapes) is now part of Geometry "2D Shapes" (geo2d).
+   Perimeter and Triangle Area moved to Geometry with the same ids, so they need no migration.
+   Runs on every load and is idempotent: the old keys are merged into the new ones and then removed.
+   - answered question hashes: old generator signatures are re-keyed to the signature of the same
+     question in the merged topic (ang|40 -> ga|kind|40, shape|sides|hexagon -> g2|sides|hexagon), lists are unioned
+   - level (difficulty): the HIGHER of the two; its streak counters come with it (equal levels keep the larger counters)
+   - progress counts: the larger of the two; medals: either medal keeps the merged medal
+   - cycles and seenLegacy: unioned / larger value */
+const TOPIC_MERGES = Object.freeze({ angles: 'geoAngles', shapes: 'geo2d' });
+function legacySigMap() {
+  const m = {};
+  for (let d = 5; d <= 175; d += 5) m[sigHash('ang|' + d)] = sigHash('ga|kind|' + d);
+  LEGACY_SHAPES.forEach(([name, sides]) => {
+    m[sigHash('shape|name|' + name)] = sigHash('g2|name|' + name);
+    if (sides) { m[sigHash('shape|sides|' + name)] = sigHash('g2|sides|' + name); m[sigHash('shape|corners|' + name)] = sigHash('g2|corners|' + name); }
+  });
+  return m;
+}
+function migrateMergedTopics(s) {
+  const map = legacySigMap();
+  const uniq = arr => { const seen = Object.create(null), out = []; arr.forEach(x => { if (!seen[x]) { seen[x] = 1; out.push(x); } }); return out; };
+  Object.keys(TOPIC_MERGES).forEach(oldId => {
+    const nu = TOPIC_MERGES[oldId];
+    const ob = s.answered && s.answered[oldId];
+    if (ob) {
+      const nb = s.answered[nu] || (s.answered[nu] = { ids: [], gen: [] });
+      nb.gen = uniq(ob.gen.map(h => map[h] || h).concat(nb.gen)).slice(-GENERATOR_SEEN_CAP);
+      nb.ids = uniq(ob.ids.map(h => map[h] || h).concat(nb.ids)).slice(-FIXED_SEEN_CAP);
+      delete s.answered[oldId];
+    }
+    if (s.seenLegacy && s.seenLegacy[oldId]) {
+      s.seenLegacy[nu] = uniq((s.seenLegacy[oldId] || []).concat(s.seenLegacy[nu] || [])).slice(-SEEN_CAP_MAX);
+      delete s.seenLegacy[oldId];
+    }
+    if (s.cycles && oldId in s.cycles) {
+      const a = Number(s.cycles[oldId]), b = Number(s.cycles[nu]);
+      if (Number.isFinite(a) && (!Number.isFinite(b) || a > b)) s.cycles[nu] = s.cycles[oldId];
+      delete s.cycles[oldId];
+    }
+    if (s.progress && oldId in s.progress) {
+      s.progress[nu] = Math.max(s.progress[oldId] || 0, s.progress[nu] || 0);
+      delete s.progress[oldId];
+    }
+    if (s.medals && s.medals.indexOf(oldId) >= 0) {
+      s.medals = s.medals.filter(x => x !== oldId);
+      if (s.medals.indexOf(nu) < 0) s.medals.push(nu);
+    }
+    const hasLvl = (oldId in s.difficulty) || (oldId in s.diffStreak) || (oldId in s.diffWrong);
+    if (hasLvl) {
+      const lo = s.difficulty[oldId] || 1, ln = s.difficulty[nu] || 1;
+      const pickC = (obj) => { const a = obj[oldId] || 0, b = obj[nu] || 0; return lo > ln ? a : ln > lo ? b : Math.max(a, b); };
+      const streak = pickC(s.diffStreak), wrong = pickC(s.diffWrong);
+      s.difficulty[nu] = Math.max(lo, ln);
+      if (streak) s.diffStreak[nu] = streak; else delete s.diffStreak[nu];
+      if (wrong) s.diffWrong[nu] = wrong; else delete s.diffWrong[nu];
+      delete s.difficulty[oldId]; delete s.diffStreak[oldId]; delete s.diffWrong[oldId];
+    }
+  });
 }
 function loadState() {
   let s = {};
@@ -4627,11 +4666,9 @@ window.SMA = {
   genMultiplication: genMultiplication,
   genDivision: genDivision,
   genFactors: genFactors,
-  genShapes: genShapes,
   genWordProblem: genWordProblem,
   genEqFractions: genEqFractions,
   genAddFractions: genAddFractions,
-  genAngles: genAngles,
   genPerimeter: genPerimeter,
   genTriangleArea: genTriangleArea,
   genGeo2d: genGeo2d,
@@ -4650,6 +4687,13 @@ window.SMA = {
   save: save,
   cancelAutoNext: cancelAutoNext,
   KEY: KEY,
+  SCHEMA_V: SCHEMA_V,
+  TOPIC_MERGES: TOPIC_MERGES,
+  CATS: CATS,
+  normalizeState: normalizeState,
+  migrateMergedTopics: migrateMergedTopics,
+  legacySigMap: legacySigMap,
+  legacyShapeOptions: legacyShapeOptions,
   LIVING: LIVING,
   PLANET_FACTS: PLANET_FACTS,
   SKY_FACTS: SKY_FACTS,

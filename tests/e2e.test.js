@@ -14,11 +14,10 @@ let browser, page;
 function saveShot(name) {
   return async () => {
     fs.mkdirSync(shotDir, { recursive: true });
-    fs.mkdirSync(artifactDir, { recursive: true });
+    try { fs.mkdirSync(artifactDir, { recursive: true }); } catch (e) { /* optional */ }
     const repoPath = path.join(shotDir, name);
-    const artPath = path.join(artifactDir, name);
     await page.screenshot({ path: repoPath, fullPage: false });
-    fs.copyFileSync(repoPath, artPath);
+    try { fs.copyFileSync(repoPath, path.join(artifactDir, name)); } catch (e) { /* artifacts dir is optional */ }
   };
 }
 
@@ -78,7 +77,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Geometry/);
-    assert.match(await page.textContent('header'), /V2\.5\.0/);
+    assert.match(await page.textContent('header'), /V2\.5\.1/);
     await page.click('button[data-topic="geo2d"]');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -134,18 +133,18 @@ describe('end to end', { concurrency: 1 }, () => {
     await saveShot('level-up-phone.png')();
   });
 
-  test('an exhausted shapes pool shows the friendly message', async () => {
+  test('an exhausted 2D Shapes pool shows the friendly message', async () => {
     await page.evaluate(() => {
       SMA.freshTestState();
       SMA.state.playerName = 'Alex';
-      SMA.state.difficulty.shapes = 1;
-      for (let i = 0; i < 30; i++) {
-        const q = SMA.generateUnique('shapes', SMA.TOPIC_MAP.shapes.gen);
+      SMA.state.difficulty.geo2d = 1;
+      for (let i = 0; i < 3000; i++) {
+        const q = SMA.generateUnique('geo2d', SMA.TOPIC_MAP.geo2d.gen);
         if (!q || q.exhausted) break;
-        SMA.commitQuestion('shapes', q);
+        SMA.commitQuestion('geo2d', q);
       }
     });
-    await page.click('button[data-topic="shapes"]');
+    await page.click('button[data-topic="geo2d"]');
     await page.click('#go-practice');
     await page.waitForSelector('.exhausted h3');
     assert.equal(await page.textContent('.exhausted h3'), "You've answered every question here! No more questions");
@@ -153,6 +152,82 @@ describe('end to end', { concurrency: 1 }, () => {
     assert.match(await page.textContent('#exhaust-sections'), /Pick another section/);
     await page.click('#exhaust-sections');
     await page.waitForFunction(() => /Welcome/.test(document.getElementById('app-content').textContent));
+  });
+
+  test('menu: Math and Geometry sections list the right topics (phone width)', async () => {
+    await start();
+    const groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
+      title: g.querySelector('h4').textContent.trim(),
+      topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.textContent.replace('✅', '').trim())
+    })));
+    const math = groups.find(g => /Math/.test(g.title));
+    const geo = groups.find(g => /Geometry/.test(g.title));
+    assert.deepEqual(math.topics, ['🔢 Counting', '🐊 Compare', '➕ Addition', '➖ Subtraction', '🏠 Place Value', '✖️ Times Tables', '➗ Sharing', '🧩 Multiples', '📖 Word Problems', '🍕 Same Fractions', '🍰 Add Fractions']);
+    assert.deepEqual(geo.topics, ['🔷 2D Shapes', '📐 Angles', '📏 Perimeter', '🔺 Triangle Area', '📏 Measure', '🧊 3D Shapes']);
+    assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
+    await page.locator('#topic-nav').scrollIntoViewIfNeeded();
+    await saveShot('menu-math-geometry-phone.png')();
+    await page.click('button[data-topic="perimeter"]');
+    await page.click('#go-practice');
+    await page.waitForSelector('.problem-area');
+  });
+
+  test('an older save with Angles and Shapes history migrates when the page loads', async () => {
+    await start();
+    const info = await page.evaluate(() => {
+      const h = SMA.sigHash;
+      const old = {
+        v: 3, playerName: 'Alex', score: 25, best: 25, theme: 'light', soundOn: true,
+        progress: { angles: 5, shapes: 2 }, medals: ['angles'],
+        difficulty: { angles: 3, geoAngles: 2, shapes: 2 }, diffStreak: { geoAngles: 1 }, diffWrong: {},
+        answered: {
+          angles: { ids: [], gen: [h('ang|40'), h('ang|165')] },
+          shapes: { ids: [], gen: [h('shape|sides|hexagon')] }
+        }
+      };
+      localStorage.setItem(SMA.KEY, JSON.stringify(old));
+      return { ang40: h('ga|kind|40'), hex: h('g2|sides|hexagon') };
+    });
+    await page.reload();
+    await page.waitForFunction(() => window.SMA && SMA.state);
+    const got = await page.evaluate(() => ({
+      name: SMA.state.playerName,
+      score: SMA.state.score,
+      level: SMA.getLevel('geoAngles'),
+      ang: SMA.state.answered.geoAngles && SMA.state.answered.geoAngles.gen,
+      shapes: SMA.state.answered.geo2d && SMA.state.answered.geo2d.gen,
+      oldKeys: ['angles', 'shapes'].filter(k => SMA.state.answered[k] || SMA.state.progress[k] || SMA.state.difficulty[k]),
+      medals: SMA.state.medals,
+      progress: SMA.state.progress,
+      buttons: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic)
+    }));
+    assert.equal(got.name, 'Alex');
+    assert.equal(got.score, 25);
+    assert.equal(got.level, 3);
+    assert.ok(got.ang.includes(info.ang40));
+    assert.ok(got.shapes.includes(info.hex));
+    assert.deepEqual(got.oldKeys, []);
+    assert.deepEqual(got.medals, ['geoAngles']);
+    assert.equal(got.progress.geoAngles, 5);
+    assert.equal(got.progress.geo2d, 2);
+    assert.equal(got.buttons.includes('angles') || got.buttons.includes('shapes'), false);
+    assert.ok(got.buttons.includes('geoAngles') && got.buttons.includes('geo2d'));
+  });
+
+  test('Smart Mix still serves questions across the topics', async () => {
+    await start();
+    await page.click('#smart-mix-btn');
+    const tags = new Set();
+    for (let i = 0; i < 60; i++) {
+      await page.waitForSelector('.problem-area .topic-tag');
+      tags.add((await page.textContent('.problem-area .topic-tag')).split('·')[1].trim());
+      await answerCurrent();
+      await page.click('#next-problem');
+    }
+    const joined = [...tags].join(' | ');
+    assert.ok(tags.size >= 8, 'Smart Mix variety: ' + joined);
+    const known = await page.evaluate(() => SMA.TOPICS.map(t => t.name));
+    [...tags].forEach(t => assert.ok(known.includes(t), 'unknown topic tag ' + t));
   });
 
   test('settings reset asks for RESET and then clears the level', async () => {
@@ -187,7 +262,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.5\.0/);
+    assert.match(text, /Version 2\.5\.1/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

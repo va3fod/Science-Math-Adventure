@@ -6,14 +6,14 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**V2.5.0** adds three things: answered questions do not come back, every quiz section has Easy / Intermediate / Advanced levels, and a new Geometry section with diagrams.
+**V2.5.1** moves every geometry topic out of Math and into Geometry (details below). **V2.5.0** added three things: answered questions do not come back, every quiz section has Easy / Intermediate / Advanced levels, and a new Geometry section with diagrams.
 
 ## Features
 
 - **No repeated questions.** An answered question stays answered on this device, including after the browser is closed
 - **Adaptive levels** on every quiz section: Easy, Intermediate, and Advanced. The current level is shown on the lesson and on each question
-- **Geometry:** 2D shapes, angles, measuring (perimeter, area, and circles), and 3D solids, with inline diagrams
-- **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, shapes, fractions, angles, perimeter, and triangle area
+- **Geometry:** 2D Shapes, Angles, Perimeter, Triangle Area, Measure (perimeter, area, and circles), and 3D Shapes, with inline diagrams
+- **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, and fractions (same fractions and adding fractions)
 - **Science and space:** living things, states of matter, magnets, the water cycle, planets, sun/moon/stars, day and night, and a **Moon Phases** lab
 - **Physics labs:** gears, pulleys, levers, gravity, forces, and simple machines
 - **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. Lab quiz answers and finished builds count on the Score / Streak bar, and finished lab levels fill the overall progress bar. The lab keeps its own 9-level star system and does not use the quiz Easy / Intermediate / Advanced levels
@@ -79,6 +79,15 @@ Geometry practice is mostly generated (shapes, side lengths, angles, perimeter, 
 | Push & Pull | 28 | 28 | 29 | 85 |
 | Simple Machines | 28 | 28 | 29 | 85 |
 
+## What moved in V2.5.1
+
+Shapes, Angles, Perimeter, and Triangle Area are geometry, so they now live in the Geometry section. Nothing was dropped.
+
+- **Angles:** the old Math Angles and the Geometry Angles are one topic. It keeps every angle size from both (Easy now also has 20°, 40°, 100°, 140°, 160° from the old Math topic, plus 45° and 135° from Geometry), the triangle questions, and the curated facts
+- **2D Shapes:** the old Math Shapes (name, sides, and corners of a circle, triangle, square, rectangle, pentagon, and hexagon) joined 2D Shapes. A question that was the same in both is kept once, so it is not asked twice
+- **Perimeter** and **Triangle Area** moved over as their own topics with all their questions
+- **Saved progress carries over.** When the page loads it merges the old history into the new topics, once, on this device. Answered questions stay answered. For the two merged topics the level is the higher of the two old levels, and its in-progress streak comes with it. Completion counts use the larger of the two, and a medal on either old topic becomes the merged topic's medal. Name, score, stickers, theme, and sound are untouched
+
 ## Geometry facts used in the questions
 
 Diagrams use the theme colours, so the shapes and labels stay readable in light and dark.
@@ -101,7 +110,7 @@ That clears answered questions, sets every quiz section back to Easy, and clears
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.5.0, as `Science_Math_Adventure_V2.5.0.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.5.1, as `Science_Math_Adventure_V2.5.1.html`).
 
 ## Tests
 
@@ -113,7 +122,7 @@ npm run test:e2e
 npm run test:contrast
 ```
 
-`npm test` is 24 unit tests: generators, no-repeat storage, the exhaustion message, level moves in both directions, and geometry answers. `npm run test:e2e` is 6 browser tests, including Geometry and the level badge. `npm run test:contrast` checks welcome, Geometry lessons and diagrams, the level-change notes, the exhaustion message, and Settings in light and dark. This repository did not have an older test suite to keep.
+`npm test` is 32 unit tests: generators, no-repeat storage, the exhaustion message, level moves in both directions, and geometry answers. `npm run test:e2e` is 9 browser tests, including Geometry and the level badge. `npm run test:contrast` checks welcome, Geometry lessons and diagrams, the level-change notes, the exhaustion message, and Settings in light and dark. This repository did not have an older test suite to keep.
 
 ## Screenshots
 
@@ -136,6 +145,10 @@ Geometry on a phone, dark theme:
 Moving up to Intermediate:
 
 ![Level-up message after three correct addition answers](screenshots/level-up-phone.png)
+
+Math and Geometry menu on a phone (V2.5.1):
+
+![The topic menu on a phone: Math with 11 topics and Geometry with 2D Shapes, Angles, Perimeter, Triangle Area, Measure, and 3D Shapes](screenshots/menu-math-geometry-phone.png)
 
 Chain Reaction Lab (Grand Machine level, mid-run):
 

@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.5.0', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.5.0', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.5.0', async () => {
+  test('version label is 2.5.1', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.5\.0/);
-    assert.match(html, /V2\.5\.0 · Ages 6–10/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.5\.1/);
+    assert.match(html, /V2\.5\.1 · Ages 6–10/);
     assert.doesNotMatch(html, /APP_VERSION = '2\.4\.0'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.5.0');
+    assert.equal(version, '2.5.1');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -282,18 +282,18 @@ describe('Science & Math Adventure V2.5.0', { concurrency: 1 }, () => {
     assert.equal(got.stop, 77);
   });
 
-  test('the shapes topic exhausts and shows the no-more-questions message', async () => {
+  test('the merged 2D Shapes topic exhausts and shows the no-more-questions message', async () => {
     const got = await page.evaluate(() => {
       SMA.freshTestState();
-      SMA.state.difficulty.shapes = 1;
+      SMA.state.difficulty.geo2d = 1;
       let n = 0;
-      for (let i = 0; i < 40; i++) {
-        const q = SMA.generateUnique('shapes', SMA.TOPIC_MAP.shapes.gen);
+      for (let i = 0; i < 3000; i++) {
+        const q = SMA.generateUnique('geo2d', SMA.TOPIC_MAP.geo2d.gen);
         if (!q || q.exhausted) break;
         n++;
-        SMA.commitQuestion('shapes', q);
+        SMA.commitQuestion('geo2d', q);
       }
-      SMA.showExhausted('shapes');
+      SMA.showExhausted('geo2d');
       return {
         n,
         title: document.querySelector('.exhausted h3').textContent,
@@ -301,7 +301,8 @@ describe('Science & Math Adventure V2.5.0', { concurrency: 1 }, () => {
         note: document.querySelector('.exhausted p').textContent
       };
     });
-    assert.equal(got.n, 16);
+    assert.ok(got.n > 16, 'pool is bigger than the old 16-question Shapes pool: ' + got.n);
+    assert.ok(got.n < 3000);
     assert.equal(got.title, "You've answered every question here! No more questions");
     assert.ok(got.levels.some(t => t.includes('Intermediate')));
     assert.ok(got.levels.some(t => t.includes('Advanced')));
@@ -530,5 +531,225 @@ describe('Science & Math Adventure V2.5.0', { concurrency: 1 }, () => {
     assert.equal(got.progress, 0);
     assert.equal(got.medals, 0);
     assert.equal(got.answered, 0);
+  });
+
+  /* ===== V2.5.1: Geometry merge ===== */
+  const EXPECTED_MATH = ['counting', 'compare', 'basicAddition', 'basicSubtraction', 'placeValue', 'multiplication', 'division', 'factorsMultiples', 'wordProblems', 'equivalentFractions', 'addFractions'];
+  const EXPECTED_GEOMETRY = ['geo2d', 'geoAngles', 'perimeter', 'triangleArea', 'geoMeasure', 'geo3d'];
+
+  test('menu structure: Math keeps its own topics, Geometry has the moved ones', async () => {
+    const got = await page.evaluate(() => ({
+      math: SMA.TOPICS.filter(t => t.cat === 'math').map(t => t.id),
+      geometry: SMA.TOPICS.filter(t => t.cat === 'geometry').map(t => t.id),
+      geometryNames: SMA.TOPICS.filter(t => t.cat === 'geometry').map(t => t.name),
+      all: SMA.TOPICS.map(t => t.id),
+      cats: SMA.CATS.map(c => c[0])
+    }));
+    assert.deepEqual(got.math, EXPECTED_MATH);
+    assert.deepEqual(got.geometry, EXPECTED_GEOMETRY);
+    assert.equal(got.geometryNames.filter(n => /Angles/.test(n)).length, 1);
+    assert.equal(got.all.includes('angles'), false);
+    assert.equal(got.all.includes('shapes'), false);
+    assert.equal(new Set(got.all).size, got.all.length);
+    assert.equal(got.cats[0], 'math');
+    assert.equal(got.cats[1], 'geometry');
+  });
+
+  const COLLECT = (topic, level) => {
+    SMA.freshTestState();
+    SMA.state.difficulty[topic] = level;
+    const rows = [];
+    for (let i = 0; i < 3000; i++) {
+      const q = SMA.generateUnique(topic, SMA.TOPIC_MAP[topic].gen);
+      if (!q || q.exhausted) break;
+      rows.push({ sig: q.sig, key: [q.q, String(q.a), q.visual || ''].join('|') });
+      SMA.commitQuestion(topic, q);
+    }
+    return rows;
+  };
+
+  test('merged Angles pool contains every old Math angle size and every old Geometry angle question', async () => {
+    const res = await page.evaluate(COLLECT_SRC => {
+      const collect = eval('(' + COLLECT_SRC + ')');
+      const out = {};
+      [1, 2, 3].forEach(l => { out[l] = collect('geoAngles', l).map(r => r.sig); });
+      return out;
+    }, COLLECT.toString());
+    const range = (a, b, st) => { const r = []; for (let d = a; d <= b; d += st) r.push(d); return r; };
+    const oldMath = { 1: [20, 30, 40, 60, 90, 100, 120, 140, 150, 160], 2: range(10, 170, 10), 3: range(5, 175, 5) };
+    const oldGeo = { 1: [30, 45, 60, 90, 120, 135, 150], 2: range(20, 160, 10), 3: range(15, 165, 5) };
+    [1, 2, 3].forEach(l => {
+      const sigs = new Set(res[l]);
+      oldMath[l].forEach(d => assert.ok(sigs.has('ga|kind|' + d), 'math angle ' + d + ' at level ' + l));
+      oldGeo[l].forEach(d => assert.ok(sigs.has('ga|kind|' + d), 'geometry angle ' + d + ' at level ' + l));
+      assert.equal(sigs.size, res[l].length, 'no repeated signature at level ' + l);
+      assert.ok(res[l].some(s => s.startsWith('ga|third|')), 'triangle third-angle questions at level ' + l);
+      assert.ok(res[l].some(s => s.startsWith('id:geoang-')), 'fixed Geometry angle questions at level ' + l);
+    });
+    assert.ok(res[1].includes('ga|right|90'));
+    assert.ok(res[1].includes('ga|sum|180'));
+  });
+
+  test('merged 2D Shapes pool contains every old Math shape question and the Geometry ones', async () => {
+    const res = await page.evaluate(COLLECT_SRC => {
+      const collect = eval('(' + COLLECT_SRC + ')');
+      const out = {};
+      [1, 2, 3].forEach(l => { out[l] = collect('geo2d', l); });
+      return out;
+    }, COLLECT.toString());
+    const oldShapes = [['circle', 0], ['triangle', 3], ['square', 4], ['rectangle', 4], ['pentagon', 5], ['hexagon', 6]];
+    [1, 2, 3].forEach(l => {
+      const sigs = new Set(res[l].map(r => r.sig));
+      oldShapes.forEach(([n, sides]) => {
+        assert.ok(sigs.has('g2|name|' + n), 'name ' + n + ' level ' + l);
+        if (sides) { assert.ok(sigs.has('g2|sides|' + n), 'sides ' + n + ' level ' + l); assert.ok(sigs.has('g2|corners|' + n), 'corners ' + n + ' level ' + l); }
+      });
+      assert.ok([...sigs].some(s => s.startsWith('g2|diam|')), 'radius and diameter at level ' + l);
+      assert.ok([...sigs].some(s => s.startsWith('id:geo2d-')), 'fixed 2D questions at level ' + l);
+      assert.equal(sigs.size, res[l].length, 'no repeated signature');
+      const keys = res[l].map(r => r.key);
+      assert.equal(new Set(keys).size, keys.length, 'no two identical questions at level ' + l);
+    });
+  });
+
+  test('moved Perimeter and Triangle Area keep their full pools', async () => {
+    const got = await page.evaluate(COLLECT_SRC => {
+      const collect = eval('(' + COLLECT_SRC + ')');
+      return { per: [1, 2, 3].map(l => collect('perimeter', l).length), tri: [1, 2, 3].map(l => collect('triangleArea', l).length) };
+    }, COLLECT.toString());
+    // sizes of the 2.5.0 generators: easy 7x6, intermediate 11x9 minus easy block, advanced 19x15 minus intermediate block
+    assert.equal(got.per[0], 7 * 6);
+    assert.equal(got.per[1], 11 * 9 - 7 * 6);
+    assert.equal(got.per[2], 19 * 15 - 11 * 9);
+    assert.equal(got.tri[0], 4 * 5);
+    assert.equal(got.tri[1], 6 * 9 - 4 * 5);
+    assert.equal(got.tri[2], 10 * 14 - 6 * 9);
+  });
+
+  const oldState = () => ({
+    v: 3, playerName: 'Alex', score: 40, best: 40, theme: 'dark', soundOn: false,
+    progress: { angles: 3, shapes: 5, geoAngles: 1, perimeter: 2 },
+    medals: ['shapes', 'basicAddition'],
+    difficulty: { angles: 2, geoAngles: 3, shapes: 3, geo2d: 2, perimeter: 2 },
+    diffStreak: { angles: 1, geoAngles: 2, shapes: 4, geo2d: 1 },
+    diffWrong: { angles: 1, shapes: 1, geo2d: 1 },
+    cycles: { angles: 2, shapes: 1 },
+    answered: {
+      angles: { ids: [], gen: ['ang|40', 'ang|90', 'ang|165'].map(x => 'H:' + x) },
+      shapes: { ids: [], gen: ['shape|name|pentagon', 'shape|sides|hexagon', 'shape|corners|triangle'].map(x => 'H:' + x) },
+      geoAngles: { ids: ['H:id:geoang-001'], gen: ['H:ga|kind|60', 'H:ga|kind|40'] },
+      geo2d: { ids: [], gen: ['H:g2|name|pentagon', 'H:g2|diam|3'] },
+      perimeter: { ids: [], gen: ['H:per|3|4'] }
+    },
+    seenLegacy: { angles: ['aaa', 'bbb'], geoAngles: ['bbb', 'ccc'] }
+  });
+  const hashify = `(o => { const h = x => SMA.sigHash(x.slice(2)); Object.keys(o.answered).forEach(k => { o.answered[k].ids = o.answered[k].ids.map(h); o.answered[k].gen = o.answered[k].gen.map(h); }); return o; })`;
+
+  test('migration merges old Angles and Shapes history into the Geometry topics', async () => {
+    const got = await page.evaluate(({ raw, hashSrc }) => {
+      const m = SMA.normalizeState(eval(hashSrc)(JSON.parse(raw)));
+      const h = SMA.sigHash;
+      return {
+        keys: Object.keys(m.answered).sort(),
+        angGen: m.answered.geoAngles.gen,
+        angIds: m.answered.geoAngles.ids,
+        shGen: m.answered.geo2d.gen,
+        expectAng: ['ga|kind|40', 'ga|kind|60', 'ga|kind|90', 'ga|kind|165'].map(h),
+        expectSh: ['g2|name|pentagon', 'g2|sides|hexagon', 'g2|corners|triangle', 'g2|diam|3'].map(h),
+        idsExpect: h('id:geoang-001'),
+        perGen: m.answered.perimeter.gen,
+        perExpect: [h('per|3|4')],
+        difficulty: m.difficulty, diffStreak: m.diffStreak, diffWrong: m.diffWrong,
+        progress: m.progress, medals: m.medals, cycles: m.cycles, legacy: m.seenLegacy,
+        name: m.playerName, score: m.score, theme: m.theme, sound: m.soundOn, v: m.v
+      };
+    }, { raw: JSON.stringify(oldState()), hashSrc: hashify });
+    assert.deepEqual(got.keys, ['geo2d', 'geoAngles', 'perimeter']);
+    assert.equal(new Set(got.angGen).size, got.angGen.length);
+    got.expectAng.forEach(x => assert.ok(got.angGen.includes(x)));
+    assert.equal(got.angGen.length, 4);
+    assert.deepEqual(got.angIds, [got.idsExpect]);
+    got.expectSh.forEach(x => assert.ok(got.shGen.includes(x)));
+    assert.equal(got.shGen.length, 4, 'the old pentagon-name hash and the new one are the same question, so it is stored once');
+    assert.deepEqual(got.perGen, got.perExpect);
+    // merged level = the higher of the two, and its streak counters come with it
+    assert.equal(got.difficulty.geoAngles, 3);
+    assert.equal(got.difficulty.geo2d, 3);
+    assert.equal(got.difficulty.perimeter, 2);
+    assert.equal(got.diffStreak.geoAngles, 2);
+    assert.equal(got.diffWrong.geoAngles, undefined);
+    assert.equal(got.diffStreak.geo2d, 4);
+    assert.equal(got.diffWrong.geo2d, 1);
+    ['angles', 'shapes'].forEach(k => {
+      assert.equal(k in got.difficulty, false);
+      assert.equal(k in got.diffStreak, false);
+      assert.equal(k in got.diffWrong, false);
+      assert.equal(k in got.progress, false);
+      assert.equal(k in got.cycles, false);
+      assert.equal(got.medals.includes(k), false);
+    });
+    assert.equal(got.progress.geoAngles, 3);
+    assert.equal(got.progress.geo2d, 5);
+    assert.equal(got.progress.perimeter, 2);
+    assert.deepEqual(got.medals.sort(), ['basicAddition', 'geo2d']);
+    assert.equal(got.cycles.geoAngles, 2);
+    assert.deepEqual(got.legacy.geoAngles.sort(), ['aaa', 'bbb', 'ccc']);
+    assert.equal(got.name, 'Alex');
+    assert.equal(got.score, 40);
+    assert.equal(got.theme, 'dark');
+    assert.equal(got.sound, false);
+    assert.equal(got.v, 4);
+  });
+
+  test('migration is idempotent and a lower old level never lowers the merged level', async () => {
+    const got = await page.evaluate(({ raw, hashSrc }) => {
+      const once = SMA.normalizeState(eval(hashSrc)(JSON.parse(raw)));
+      const twice = SMA.normalizeState(JSON.parse(JSON.stringify(once)));
+      const low = eval(hashSrc)(JSON.parse(raw));
+      low.difficulty = { angles: 1, geoAngles: 2, shapes: 2, geo2d: 1 };
+      low.diffStreak = { angles: 2, geoAngles: 1 };
+      const m = SMA.normalizeState(low);
+      return { same: JSON.stringify(once) === JSON.stringify(twice), lvl: m.difficulty, streak: m.diffStreak };
+    }, { raw: JSON.stringify(oldState()), hashSrc: hashify });
+    assert.equal(got.same, true);
+    assert.equal(got.lvl.geoAngles, 2);
+    assert.equal(got.lvl.geo2d, 2);
+    assert.equal(got.streak.geoAngles, 1);
+  });
+
+  test('an old answered angle or shape question is not asked again after migration', async () => {
+    const got = await page.evaluate(({ raw, hashSrc }) => {
+      const m = SMA.normalizeState(eval(hashSrc)(JSON.parse(raw)));
+      SMA.freshTestState();
+      Object.assign(SMA.state, { answered: m.answered, difficulty: { geoAngles: 1, geo2d: 1 } });
+      const seen = { ang: [], shapes: [] };
+      for (let i = 0; i < 3000; i++) {
+        const q = SMA.generateUnique('geoAngles', SMA.TOPIC_MAP.geoAngles.gen);
+        if (!q || q.exhausted) break;
+        seen.ang.push(q.sig);
+        SMA.commitQuestion('geoAngles', q);
+      }
+      for (let i = 0; i < 3000; i++) {
+        const q = SMA.generateUnique('geo2d', SMA.TOPIC_MAP.geo2d.gen);
+        if (!q || q.exhausted) break;
+        seen.shapes.push(q.sig);
+        SMA.commitQuestion('geo2d', q);
+      }
+      return seen;
+    }, { raw: JSON.stringify(oldState()), hashSrc: hashify });
+    ['ga|kind|40', 'ga|kind|60', 'ga|kind|90'].forEach(sig => assert.equal(got.ang.includes(sig), false, sig));
+    ['g2|name|pentagon', 'g2|sides|hexagon', 'g2|corners|triangle', 'g2|diam|3'].forEach(sig => assert.equal(got.shapes.includes(sig), false, sig));
+    assert.equal(got.ang.includes('id:geoang-001'), false);
+    assert.ok(got.ang.length > 10 && got.shapes.length > 10);
+  });
+
+  test('Smart Mix draws from the merged Geometry topics and never from the removed ids', async () => {
+    const got = await page.evaluate(() => ({
+      ids: SMA.TOPICS.map(t => t.id),
+      gens: SMA.TOPICS.every(t => typeof t.gen === 'function')
+    }));
+    assert.equal(got.gens, true);
+    assert.ok(got.ids.includes('geo2d') && got.ids.includes('geoAngles') && got.ids.includes('perimeter') && got.ids.includes('triangleArea'));
+    assert.equal(got.ids.includes('shapes') || got.ids.includes('angles'), false);
   });
 });

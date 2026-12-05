@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.1
+
+- Shapes, Angles, Perimeter, and Triangle Area moved from Math to Geometry. Math now has 11 topics. Geometry has 2D Shapes, Angles, Perimeter, Triangle Area, Measure, and 3D Shapes
+- The two Angles topics are one Geometry Angles topic with the angle sizes and questions from both. Math Shapes is merged into 2D Shapes. Questions that were the same in both are kept once
+- Saved progress migrates on load (schema 4): answered questions carry over, the merged level is the higher of the two, the larger completion count and any medal are kept
+- Tests: 32 unit, 9 browser, and the contrast audit (0 violations). New tests cover the menu structure, merged pools, and the migration
+- Version label is V2.5.1
+
 ## 2.5.0
 
 - Answered questions are remembered for each player on this device and are not asked again. Math questions are generated from signatures. Fixed fact lists are at least twice as long as in 2.4.0 and do not recycle. A finished list says “You've answered every question here! No more questions”
