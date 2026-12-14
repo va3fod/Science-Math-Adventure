@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.1', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.2', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.1', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.1', async () => {
+  test('version label is 2.6.2', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.1/);
-    assert.match(html, /V2\.6\.1 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.0'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.2/);
+    assert.match(html, /V2\.6\.2 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.1'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.1');
+    assert.equal(version, '2.6.2');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.1', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.1');
+    assert.equal(got.version, '2.6.2');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -803,6 +803,43 @@ describe('Science & Math Adventure V2.6.1', { concurrency: 1 }, () => {
     assert.ok(got.navYoung.includes('counting') && !got.navYoung.includes('decimalsPercent'));
     assert.ok(got.navOlder.includes('decimalsPercent') && !got.navOlder.includes('counting'));
     assert.notDeepEqual(got.navYoung, got.navOlder);
+  });
+
+  test('header age chip toggles Young ↔ Big and rebuilds the section menu', async () => {
+    const got = await page.evaluate(() => {
+      SMA.freshTestState();
+      SMA.state.playerName = 'Alex';
+      SMA.state.ageBand = 'younger';
+      SMA.state.onboarded = true;
+      SMA.setAgeBand('younger');
+      SMA.showWelcome();
+      const before = [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic);
+      const chip = document.getElementById('age-chip');
+      chip.click();
+      const mid = {
+        band: SMA.state.ageBand,
+        chip: chip.textContent,
+        nav: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic),
+        welcomeHasOlder: /Big Explorer/.test(document.getElementById('app-content').textContent),
+        welcomeChecked: !!(document.querySelector('input[name="welcome-age-band"][value="older"]:checked'))
+      };
+      chip.click();
+      const after = {
+        band: SMA.state.ageBand,
+        nav: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic)
+      };
+      return { before, mid, after, chipIsButton: chip.tagName === 'BUTTON' };
+    });
+    assert.equal(got.chipIsButton, true);
+    assert.ok(got.before.includes('counting'));
+    assert.equal(got.before.includes('decimalsPercent'), false);
+    assert.equal(got.mid.band, 'older');
+    assert.match(got.mid.chip, /Big/);
+    assert.ok(got.mid.nav.includes('decimalsPercent'));
+    assert.equal(got.mid.nav.includes('counting'), false);
+    assert.equal(got.mid.welcomeChecked, true);
+    assert.equal(got.after.band, 'younger');
+    assert.ok(got.after.nav.includes('counting'));
   });
 
   test('decimals & percent answers match signatures for ages 9–12 content', async () => {

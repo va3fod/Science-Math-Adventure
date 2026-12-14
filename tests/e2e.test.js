@@ -85,7 +85,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Choose your adventure|Young Explorer/);
-    assert.match(await page.textContent('header'), /V2\.6\.1/);
+    assert.match(await page.textContent('header'), /V2\.6\.2/);
     await page.click('button[data-topic="geo2d"]');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -180,7 +180,15 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.locator('#topic-nav').scrollIntoViewIfNeeded();
     await saveShot('menu-math-geometry-phone.png')();
 
-    // Switch to Big Explorer on the welcome page — menu lineup must change.
+    // Header age badge toggles Young ↔ Big without Settings.
+    await page.click('#age-chip');
+    await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="decimalsPercent"]'));
+    assert.match(await page.textContent('#age-chip'), /Big/);
+    await page.click('#age-chip');
+    await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="counting"]'));
+    assert.match(await page.textContent('#age-chip'), /Young/);
+
+    // Welcome-page toggle still works and changes the section menu.
     await page.click('input[name="welcome-age-band"][value="older"]');
     await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="decimalsPercent"]'));
     groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
@@ -294,7 +302,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.1/);
+    assert.match(text, /Version 2\.6\.2/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

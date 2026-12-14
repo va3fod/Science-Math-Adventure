@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.2
+
+- Header age badge next to the player greeting is **clickable** — tap to toggle Young Explorer ↔ Big Explorer (rebuilds the section menu). No Settings needed
+- Welcome-page age toggle still works the same way
+- Version label is V2.6.2
+
 ## 2.6.1
 
 - Age band is a clear toggle on the **welcome** page (Young Explorer 6–8 vs Big Explorer 9–12)

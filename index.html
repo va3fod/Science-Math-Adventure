@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.6.1 · Ages 6–12</title>
+<title>Science &amp; Math Adventure! V2.6.2 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -411,7 +411,10 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .age-pick input{margin-top:4px;accent-color:var(--btn-practice)}
 .age-pick .age-title{display:block;font-weight:800}
 .age-pick .age-desc{display:block;font-size:.82em;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
-.age-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.75em;font-weight:800;background:var(--chip-bg);color:var(--chip-fg);border:1px solid var(--chip-bd);vertical-align:middle}
+.age-chip{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:6px 12px;border-radius:999px;font-size:.8em;font-weight:800;background:var(--chip-bg);color:var(--chip-fg);border:2px solid var(--chip-bd);vertical-align:middle;cursor:pointer;min-height:44px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+#player-hi button.age-chip{color:var(--chip-fg);text-decoration:none;font-size:.8em;margin-left:6px}
+.age-chip:hover,.age-chip:focus-visible{filter:brightness(1.06);border-color:var(--btn-practice)}
+.age-chip .age-chip-hint{font-size:.72em;font-weight:700;opacity:.85;margin-left:2px}
 .onboard{text-align:left}
 .onboard-steps{display:grid;gap:10px;margin:12px 0}
 .onboard-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
@@ -493,7 +496,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.6.1</p>
+    <p id="about-version" class="about-ver">Version 2.6.2</p>
     <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
@@ -579,14 +582,14 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle" id="app-subtitle">V2.6.1 · Ages 6–12 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.6.2 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
     </div>
     <p id="visit-count" class="visit-count" hidden></p>
   </header>
-  <div id="player-hi"><span id="player-hi-text"></span><span id="age-chip" class="age-chip" hidden></span><button id="change-name-btn" type="button">Change name</button><div id="daily-streak" class="daily-streak" hidden></div></div>
+  <div id="player-hi"><span id="player-hi-text"></span><button type="button" id="age-chip" class="age-chip" hidden aria-label="Switch age adventure">Young · 6–8</button><button id="change-name-btn" type="button">Change name</button><div id="daily-streak" class="daily-streak" hidden></div></div>
   <div class="top-actions">
     <button id="smart-mix-btn">🎲 Smart Mix Quiz</button>
     <button id="lab-btn">🧪 Chain Reaction Lab</button>
@@ -3599,7 +3602,7 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.6.2';
 const DEV_EMAIL = 'aschiuta@gmail.com';
 const SCHEMA_V = 5;
 /* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/space/physics). */
@@ -3669,10 +3672,21 @@ function renderDailyStreak() {
 function renderAgeChip() {
   const chip = $('age-chip');
   if (!chip) return;
-  const b = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  const band = normalizeAgeBand(state.ageBand);
+  const b = AGE_BANDS[band];
+  const other = AGE_BANDS[band === 'older' ? 'younger' : 'older'];
   chip.hidden = false;
-  chip.textContent = b.short;
-  chip.title = b.label + ' (ages about ' + b.ages + ')';
+  chip.innerHTML = esc(b.short) + '<span class="age-chip-hint" aria-hidden="true">⇄</span>';
+  chip.title = 'Tap to switch to ' + other.label + ' (' + other.ages + '). Changes the section menu.';
+  chip.setAttribute('aria-label', b.label + ', ages about ' + b.ages + '. Tap to switch to ' + other.label);
+  chip.setAttribute('aria-pressed', band === 'older' ? 'true' : 'false');
+  chip.dataset.band = band;
+}
+function toggleAgeBand() {
+  const next = isOlderBand() ? 'younger' : 'older';
+  sfx('tap');
+  setAgeBand(next);
+  toast(AGE_BANDS[next].label + ': new sections unlocked!');
 }
 function updateSubtitle() {
   const el = $('app-subtitle');
@@ -4669,7 +4683,7 @@ function showWelcome() {
   const suggestions = suggestTopics().map(t => `<button type="button" data-suggest="${t.id}">${t.name}</button>`).join('');
   $('app-content').innerHTML = `<div class="learn-section"><h3>👋 Welcome, ${escHtml(state.playerName || 'Explorer')}!</h3>
   ${ageToggleHtml('welcome-age-band')}
-  <p class="age-now">You are on the <b>${esc(band.label)}</b> adventure (ages about ${esc(band.ages)}). The topic buttons above show <b>${nSections} sections</b> for this band. Answered questions do not come back.</p>
+  <p class="age-now">You are on the <b>${esc(band.label)}</b> adventure (ages about ${esc(band.ages)}). The topic buttons above show <b>${nSections} sections</b> for this band. Tap the age badge next to your name anytime to switch. Answered questions do not come back.</p>
   <p class="daily-streak" style="margin:8px 0">${toInt(state.dailyStreak) ? ('📅 Daily streak: ' + toInt(state.dailyStreak) + ' day' + (toInt(state.dailyStreak) === 1 ? '' : 's')) : '📅 Play today to start a daily streak!'}</p>
   <p><b>Try one of these next:</b></p>
   <div class="welcome-suggest">${suggestions}</div>
@@ -5149,6 +5163,7 @@ function initializeApp() {
   applyTheme(state.theme, false);
   if ($('theme-btn')) $('theme-btn').onclick = toggleTheme;
   $('change-name-btn').onclick = openNameModal;
+  if ($('age-chip')) $('age-chip').onclick = toggleAgeBand;
   $('name-start').onclick = submitName;
   $('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
   bindAbout();
@@ -5301,6 +5316,7 @@ window.SMA = {
   AGE_BANDS: AGE_BANDS,
   normalizeAgeBand: normalizeAgeBand,
   setAgeBand: setAgeBand,
+  toggleAgeBand: toggleAgeBand,
   isOlderBand: isOlderBand,
   topicInBand: topicInBand,
   topicsForBand: topicsForBand,
