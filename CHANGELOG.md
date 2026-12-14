@@ -1,10 +1,13 @@
 # Changelog
 
-## 2.6.5
+## 2.6.5 (release)
+
+Shipped sticky-bar removal so the victory cat stays fully visible.
 
 - Removed the sticky bottom age/score bar — it duplicated the header badge and footer score UI and covered the victory-cat animation
 - Header age badge (Young ↔ Big) and Score / Streak footer stay as the single source of truth
 - Toast returns to the top of the screen; phone layout no longer reserves bottom padding for a dock
+- Keeps V2.6.4 phone polish (accordion section menu, compact short-landscape header, kid-facing type ≥12px) without the bottom dock
 - Version label is V2.6.5 · single-file build `Science_Math_Adventure_V2.6.5.html`
 
 ## 2.6.4 (release)
