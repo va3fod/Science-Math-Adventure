@@ -54,6 +54,21 @@ async function settle() {
   }, null, { timeout: 6000 });
 }
 
+async function openTopic(id) {
+  await page.evaluate(tid => {
+    const btn = document.querySelector(`#topic-nav button[data-topic="${tid}"]`);
+    if (!btn) throw new Error('missing topic ' + tid);
+    const details = btn.closest('details');
+    if (details) details.open = true;
+  }, id);
+  await page.locator(`#topic-nav button[data-topic="${id}"]`).click();
+}
+
+async function setTheme(theme) {
+  await page.evaluate(t => { SMA.applyTheme(t, true); }, theme);
+  await page.waitForFunction(t => document.documentElement.getAttribute('data-theme') === t, theme);
+}
+
 async function answerCurrent() {
   await page.evaluate(() => {
     const q = SMA.currentQuestion();
@@ -88,8 +103,8 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Choose your adventure|Young Explorer/);
-    assert.match(await page.textContent('header'), /V2\.6\.3/);
-    await page.click('button[data-topic="geo2d"]');
+    assert.match(await page.textContent('header'), /V2\.6\.4/);
+    await openTopic('geo2d');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
     assert.match(await page.textContent('#app-content'), /Triangle|Radius|symmetry|Pentagon/i);
@@ -105,8 +120,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await settle();
     await page.locator('.geo-svg').scrollIntoViewIfNeeded();
     await saveShot('geometry-light-phone.png')();
-    await page.click('#theme-btn');
-    await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'dark');
+    await setTheme('dark');
     await settle();
     await page.locator('.geo-svg').scrollIntoViewIfNeeded();
     await saveShot('geometry-dark-phone.png')();
@@ -116,17 +130,14 @@ describe('end to end', { concurrency: 1 }, () => {
 
   test('three correct answers show the level-up message and badge', async () => {
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    if (theme !== 'light') {
-      await page.click('#theme-btn');
-      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light');
-    }
+    if (theme !== 'light') await setTheme('light');
     await page.evaluate(() => {
       SMA.freshTestState();
       SMA.state.playerName = 'Alex';
       SMA.state.difficulty.basicAddition = 1;
       SMA.save();
     });
-    await page.click('button[data-topic="basicAddition"]');
+    await openTopic('basicAddition');
     await page.click('#go-practice');
     for (let i = 0; i < 3; i++) {
       await page.waitForSelector('#answer-input');
@@ -155,7 +166,7 @@ describe('end to end', { concurrency: 1 }, () => {
         SMA.commitQuestion('geo2d', q);
       }
     });
-    await page.click('button[data-topic="geo2d"]');
+    await openTopic('geo2d');
     await page.click('#go-practice');
     await page.waitForSelector('.exhausted h3');
     assert.equal(await page.textContent('.exhausted h3'), "You've answered every question here! No more questions");
@@ -174,7 +185,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const navBox = await page.locator('#topic-nav').boundingBox();
     assert.ok(chooserBox && navBox && chooserBox.y < navBox.y, 'age tiles must appear above sections');
     let groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
-      title: g.querySelector('h4').textContent.trim(),
+      title: (g.querySelector('.nav-sum') || g.querySelector('h4')).textContent.trim(),
       topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
     })));
     let math = groups.find(g => /Math/.test(g.title));
@@ -200,7 +211,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="decimalsPercent"]'));
     assert.equal(await page.getAttribute('#band-chooser .band-tile[data-band="older"]', 'aria-pressed'), 'true');
     groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
-      title: g.querySelector('h4').textContent.trim(),
+      title: (g.querySelector('.nav-sum') || g.querySelector('h4')).textContent.trim(),
       topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
     })));
     math = groups.find(g => /Math/.test(g.title));
@@ -211,7 +222,7 @@ describe('end to end', { concurrency: 1 }, () => {
     assert.ok(geo.topics.includes('geoAngles') && geo.topics.includes('geo3d'));
     assert.ok(science.topics.includes('electricity'));
     assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
-    await page.click('button[data-topic="perimeter"]');
+    await openTopic('perimeter');
     await page.click('#go-practice');
     await page.waitForSelector('.problem-area');
   });
@@ -310,7 +321,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.3/);
+    assert.match(text, /Version 2\.6\.4/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');
