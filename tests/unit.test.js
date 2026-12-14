@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.4', async () => {
+  test('version label is 2.6.5', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.4/);
-    assert.match(html, /V2\.6\.4 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.3'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.5/);
+    assert.match(html, /V2\.6\.5 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.4'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.4');
+    assert.equal(version, '2.6.5');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.4');
+    assert.equal(got.version, '2.6.5');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -805,8 +805,11 @@ describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
     assert.notDeepEqual(got.navYoung, got.navOlder);
   });
 
-  test('sticky age bar and accordion nav help phone play', async () => {
+  test('no sticky bottom bar; accordion nav and header age chip still work on phone', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    assert.doesNotMatch(html, /id="sticky-age"/);
+    assert.doesNotMatch(html, /age-chip-sticky/);
     const got = await page.evaluate(() => {
       SMA.freshTestState();
       SMA.state.playerName = 'Alex';
@@ -815,30 +818,40 @@ describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
       SMA.setAgeBand('older');
       SMA.showWelcome();
       const sticky = document.getElementById('sticky-age');
-      const chip = document.getElementById('age-chip-sticky');
+      const headerChip = document.getElementById('age-chip');
       const groups = [...document.querySelectorAll('#topic-nav details.nav-group')];
       const openCount = groups.filter(g => g.open).length;
       const labInNav = !!document.querySelector('#topic-nav button[data-lab]');
-      chip.click();
+      const cat = document.getElementById('cat-icon');
+      const catZ = cat ? parseInt(getComputedStyle(cat).zIndex, 10) || 0 : 0;
+      const bodyPadBottom = getComputedStyle(document.body).paddingBottom;
+      headerChip.click();
       return {
-        stickyOn: sticky && sticky.classList.contains('is-on') && !sticky.hidden,
-        chipVisible: chip && !chip.hidden,
+        stickyPresent: !!sticky,
+        headerChipVisible: headerChip && !headerChip.hidden,
         bandAfter: SMA.state.ageBand,
         openCount,
         groupCount: groups.length,
         labInNav,
         tileDescPx: parseFloat(getComputedStyle(document.querySelector('.band-tile-desc')).fontSize),
-        shelfSpacing: getComputedStyle(document.getElementById('badge-shelf')).letterSpacing
+        shelfSpacing: getComputedStyle(document.getElementById('badge-shelf')).letterSpacing,
+        catBottom: cat ? getComputedStyle(cat).bottom : null,
+        catZ,
+        bodyPadBottom
       };
     });
-    assert.equal(got.stickyOn, true);
-    assert.equal(got.chipVisible, true);
+    assert.equal(got.stickyPresent, false);
+    assert.equal(got.headerChipVisible, true);
     assert.equal(got.bandAfter, 'younger');
     assert.equal(got.labInNav, false);
     assert.ok(got.groupCount >= 4);
     assert.equal(got.openCount, 1);
     assert.ok(got.tileDescPx >= 12, 'tile desc font ' + got.tileDescPx);
     assert.equal(got.shelfSpacing === 'normal' || got.shelfSpacing === '0px', true);
+    assert.equal(got.catBottom, '30px');
+    assert.ok(got.catZ >= 1000);
+    // Base body padding is ~10px; the old sticky dock reserved ~64px — that must stay gone.
+    assert.ok(parseFloat(got.bodyPadBottom) <= 16, 'unexpected bottom padding ' + got.bodyPadBottom);
   });
 
   test('showWelcome scrolls age tiles back into view after onboarding', async () => {

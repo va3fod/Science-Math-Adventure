@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.6.4 · Ages 6–12</title>
+<title>Science &amp; Math Adventure! V2.6.5 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -291,7 +291,7 @@ footer{margin-top:10px;font-size:1em;color:var(--muted);text-align:center}
 #fx-layer{position:fixed;inset:0;pointer-events:none;z-index:1500;overflow:hidden}
 .fx{position:absolute;font-size:28px;will-change:transform,opacity;animation:fly 1.4s ease-out forwards}
 @keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.2);opacity:0}}
-#toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 18px;border-radius:20px;font-weight:800;z-index:2500;display:none;box-shadow:0 6px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center;pointer-events:none}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 18px;border-radius:20px;font-weight:800;z-index:2500;display:none;box-shadow:0 6px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center;pointer-events:none}
 #fireworks-message-overlay{position:fixed;inset:0;display:none;justify-content:center;align-items:center;z-index:2000;flex-direction:column;text-align:center;padding:16px}
 #fireworks-message-overlay p{color:#fff;font-size:1.8em;font-weight:800;text-shadow:2px 2px 4px #000;padding:15px;background:rgba(0,0,0,.5);border-radius:15px}
 #fireworks-message-overlay button{padding:12px 22px;font-size:1.15em;margin-top:20px;background:var(--btn-next);color:#fff;border:none;border-radius:12px;cursor:pointer;font-weight:700}
@@ -323,7 +323,7 @@ footer{margin-top:10px;font-size:1em;color:var(--muted);text-align:center}
   #name-modal .age-pick-tiles label{min-height:64px;padding:8px 8px}
   #name-modal #name-start{margin:6px 5px 0;padding:10px 18px}
   /* Compact chrome so age tiles + menu fit short landscape phones */
-  body{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  body{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
   .container{padding:8px 12px;margin:2px 0;border-radius:14px}
   header h1{font-size:1.15em;margin:0;gap:4px}
   .subtitle{font-size:12px;margin:0 0 2px}
@@ -453,10 +453,6 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 #player-hi button.age-chip{color:var(--chip-fg);text-decoration:none;font-size:.85em;margin-left:6px}
 .age-chip:hover,.age-chip:focus-visible{filter:brightness(1.06);border-color:var(--btn-practice)}
 .age-chip .age-chip-hint{font-size:12px;font-weight:700;opacity:.9;margin-left:2px}
-.sticky-age{display:none}
-.sticky-age.is-on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2200;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:2px solid var(--border-strong);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
-.sticky-age .age-chip{margin-left:0;flex:0 0 auto}
-.sticky-age-stats{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;font-weight:800;font-size:13px;color:var(--heading);line-height:1.2}
 #settings-btn,#about-btn{min-width:44px;min-height:44px}
 #settings-modal .settings-stack{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:10px 0;text-align:left}
 #settings-modal .settings-stack label{display:block;font-weight:700;margin:0}
@@ -490,10 +486,8 @@ details.nav-group{margin-bottom:10px}
 .report-table th{color:var(--heading);font-weight:800}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #feedback[aria-live]{outline:none}
-/* Phone + phablet: sticky age bar, accordion nav, shorter header */
+/* Phone + phablet: accordion nav, shorter header */
 @media(max-width:759px){
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-  .sticky-age.is-on{display:flex}
   .header-tools{display:none}
   .app-credit{display:none}
   .nav-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:8px;padding:2px 2px 8px;scrollbar-width:thin}
@@ -603,7 +597,7 @@ details.nav-group{margin-bottom:10px}
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.6.4</p>
+    <p id="about-version" class="about-ver">Version 2.6.5</p>
     <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
@@ -692,7 +686,7 @@ details.nav-group{margin-bottom:10px}
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle" id="app-subtitle">V2.6.4 · Ages 6–12 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.6.5 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
@@ -726,13 +720,6 @@ details.nav-group{margin-bottom:10px}
   <p class="about-row">
     <button type="button" id="about-btn" class="about-btn" aria-haspopup="dialog" aria-controls="about-modal">ℹ️ About</button>
   </p>
-</div>
-<div id="sticky-age" class="sticky-age" hidden role="region" aria-label="Age adventure and score">
-  <button type="button" id="age-chip-sticky" class="age-chip" hidden aria-label="Switch age adventure">Young · 6–8</button>
-  <div class="sticky-age-stats">
-    <span>Score <b id="sticky-score">0</b></span>
-    <span>🔥 <b id="sticky-streak">0</b></span>
-  </div>
 </div>
 <script>
 'use strict';
@@ -3723,7 +3710,7 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.6.4';
+const APP_VERSION = '2.6.5';
 const DEV_EMAIL = 'aschiuta@gmail.com';
 const SCHEMA_V = 5;
 /* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/space/physics). */
@@ -3804,13 +3791,6 @@ function renderAgeChip() {
   const b = AGE_BANDS[band];
   const other = AGE_BANDS[band === 'older' ? 'younger' : 'older'];
   paintAgeChip($('age-chip'), band, b, other);
-  paintAgeChip($('age-chip-sticky'), band, b, other);
-  const sticky = $('sticky-age');
-  if (sticky) {
-    const on = !!(state && state.playerName);
-    sticky.hidden = !on;
-    sticky.classList.toggle('is-on', on);
-  }
 }
 function toggleAgeBand() {
   const next = isOlderBand() ? 'younger' : 'older';
@@ -5004,8 +4984,6 @@ function updateScores() {
   $('best-score-value').textContent = state.best;
   $('streak-value').textContent = state.streak;
   $('best-streak-value').textContent = state.bestStreak;
-  const ss = $('sticky-score'); if (ss) ss.textContent = state.score;
-  const st = $('sticky-streak'); if (st) st.textContent = state.streak;
 }
 function overallProgress() {
   const ids = activeTopicIds();
@@ -5312,7 +5290,6 @@ function initializeApp() {
   if ($('settings-theme-btn')) $('settings-theme-btn').onclick = toggleTheme;
   $('change-name-btn').onclick = openNameModal;
   if ($('age-chip')) $('age-chip').onclick = toggleAgeBand;
-  if ($('age-chip-sticky')) $('age-chip-sticky').onclick = toggleAgeBand;
   $('name-start').onclick = submitName;
   $('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
   bindAbout();
