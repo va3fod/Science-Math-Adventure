@@ -180,10 +180,22 @@ await page.waitForFunction(() => window.SMA);
 await page.fill('#name-input', 'Alex');
 await page.click('#name-start');
 await page.waitForFunction(() => document.getElementById('name-modal').style.display !== 'block');
+const onboard = page.locator('#onboard-go');
+if (await onboard.count()) await onboard.click();
+
+async function openTopic(id) {
+  await page.evaluate(tid => {
+    const btn = document.querySelector(`#topic-nav button[data-topic="${tid}"]`);
+    if (!btn) throw new Error('missing topic ' + tid);
+    const details = btn.closest('details');
+    if (details) details.open = true;
+  }, id);
+  await page.locator(`#topic-nav button[data-topic="${id}"]`).click();
+}
 
 for (const theme of ['light', 'dark']) {
   await scene('welcome-' + theme, theme);
-  await page.click('button[data-topic="geo2d"]');
+  await openTopic('geo2d');
   await page.waitForSelector('#lvl-badge');
   await scene('learn-' + theme, theme);
   const diagrams = page.locator('.learn-section .geo-svg');

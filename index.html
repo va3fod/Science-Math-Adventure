@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.6.3 · Ages 6–12</title>
+<title>Science &amp; Math Adventure! V2.6.4 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -241,7 +241,8 @@ footer{margin-top:10px;font-size:1em;color:var(--muted);text-align:center}
 #score-value,#best-score-value,#streak-value,#best-streak-value{font-weight:800;color:var(--heading)}
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;color:var(--text)}
 #next-problem{background:var(--btn-next);color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:1.05em;font-weight:700;cursor:pointer;margin-top:8px}
-#badge-shelf{margin-top:8px;font-size:1.5em;min-height:30px;letter-spacing:4px}
+#badge-shelf{margin-top:8px;font-size:1.5em;min-height:30px;letter-spacing:normal}
+#badge-shelf .sticker-hint{font-size:.85em;letter-spacing:normal;color:var(--muted);font-weight:700}
 .visual{margin:8px auto;text-align:center}
 .visual svg{max-width:220px;width:100%;height:auto}
 .emoji-row{font-size:1.8em;letter-spacing:3px;line-height:1.4;word-break:break-word}
@@ -290,7 +291,7 @@ footer{margin-top:10px;font-size:1em;color:var(--muted);text-align:center}
 #fx-layer{position:fixed;inset:0;pointer-events:none;z-index:1500;overflow:hidden}
 .fx{position:absolute;font-size:28px;will-change:transform,opacity;animation:fly 1.4s ease-out forwards}
 @keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.2);opacity:0}}
-#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 18px;border-radius:20px;font-weight:800;z-index:2500;display:none;box-shadow:0 6px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-fg);padding:10px 18px;border-radius:20px;font-weight:800;z-index:2500;display:none;box-shadow:0 6px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center;pointer-events:none}
 #fireworks-message-overlay{position:fixed;inset:0;display:none;justify-content:center;align-items:center;z-index:2000;flex-direction:column;text-align:center;padding:16px}
 #fireworks-message-overlay p{color:#fff;font-size:1.8em;font-weight:800;text-shadow:2px 2px 4px #000;padding:15px;background:rgba(0,0,0,.5);border-radius:15px}
 #fireworks-message-overlay button{padding:12px 22px;font-size:1.15em;margin-top:20px;background:var(--btn-next);color:#fff;border:none;border-radius:12px;cursor:pointer;font-weight:700}
@@ -314,7 +315,31 @@ footer{margin-top:10px;font-size:1em;color:var(--muted);text-align:center}
 .badge .e{font-size:2em}.badge .n{font-weight:800;font-size:.9em}.badge .d{font-size:.78em;color:var(--badge-d)}
 @media(min-width:600px){.container{padding:24px}header h1{font-size:2.4em}nav button{padding:10px 16px;font-size:1em}
  #app-content{padding:20px}.problem-area p.q{font-size:1.45em}#fireworks-message-overlay p{font-size:2.5em}}
-@media(orientation:landscape) and (max-height:500px){.modal-content{margin:2vh auto}}
+@media(orientation:landscape) and (max-height:500px){
+  .modal-content{margin:2vh auto}
+  #name-modal .modal-content{padding:12px 14px;margin:2vh auto}
+  #name-modal h3{font-size:1.05em;margin:0 0 6px;line-height:1.25}
+  #name-modal .age-pick-tiles{margin:8px auto 2px;gap:8px}
+  #name-modal .age-pick-tiles label{min-height:64px;padding:8px 8px}
+  #name-modal #name-start{margin:6px 5px 0;padding:10px 18px}
+  /* Compact chrome so age tiles + menu fit short landscape phones */
+  body{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .container{padding:8px 12px;margin:2px 0;border-radius:14px}
+  header h1{font-size:1.15em;margin:0;gap:4px}
+  .subtitle{font-size:12px;margin:0 0 2px}
+  .app-credit,.header-tools{display:none!important}
+  #player-hi{margin:0 0 4px;font-size:.9em}
+  .band-chooser{padding:6px 8px;margin-bottom:6px}
+  .band-chooser-lead{font-size:.95em;margin-bottom:4px}
+  .band-tile{min-height:64px;padding:6px 8px}
+  .band-tile-emoji{font-size:1.25em;margin:0}
+  .band-tile-desc{font-size:12px}
+  .nav-group{margin-bottom:6px;padding:2px 4px 4px}
+  .nav-sum{min-height:40px;padding:4px;margin:0}
+  .top-actions{margin:6px 0;gap:6px}
+  .top-actions button{padding:6px 10px;font-size:.85em;min-height:40px}
+  #progress-bar-container{margin:4px auto;height:16px}
+}
 
 #browser-tip{background:var(--tip-bg);border:2px solid var(--tip-bd);border-radius:14px;padding:12px 14px;margin:10px 0;max-width:760px;width:100%;text-align:left;color:var(--tip-fg);font-weight:600;font-size:1em;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 #browser-tip strong{font-weight:800;display:block;margin-bottom:4px;font-size:1.05em}
@@ -333,7 +358,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .lab-card:hover:not(:disabled){transform:translateY(-2px);border-color:var(--focus)}
 .lab-card.done{border-color:var(--lab-card-done-bd);background:var(--lab-card-done-bg)}
 .lab-card.locked{cursor:not-allowed;background:var(--lab-card-lock-bg);color:var(--lab-muted);opacity:1}
-.lab-card b{font-size:1em}.lab-card small{color:var(--lab-muted);font-weight:600;font-size:.78em;line-height:1.2;text-align:center}
+.lab-card b{font-size:1em}.lab-card small{color:var(--lab-muted);font-weight:600;font-size:12px;line-height:1.25;text-align:center}
 .lab-n{position:absolute;top:6px;left:9px;font-weight:800;color:var(--lab-n);font-size:.85em}
 .lab-em{font-size:1.9em;line-height:1.2}
 .lab-st{color:var(--chip-fg);font-size:1.15em;letter-spacing:2px}
@@ -410,21 +435,37 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .band-tile-emoji{font-size:1.6em;line-height:1;margin-bottom:2px}
 .band-tile-title{font-weight:800;font-size:1.02em;line-height:1.2;color:var(--heading)}
 .band-tile-ages{font-weight:800;font-size:.92em;color:var(--chip-fg);background:var(--chip-bg);border:1px solid var(--chip-bd);border-radius:999px;padding:2px 10px;margin:4px 0}
-.band-tile-desc{font-size:.78em;font-weight:600;color:var(--muted);line-height:1.3;max-width:16em}
+.band-tile-desc{font-size:12px;font-weight:600;color:var(--muted);line-height:1.35;max-width:16em}
+.band-tile-check{display:none;font-size:12px;font-weight:800;color:var(--ok);margin-top:2px}
+.band-tile.selected .band-tile-check,.band-tile[aria-pressed="true"] .band-tile-check{display:inline}
 .age-now{color:var(--muted);line-height:1.4;font-size:.95em;margin:6px 0 0;text-align:center}
-.age-pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+.age-pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px;border:none;padding:0;min-inline-size:0}
 .age-pick-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin:12px auto 4px}
 .age-pick-tiles label{max-width:none;flex-direction:column;align-items:center;text-align:center;padding:14px 10px;min-height:88px;border-width:3px}
 .age-pick-tiles input{position:absolute;opacity:0;pointer-events:none}
 .age-pick label{display:flex;align-items:flex-start;gap:8px;text-align:left;background:var(--surface-3);border:2px solid var(--border);border-radius:14px;padding:10px 12px;cursor:pointer;max-width:240px;font-weight:700;color:var(--text);min-height:44px}
 .age-pick label:has(input:checked),.age-pick label.picked{border-color:var(--btn-practice);box-shadow:0 0 0 3px var(--focus-halo)}
 .age-pick input{margin-top:4px;accent-color:var(--btn-practice)}
+.age-pick legend{font-weight:800;color:var(--heading);margin:0 0 8px;width:100%;padding:0;float:none}
 .age-pick .age-title{display:block;font-weight:800}
-.age-pick .age-desc{display:block;font-size:.82em;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
-.age-chip{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:6px 12px;border-radius:999px;font-size:.8em;font-weight:800;background:var(--chip-bg);color:var(--chip-fg);border:2px solid var(--chip-bd);vertical-align:middle;cursor:pointer;min-height:44px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-#player-hi button.age-chip{color:var(--chip-fg);text-decoration:none;font-size:.8em;margin-left:6px}
+.age-pick .age-desc{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
+.age-chip{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:6px 12px;border-radius:999px;font-size:.85em;font-weight:800;background:var(--chip-bg);color:var(--chip-fg);border:2px solid var(--chip-bd);vertical-align:middle;cursor:pointer;min-height:44px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+#player-hi button.age-chip{color:var(--chip-fg);text-decoration:none;font-size:.85em;margin-left:6px}
 .age-chip:hover,.age-chip:focus-visible{filter:brightness(1.06);border-color:var(--btn-practice)}
-.age-chip .age-chip-hint{font-size:.72em;font-weight:700;opacity:.85;margin-left:2px}
+.age-chip .age-chip-hint{font-size:12px;font-weight:700;opacity:.9;margin-left:2px}
+.sticky-age{display:none}
+.sticky-age.is-on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2200;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:2px solid var(--border-strong);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.sticky-age .age-chip{margin-left:0;flex:0 0 auto}
+.sticky-age-stats{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;font-weight:800;font-size:13px;color:var(--heading);line-height:1.2}
+#settings-btn,#about-btn{min-width:44px;min-height:44px}
+#settings-modal .settings-stack{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:10px 0;text-align:left}
+#settings-modal .settings-stack label{display:block;font-weight:700;margin:0}
+#settings-modal #settings-summary-btn,#settings-modal #settings-theme-btn{width:100%;max-width:100%;margin:0}
+.nav-sum{list-style:none;cursor:pointer;margin:2px 0 6px;color:var(--heading);font-size:.95em;font-weight:800;text-align:left;padding:6px 6px 6px 4px;min-height:44px;display:flex;align-items:center;gap:6px;-webkit-user-select:none;user-select:none}
+.nav-sum::-webkit-details-marker{display:none}
+.nav-sum::before{content:'▸';display:inline-block;width:1em;color:var(--muted)}
+details.nav-group[open] > .nav-sum::before{transform:rotate(90deg)}
+details.nav-group{margin-bottom:10px}
 .onboard{text-align:left}
 .onboard-steps{display:grid;gap:10px;margin:12px 0}
 .onboard-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
@@ -449,19 +490,28 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .report-table th{color:var(--heading);font-weight:800}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #feedback[aria-live]{outline:none}
+/* Phone + phablet: sticky age bar, accordion nav, shorter header */
+@media(max-width:759px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .sticky-age.is-on{display:flex}
+  .header-tools{display:none}
+  .app-credit{display:none}
+  .nav-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:8px;padding:2px 2px 8px;scrollbar-width:thin}
+  .nav-row button{flex:0 0 auto;white-space:nowrap}
+  .emoji-row{display:flex;flex-wrap:wrap;justify-content:center;max-height:4.2em;overflow:hidden}
+}
 /* Phone-first density */
 @media(max-width:420px){
   .age-pick label{max-width:100%}
   .container{padding:12px;border-radius:16px;margin:4px 0}
-  header h1{font-size:1.35em;gap:4px}
-  .subtitle{font-size:.82em;margin:0 0 4px}
-  .app-credit{font-size:.7em;margin:-2px 0 6px}
+  header h1{font-size:1.28em;gap:4px}
+  .subtitle{font-size:12px;margin:0 0 4px}
   .band-chooser{padding:10px;margin-bottom:10px}
   .band-chooser-lead{font-size:1em;margin-bottom:8px}
   .band-tiles{gap:8px}
   .band-tile{padding:12px 6px;min-height:96px;border-radius:14px}
   .band-tile-title{font-size:.95em}
-  .band-tile-desc{font-size:.72em}
+  .band-tile-desc{font-size:12px}
   .top-actions{gap:6px;margin:10px 0 8px}
   .top-actions button{padding:8px 12px;font-size:.9em;border-radius:14px}
   #app-content{padding:10px;min-height:160px;margin:8px 0 10px}
@@ -476,6 +526,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 @media(min-width:421px) and (max-width:759px){
   .band-tile{min-height:100px;padding:16px 12px}
   .band-tile-title{font-size:1.08em}
+  .band-tile-desc{font-size:12px}
   .top-actions button{padding:10px 14px}
 }
 /* Tablet / iPad */
@@ -486,9 +537,12 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
   .band-tile{min-height:110px;padding:18px 16px}
   .band-tile-emoji{font-size:1.85em}
   .band-tile-title{font-size:1.15em}
-  .band-tile-desc{font-size:.85em;max-width:18em}
+  .band-tile-desc{font-size:13px;max-width:18em}
   .top-actions{gap:10px}
   #topic-nav{margin-top:4px}
+  /* Keep all categories open on wide screens */
+  details.nav-group > .nav-sum{pointer-events:none}
+  details.nav-group > .nav-sum::before{content:''}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -524,7 +578,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
     <h3 id="name-title">Who’s playing the Science &amp; Math Adventure? 🧑‍🚀</h3>
     <input id="name-input" type="text" maxlength="20" placeholder="Your name" autocomplete="off" aria-label="Your name">
     <fieldset class="age-pick age-pick-tiles" id="age-pick">
-      <legend style="font-weight:800;color:var(--heading);margin:0 0 8px;width:100%">Choose your adventure</legend>
+      <legend>Choose your adventure</legend>
       <label>
         <input type="radio" name="age-band" value="younger" checked>
         <span><span class="age-title">🌱 Young Explorer</span><span class="age-desc">Ages 6–8 · counting &amp; early science</span></span>
@@ -549,7 +603,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.6.3</p>
+    <p id="about-version" class="about-ver">Version 2.6.4</p>
     <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
@@ -571,7 +625,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
     <p class="settings-note">For a parent or teacher. Kids pick Young / Big with the <b>tiles at the top</b> (or the badge next to their name). Here you can also change the band, open a <b>progress report</b>, or <b>Reset progress</b>.</p>
     <p class="settings-warn">The player name, score, stickers, Chain Reaction Lab stars, daily streak, sound, theme, and age band stay on this device.</p>
     <fieldset class="age-pick age-pick-tiles" id="settings-age-pick" style="margin-top:8px">
-      <legend style="font-weight:800;color:var(--heading);margin-bottom:6px;width:100%">Age adventure</legend>
+      <legend>Age adventure</legend>
       <label>
         <input type="radio" name="settings-age-band" value="younger">
         <span><span class="age-title">🌱 Young Explorer</span><span class="age-desc">Ages 6–8</span></span>
@@ -581,9 +635,12 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
         <span><span class="age-title">🚀 Big Explorer</span><span class="age-desc">Ages 9–12</span></span>
       </label>
     </fieldset>
-    <button type="button" id="settings-summary-btn" style="margin:8px 0;background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer">📊 Progress report</button>
-    <label for="reset-confirm">Type RESET to confirm</label><br>
-    <input id="reset-confirm" type="text" autocomplete="off" aria-label="Type RESET to confirm">
+    <div class="settings-stack">
+      <button type="button" id="settings-theme-btn" class="theme-btn" aria-label="Switch theme">🌙 Dark</button>
+      <button type="button" id="settings-summary-btn" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px">📊 Progress report</button>
+      <label for="reset-confirm">Type RESET to confirm</label>
+      <input id="reset-confirm" type="text" autocomplete="off" aria-label="Type RESET to confirm">
+    </div>
     <div id="reset-error" role="alert"></div>
     <button type="button" id="reset-progress-btn">Reset progress</button>
     <button type="button" id="settings-close">Close</button>
@@ -635,7 +692,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle" id="app-subtitle">V2.6.3 · Ages 6–12 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.6.4 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
@@ -669,6 +726,13 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
   <p class="about-row">
     <button type="button" id="about-btn" class="about-btn" aria-haspopup="dialog" aria-controls="about-modal">ℹ️ About</button>
   </p>
+</div>
+<div id="sticky-age" class="sticky-age" hidden role="region" aria-label="Age adventure and score">
+  <button type="button" id="age-chip-sticky" class="age-chip" hidden aria-label="Switch age adventure">Young · 6–8</button>
+  <div class="sticky-age-stats">
+    <span>Score <b id="sticky-score">0</b></span>
+    <span>🔥 <b id="sticky-streak">0</b></span>
+  </div>
 </div>
 <script>
 'use strict';
@@ -3598,13 +3662,16 @@ function applyTheme(theme, persist) {
   } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#1e1b4b' : '#6d28d9');
-  const btn = $('theme-btn');
-  if (btn) {
-    const toLight = t === 'dark';
-    btn.textContent = toLight ? '☀️ Light' : '🌙 Dark';
-    btn.setAttribute('aria-label', toLight ? 'Switch to light theme' : 'Switch to dark theme');
+  const toLight = t === 'dark';
+  const label = toLight ? '☀️ Light' : '🌙 Dark';
+  const aria = toLight ? 'Switch to light theme' : 'Switch to dark theme';
+  ['theme-btn', 'settings-theme-btn'].forEach(id => {
+    const btn = $(id);
+    if (!btn) return;
+    btn.textContent = label;
+    btn.setAttribute('aria-label', aria);
     btn.setAttribute('aria-pressed', String(t === 'dark'));
-  }
+  });
   if (persist !== false && typeof state !== 'undefined' && state) { state.theme = t; try { save(); } catch (e) {} }
   return t;
 }
@@ -3656,7 +3723,7 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.6.3';
+const APP_VERSION = '2.6.4';
 const DEV_EMAIL = 'aschiuta@gmail.com';
 const SCHEMA_V = 5;
 /* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/space/physics). */
@@ -3723,18 +3790,27 @@ function renderDailyStreak() {
   el.hidden = false;
   el.textContent = '📅 Daily streak: ' + n + ' day' + (n === 1 ? '' : 's') + (state.bestDailyStreak > n ? ' · best ' + state.bestDailyStreak : '');
 }
-function renderAgeChip() {
-  const chip = $('age-chip');
+function paintAgeChip(chip, band, b, other) {
   if (!chip) return;
-  const band = normalizeAgeBand(state.ageBand);
-  const b = AGE_BANDS[band];
-  const other = AGE_BANDS[band === 'older' ? 'younger' : 'older'];
   chip.hidden = false;
   chip.innerHTML = esc(b.short) + '<span class="age-chip-hint" aria-hidden="true">⇄</span>';
   chip.title = 'Tap to switch to ' + other.label + ' (' + other.ages + '). Changes the section menu.';
   chip.setAttribute('aria-label', b.label + ', ages about ' + b.ages + '. Tap to switch to ' + other.label);
   chip.setAttribute('aria-pressed', band === 'older' ? 'true' : 'false');
   chip.dataset.band = band;
+}
+function renderAgeChip() {
+  const band = normalizeAgeBand(state.ageBand);
+  const b = AGE_BANDS[band];
+  const other = AGE_BANDS[band === 'older' ? 'younger' : 'older'];
+  paintAgeChip($('age-chip'), band, b, other);
+  paintAgeChip($('age-chip-sticky'), band, b, other);
+  const sticky = $('sticky-age');
+  if (sticky) {
+    const on = !!(state && state.playerName);
+    sticky.hidden = !on;
+    sticky.classList.toggle('is-on', on);
+  }
 }
 function toggleAgeBand() {
   const next = isOlderBand() ? 'younger' : 'older';
@@ -3789,6 +3865,7 @@ function bandTileHtml(id, selected) {
     <span class="band-tile-title">${esc(b.label)}</span>
     <span class="band-tile-ages">Ages ${esc(b.ages)}</span>
     <span class="band-tile-desc">${esc(b.blurb)}</span>
+    <span class="band-tile-check" aria-hidden="true">✓ Chosen</span>
   </button>`;
 }
 function renderBandChooser() {
@@ -4678,7 +4755,7 @@ function checkBadges() {
 function renderShelf() {
   const got = BADGES.filter(b => state.badges.includes(b.id)).map(b => b.e).join('');
   const medals = ALL_TOPIC_IDS.filter(hasMedal).length;
-  if (!got && !medals) { $('badge-shelf').innerHTML = '<small style="font-size:.6em;color:var(--muted)">Win stickers by answering in a row! 🌟</small>'; return; }
+  if (!got && !medals) { $('badge-shelf').innerHTML = '<span class="sticker-hint">Win stickers by answering in a row! 🌟</span>'; return; }
   $('badge-shelf').textContent = got + (medals ? ' 🏅×' + medals : '');
 }
 function renderBadgeGrid() {
@@ -4712,24 +4789,33 @@ function buildNav() {
   const band = normalizeAgeBand(state.ageBand);
   const topics = topicsForBand(band);
   const cats = catsForBand(band);
-  $('topic-nav').innerHTML = cats.map(([c, label]) => {
+  const phoneNav = (window.innerWidth || 0) < 760;
+  const activeCat = currentTopic && TOPIC_MAP[currentTopic] ? TOPIC_MAP[currentTopic].cat : null;
+  $('topic-nav').innerHTML = cats.map(([c, label], i) => {
     const row = topics.filter(t => t.cat === c);
     if (!row.length) return '';
-    return `<div class="nav-group" data-cat="${c}"><h4>${label}</h4><div class="nav-row">${
-      row.map(t => `<button data-topic="${t.id}">${t.name}<span class="done" id="done-${t.id}"></span></button>`).join('')
-    }</div></div>`;
+    const open = !phoneNav || (activeCat ? c === activeCat : i === 0);
+    return `<details class="nav-group" data-cat="${c}"${open ? ' open' : ''}><summary class="nav-sum">${label}</summary><div class="nav-row">${
+      row.map(t => `<button type="button" data-topic="${t.id}">${t.name}<span class="done" id="done-${t.id}"></span></button>`).join('')
+    }</div></details>`;
   }).join('');
-  // Chain Reaction Lab stays available in both adventures (physics toys for all ages).
-  const groups = $('topic-nav').querySelectorAll('.nav-group .nav-row');
-  const pr = groups && groups[groups.length - 1];
-  if (pr && pr.insertAdjacentHTML) pr.insertAdjacentHTML('beforeend', '<button data-lab="1">🧪 Chain Reaction Lab</button>');
-  $('topic-nav').querySelectorAll('button[data-lab]').forEach(b => b.addEventListener('click', showLabMenu));
+  // Lab opens from the top "Lab" button only (avoids a second Lab pill in Physics).
   $('topic-nav').querySelectorAll('button[data-topic]').forEach(b => b.addEventListener('click', () => showLearn(b.dataset.topic)));
   updateNavMarks();
 }
 function updateNavMarks() { activeTopics().forEach(t => { const el = $('done-' + t.id); if (el) el.textContent = hasMedal(t.id) ? '✅' : ''; }); }
 function setActive(id) { document.querySelectorAll('#topic-nav button').forEach(b => b.classList.toggle('active', !!id && b.dataset.topic === id)); }
 function cleanupDemo() { if (demoCleanup) { try { demoCleanup(); } catch (e) {} demoCleanup = null; } }
+/* After onboarding (or returning home), keep age tiles + section menu first — kids often tap Start below the fold. */
+function scrollAppHome() {
+  const behavior = reducedMotion() || (window.innerWidth || 0) < 900 ? 'auto' : 'smooth';
+  const go = () => {
+    try { window.scrollTo({ top: 0, left: 0, behavior }); }
+    catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  };
+  go();
+  try { requestAnimationFrame(go); } catch (e) { setTimeout(go, 0); }
+}
 function showWelcome() {
   cancelAutoNext(); cleanupDemo(); mixMode = false; currentTopic = null; setActive(null);
   renderBandChooser();
@@ -4745,6 +4831,7 @@ function showWelcome() {
   </div>`;
   $('app-content').querySelectorAll('[data-suggest]').forEach(b => b.addEventListener('click', () => showLearn(b.getAttribute('data-suggest'))));
   $('next-problem').style.display = 'none';
+  scrollAppHome();
 }
 function showOnboarding() {
   cancelAutoNext(); cleanupDemo();
@@ -4760,6 +4847,7 @@ function showOnboarding() {
   <div class="onboard-actions"><button type="button" class="practice-button" id="onboard-go">Start exploring! 🌟</button></div></div>`;
   $('onboard-go').onclick = () => { state.onboarded = true; save(); showWelcome(); };
   $('next-problem').style.display = 'none';
+  scrollAppHome();
 }
 function showLearn(id) {
   cancelAutoNext(); cleanupDemo(); mixMode = false;
@@ -4911,7 +4999,14 @@ function setFb(msg, ok, explain) {
     f.textContent = msg;
   }
 }
-function updateScores() { $('score-value').textContent = state.score; $('best-score-value').textContent = state.best; $('streak-value').textContent = state.streak; $('best-streak-value').textContent = state.bestStreak; }
+function updateScores() {
+  $('score-value').textContent = state.score;
+  $('best-score-value').textContent = state.best;
+  $('streak-value').textContent = state.streak;
+  $('best-streak-value').textContent = state.bestStreak;
+  const ss = $('sticky-score'); if (ss) ss.textContent = state.score;
+  const st = $('sticky-streak'); if (st) st.textContent = state.streak;
+}
 function overallProgress() {
   const ids = activeTopicIds();
   const topicSum = ids.reduce((a, id) => a + Math.min(state.progress[id] || 0, TARGET_COMPLETIONS_PER_TOPIC), 0);
@@ -5214,8 +5309,10 @@ function initializeApp() {
   if ($('report-modal')) $('report-modal').addEventListener('click', e => { if (e.target === $('report-modal')) closeReport(); });
   applyTheme(state.theme, false);
   if ($('theme-btn')) $('theme-btn').onclick = toggleTheme;
+  if ($('settings-theme-btn')) $('settings-theme-btn').onclick = toggleTheme;
   $('change-name-btn').onclick = openNameModal;
   if ($('age-chip')) $('age-chip').onclick = toggleAgeBand;
+  if ($('age-chip-sticky')) $('age-chip-sticky').onclick = toggleAgeBand;
   $('name-start').onclick = submitName;
   $('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
   bindAbout();
@@ -5384,6 +5481,9 @@ window.SMA = {
   maybeSeedOlderLevel: maybeSeedOlderLevel,
   showOnboarding: showOnboarding,
   showWelcome: showWelcome,
+  scrollAppHome: scrollAppHome,
+  applyTheme: applyTheme,
+  toggleTheme: toggleTheme,
   ELECTRICITY_MC: ELECTRICITY_MC,
   normalizeState: normalizeState,
   migrateMergedTopics: migrateMergedTopics,

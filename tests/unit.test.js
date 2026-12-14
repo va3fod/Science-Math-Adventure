@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.3', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.4', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.3', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.3', async () => {
+  test('version label is 2.6.4', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.3/);
-    assert.match(html, /V2\.6\.3 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.2'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.4/);
+    assert.match(html, /V2\.6\.4 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.3'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.3');
+    assert.equal(version, '2.6.4');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.3', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.3');
+    assert.equal(got.version, '2.6.4');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -803,6 +803,72 @@ describe('Science & Math Adventure V2.6.3', { concurrency: 1 }, () => {
     assert.ok(got.navYoung.includes('counting') && !got.navYoung.includes('decimalsPercent'));
     assert.ok(got.navOlder.includes('decimalsPercent') && !got.navOlder.includes('counting'));
     assert.notDeepEqual(got.navYoung, got.navOlder);
+  });
+
+  test('sticky age bar and accordion nav help phone play', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const got = await page.evaluate(() => {
+      SMA.freshTestState();
+      SMA.state.playerName = 'Alex';
+      SMA.state.onboarded = true;
+      SMA.state.ageBand = 'older';
+      SMA.setAgeBand('older');
+      SMA.showWelcome();
+      const sticky = document.getElementById('sticky-age');
+      const chip = document.getElementById('age-chip-sticky');
+      const groups = [...document.querySelectorAll('#topic-nav details.nav-group')];
+      const openCount = groups.filter(g => g.open).length;
+      const labInNav = !!document.querySelector('#topic-nav button[data-lab]');
+      chip.click();
+      return {
+        stickyOn: sticky && sticky.classList.contains('is-on') && !sticky.hidden,
+        chipVisible: chip && !chip.hidden,
+        bandAfter: SMA.state.ageBand,
+        openCount,
+        groupCount: groups.length,
+        labInNav,
+        tileDescPx: parseFloat(getComputedStyle(document.querySelector('.band-tile-desc')).fontSize),
+        shelfSpacing: getComputedStyle(document.getElementById('badge-shelf')).letterSpacing
+      };
+    });
+    assert.equal(got.stickyOn, true);
+    assert.equal(got.chipVisible, true);
+    assert.equal(got.bandAfter, 'younger');
+    assert.equal(got.labInNav, false);
+    assert.ok(got.groupCount >= 4);
+    assert.equal(got.openCount, 1);
+    assert.ok(got.tileDescPx >= 12, 'tile desc font ' + got.tileDescPx);
+    assert.equal(got.shelfSpacing === 'normal' || got.shelfSpacing === '0px', true);
+  });
+
+  test('showWelcome scrolls age tiles back into view after onboarding', async () => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    const got = await page.evaluate(async () => {
+      SMA.freshTestState();
+      SMA.state.playerName = 'Alex';
+      SMA.state.ageBand = 'younger';
+      SMA.state.onboarded = false;
+      SMA.setAgeBand('younger');
+      SMA.showOnboarding();
+      const btn = document.getElementById('onboard-go');
+      btn.scrollIntoView({ block: 'center' });
+      const scrolledBefore = (window.scrollY || document.documentElement.scrollTop) > 200;
+      btn.click();
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const chooser = document.getElementById('band-chooser');
+      const top = chooser.getBoundingClientRect().top;
+      return {
+        scrolledBefore,
+        scrollY: Math.round(window.scrollY || document.documentElement.scrollTop),
+        chooserTop: Math.round(top),
+        tilesInView: top < window.innerHeight && top >= -20,
+        welcome: /tap a section above/.test(document.getElementById('app-content').textContent || '')
+      };
+    });
+    assert.equal(got.scrolledBefore, true);
+    assert.equal(got.welcome, true);
+    assert.equal(got.tilesInView, true);
+    assert.ok(got.scrollY < 80, 'expected near top, got scrollY=' + got.scrollY);
   });
 
   test('header age chip toggles Young ↔ Big and rebuilds the section menu', async () => {
