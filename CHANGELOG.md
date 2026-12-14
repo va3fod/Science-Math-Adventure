@@ -1,5 +1,40 @@
 # Changelog
 
+## 2.6.3 (release)
+
+Shipped ages **6–12** kids education upgrade as the main release.
+
+- Age adventure chooser is **large tiles at the top** (Young Explorer 6–8 vs Big Explorer 9–12), above the section menu — pick first, then sections
+- Welcome screen shortened for phones; utility buttons compacted; denser phone / tablet layout
+- Header age badge still toggles Young ↔ Big; Settings keeps a parent control
+- Includes V2.6.0–2.6.2: band-specific section menus, Decimals & Percent, Electricity, My Progress, daily streak, onboarding, clickable header badge
+- Version label is V2.6.3 · single-file build `Science_Math_Adventure_V2.6.3.html`
+
+## 2.6.2
+
+- Header age badge next to the player greeting is **clickable** — tap to toggle Young Explorer ↔ Big Explorer (rebuilds the section menu). No Settings needed
+- Welcome-page age toggle still works the same way
+- Version label is V2.6.2
+
+## 2.6.1
+
+- Age band is a clear toggle on the **welcome** page (Young Explorer 6–8 vs Big Explorer 9–12)
+- Switching bands changes the **section lineup** for Math, Geometry, Science, Astronomy, and Physics — not only the questions inside the same sections
+- Copy explains that each band is a different adventure with different sections; Smart Mix uses only the active band’s sections
+- Settings age control remains as a secondary parent option
+- Version label is V2.6.1
+
+## 2.6.0
+
+- Target ages clarified as **6–12** (Young Explorer ~6–8, Big Explorer ~9–12)
+- Age band choice on first start (and in Settings) scales Smart Mix weighting, welcome suggestions, and Intermediate seeding for Big Explorer topics
+- New Math topic: **Decimals & Percent** (tenths, hundredths, simple percent — computed answers with short explainers)
+- New Science topic: **Electricity** with a circuit lab demo and fixed questions that teach closed/open circuits, conductors, and safety
+- **My Progress** parent/teacher report (also in Settings) with copyable summary; daily play streak; new stickers
+- First-visit onboarding, skip link, Escape to close modals, number keys 1–4 for multiple choice
+- Schema 5 localStorage fields: ageBand, onboarded, dailyStreak (progress reset still keeps name, score, stickers, lab stars, sound, theme, and age band)
+- Tests updated for V2.6.0; version label is V2.6.0
+
 ## 2.5.1
 
 - Shapes, Angles, Perimeter, and Triangle Area moved from Math to Geometry. Math now has 11 topics. Geometry has 2D Shapes, Angles, Perimeter, Triangle Area, Measure, and 3D Shapes

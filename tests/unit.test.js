@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.3', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.5.1', async () => {
+  test('version label is 2.6.3', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.5\.1/);
-    assert.match(html, /V2\.5\.1 · Ages 6–10/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.4\.0'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.3/);
+    assert.match(html, /V2\.6\.3 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.2'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.5.1');
+    assert.equal(version, '2.6.3');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -534,7 +534,7 @@ describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
   });
 
   /* ===== V2.5.1: Geometry merge ===== */
-  const EXPECTED_MATH = ['counting', 'compare', 'basicAddition', 'basicSubtraction', 'placeValue', 'multiplication', 'division', 'factorsMultiples', 'wordProblems', 'equivalentFractions', 'addFractions'];
+  const EXPECTED_MATH = ['counting', 'compare', 'basicAddition', 'basicSubtraction', 'placeValue', 'multiplication', 'division', 'factorsMultiples', 'wordProblems', 'equivalentFractions', 'addFractions', 'decimalsPercent'];
   const EXPECTED_GEOMETRY = ['geo2d', 'geoAngles', 'perimeter', 'triangleArea', 'geoMeasure', 'geo3d'];
 
   test('menu structure: Math keeps its own topics, Geometry has the moved ones', async () => {
@@ -698,7 +698,7 @@ describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
     assert.equal(got.score, 40);
     assert.equal(got.theme, 'dark');
     assert.equal(got.sound, false);
-    assert.equal(got.v, 4);
+    assert.equal(got.v, 5);
   });
 
   test('migration is idempotent and a lower old level never lowers the merged level', async () => {
@@ -741,6 +741,180 @@ describe('Science & Math Adventure V2.5.1', { concurrency: 1 }, () => {
     ['g2|name|pentagon', 'g2|sides|hexagon', 'g2|corners|triangle', 'g2|diam|3'].forEach(sig => assert.equal(got.shapes.includes(sig), false, sig));
     assert.equal(got.ang.includes('id:geoang-001'), false);
     assert.ok(got.ang.length > 10 && got.shapes.length > 10);
+  });
+
+  test('age bands are 6–12 only with younger/older labels', async () => {
+    const got = await page.evaluate(() => ({
+      version: SMA.APP_VERSION,
+      schema: SMA.SCHEMA_V,
+      bands: SMA.AGE_BANDS,
+      younger: SMA.normalizeAgeBand('younger'),
+      older: SMA.normalizeAgeBand('older'),
+      bad: SMA.normalizeAgeBand('teen'),
+      title: document.title
+    }));
+    assert.equal(got.version, '2.6.3');
+    assert.equal(got.schema, 5);
+    assert.equal(got.bands.younger.ages, '6–8');
+    assert.equal(got.bands.older.ages, '9–12');
+    assert.equal(got.younger, 'younger');
+    assert.equal(got.older, 'older');
+    assert.equal(got.bad, 'younger');
+    assert.match(got.title, /Ages 6–12/);
+    assert.doesNotMatch(got.title, /6–15|10–15|Ages 6–1[456]/);
+  });
+
+  test('age bands expose different section lineups for math/science/geometry', async () => {
+    const got = await page.evaluate(() => {
+      const ids = band => SMA.topicsForBand(band).map(t => t.id);
+      const y = ids('younger'), o = ids('older');
+      const byCat = (list, cat) => SMA.TOPICS.filter(t => list.includes(t.id) && t.cat === cat).map(t => t.id);
+      return {
+        yMath: byCat(y, 'math'),
+        oMath: byCat(o, 'math'),
+        ySci: byCat(y, 'science'),
+        oSci: byCat(o, 'science'),
+        yGeo: byCat(y, 'geometry'),
+        oGeo: byCat(o, 'geometry'),
+        yHasCounting: y.includes('counting'),
+        oHasCounting: o.includes('counting'),
+        yHasDecimals: y.includes('decimalsPercent'),
+        oHasDecimals: o.includes('decimalsPercent'),
+        yHasElec: y.includes('electricity'),
+        oHasElec: o.includes('electricity'),
+        yHasAngles: y.includes('geoAngles'),
+        oHasAngles: o.includes('geoAngles'),
+        navYoung: (() => { SMA.state.ageBand = 'younger'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })(),
+        navOlder: (() => { SMA.state.ageBand = 'older'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })()
+      };
+    });
+    assert.equal(got.yHasCounting, true);
+    assert.equal(got.oHasCounting, false);
+    assert.equal(got.yHasDecimals, false);
+    assert.equal(got.oHasDecimals, true);
+    assert.equal(got.yHasElec, false);
+    assert.equal(got.oHasElec, true);
+    assert.equal(got.yHasAngles, false);
+    assert.equal(got.oHasAngles, true);
+    assert.ok(got.yMath.includes('basicAddition') && !got.oMath.includes('basicAddition'));
+    assert.ok(got.oMath.includes('multiplication') && !got.yMath.includes('multiplication'));
+    assert.deepEqual(got.yGeo, ['geo2d', 'perimeter']);
+    assert.ok(got.oGeo.includes('geo3d') && got.oGeo.includes('geoAngles'));
+    assert.ok(got.navYoung.includes('counting') && !got.navYoung.includes('decimalsPercent'));
+    assert.ok(got.navOlder.includes('decimalsPercent') && !got.navOlder.includes('counting'));
+    assert.notDeepEqual(got.navYoung, got.navOlder);
+  });
+
+  test('header age chip toggles Young ↔ Big and rebuilds the section menu', async () => {
+    const got = await page.evaluate(() => {
+      SMA.freshTestState();
+      SMA.state.playerName = 'Alex';
+      SMA.state.ageBand = 'younger';
+      SMA.state.onboarded = true;
+      SMA.setAgeBand('younger');
+      SMA.showWelcome();
+      const before = [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic);
+      const chip = document.getElementById('age-chip');
+      chip.click();
+      const mid = {
+        band: SMA.state.ageBand,
+        chip: chip.textContent,
+        nav: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic),
+        welcomeHasOlder: /Big Explorer/.test(document.getElementById('app-content').textContent),
+        tileSelected: document.querySelector('#band-chooser .band-tile[data-band="older"]')?.getAttribute('aria-pressed') === 'true'
+      };
+      chip.click();
+      const after = {
+        band: SMA.state.ageBand,
+        nav: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic)
+      };
+      return { before, mid, after, chipIsButton: chip.tagName === 'BUTTON' };
+    });
+    assert.equal(got.chipIsButton, true);
+    assert.ok(got.before.includes('counting'));
+    assert.equal(got.before.includes('decimalsPercent'), false);
+    assert.equal(got.mid.band, 'older');
+    assert.match(got.mid.chip, /Big/);
+    assert.ok(got.mid.nav.includes('decimalsPercent'));
+    assert.equal(got.mid.nav.includes('counting'), false);
+    assert.equal(got.mid.tileSelected, true);
+    assert.equal(got.after.band, 'younger');
+    assert.ok(got.after.nav.includes('counting'));
+  });
+
+  test('decimals & percent answers match signatures for ages 9–12 content', async () => {
+    const problems = await page.evaluate(() => {
+      const problems = [];
+      const near = (a, b) => Math.abs(Number(a) - Number(b)) < 0.001;
+      [1, 2, 3].forEach(level => {
+        SMA.freshTestState();
+        SMA.state.difficulty.decimalsPercent = level;
+        const seen = new Set();
+        for (let i = 0; i < 8; i++) {
+          const q = SMA.generateUnique('decimalsPercent', SMA.genDecimalsPercent);
+          if (!q || q.exhausted) break;
+          if (seen.has(q.sig)) problems.push('repeat ' + q.sig);
+          seen.add(q.sig);
+          const p = String(q.sig).split('|');
+          if (p[1] === 'tenths' && !near(q.a, +p[2] / 10)) problems.push(q.sig);
+          if (p[1] === 'addt' && !near(q.a, (+p[2] + +p[3]) / 10)) problems.push(q.sig);
+          if (p[1] === 'p100' && !near(q.a, +p[2])) problems.push(q.sig);
+          if (p[1] === 'cents' && !near(q.a, +p[2] / 100)) problems.push(q.sig);
+          if (p[1] === 'hundredths' && !near(q.a, +p[2] / 100)) problems.push(q.sig);
+          if (p[1] === 'pctof' && !near(q.a, +p[3] * +p[2] / 100)) problems.push(q.sig);
+          if (p[1] === 'subh' && !near(q.a, (+p[2] - +p[3]) / 100)) problems.push(q.sig);
+          if (q.type === 'mc' && q.options.map(String).indexOf(String(q.a)) < 0) problems.push('opt ' + q.sig);
+          if (!q.explain && !q.hints) problems.push('no teach ' + q.sig);
+          SMA.commitQuestion('decimalsPercent', q);
+        }
+      });
+      return problems;
+    });
+    assert.deepEqual(problems, []);
+  });
+
+  test('electricity bank has all levels and teachable explainers', async () => {
+    const got = await page.evaluate(() => {
+      SMA.ensureAllBanks();
+      const bank = SMA.TOPIC_BANKS.electricity;
+      const levels = { 1: 0, 2: 0, 3: 0 };
+      let missing = 0;
+      bank.forEach(it => {
+        levels[it.level] = (levels[it.level] || 0) + 1;
+        const q = SMA.renderFixed(it);
+        if (!q.explain) missing++;
+        if (q.type === 'mc' && q.options.map(String).indexOf(String(q.a)) < 0) missing += 10;
+      });
+      return { levels, missing, total: bank.length, topic: !!SMA.TOPIC_MAP.electricity };
+    });
+    assert.equal(got.topic, true);
+    assert.ok(got.levels[1] >= 1 && got.levels[2] >= 1 && got.levels[3] >= 1);
+    assert.equal(got.missing, 0);
+    assert.ok(got.total >= 12);
+  });
+
+  test('parent report and daily streak helpers work', async () => {
+    const got = await page.evaluate(() => {
+      SMA.freshTestState();
+      SMA.state.playerName = 'Alex';
+      SMA.state.ageBand = 'older';
+      SMA.state.progress.basicAddition = 2;
+      SMA.state.difficulty.basicAddition = 2;
+      SMA.recordDailyPlay();
+      const r = SMA.buildParentReport();
+      return {
+        band: r.band,
+        daily: SMA.state.dailyStreak,
+        text: r.text,
+        suggest: r.suggest.length,
+        seeded: (() => { SMA.freshTestState(); SMA.state.ageBand = 'older'; SMA.maybeSeedOlderLevel('decimalsPercent'); return SMA.state.difficulty.decimalsPercent; })()
+      };
+    });
+    assert.match(got.band, /9–12/);
+    assert.equal(got.daily, 1);
+    assert.match(got.text, /Science & Math Adventure/);
+    assert.ok(got.suggest >= 1);
+    assert.equal(got.seeded, 2);
   });
 
   test('Smart Mix draws from the merged Geometry topics and never from the removed ids', async () => {
