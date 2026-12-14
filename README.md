@@ -6,12 +6,12 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**Current release: V2.6.4.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+**Current release: V2.6.5.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
 
 ## What's new in V2.6
 
 - **Young Explorer (6–8)** and **Big Explorer (9–12)** show **different section menus** (not just harder questions)
-- Pick with large **tiles at the top**, or tap the age badge next to your name (⇄). On phones a **sticky age + score bar** stays reachable while playing
+- Pick with large **tiles at the top**, or tap the age badge next to your name (⇄). Score and streak stay in the footer (no sticky bottom dock)
 - Phone menu uses **accordion categories** and horizontal section pills; short landscape gets a compact header
 - New Math: **Decimals & Percent**. New Science: **Electricity** (circuit lab + explainers)
 - **My Progress** report for parents/teachers, daily streak, first-visit onboarding, denser phone/tablet layout
@@ -122,7 +122,7 @@ That clears answered questions, sets every quiz section back to Easy, and clears
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.4, as `Science_Math_Adventure_V2.6.4.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.5, as `Science_Math_Adventure_V2.6.5.html`).
 
 ## Tests
 

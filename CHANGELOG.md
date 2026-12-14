@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.5
+
+- Removed the sticky bottom age/score bar — it duplicated the header badge and footer score UI and covered the victory-cat animation
+- Header age badge (Young ↔ Big) and Score / Streak footer stay as the single source of truth
+- Toast returns to the top of the screen; phone layout no longer reserves bottom padding for a dock
+- Version label is V2.6.5 · single-file build `Science_Math_Adventure_V2.6.5.html`
+
 ## 2.6.4 (release)
 
 Shipped phone/iPad QA polish as the main release.
