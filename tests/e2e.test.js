@@ -39,7 +39,10 @@ async function start() {
   const onboard = page.locator('#onboard-go');
   if (await onboard.count()) {
     await onboard.click();
-    await page.waitForFunction(() => /Welcome/.test(document.getElementById('app-content').textContent || ''));
+    await page.waitForFunction(() => {
+      const t = document.getElementById('app-content').textContent || '';
+      return /Hi,|tap a section|Young Explorer|Big Explorer/.test(t) && !document.getElementById('onboard-go');
+    });
   }
 }
 
@@ -85,7 +88,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Choose your adventure|Young Explorer/);
-    assert.match(await page.textContent('header'), /V2\.6\.2/);
+    assert.match(await page.textContent('header'), /V2\.6\.3/);
     await page.click('button[data-topic="geo2d"]');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -159,13 +162,17 @@ describe('end to end', { concurrency: 1 }, () => {
     assert.match(await page.textContent('.exhausted'), /Try Intermediate/);
     assert.match(await page.textContent('#exhaust-sections'), /Pick another section/);
     await page.click('#exhaust-sections');
-    await page.waitForFunction(() => /Welcome/.test(document.getElementById('app-content').textContent));
+    await page.waitForFunction(() => /Hi,|tap a section/.test(document.getElementById('app-content').textContent || ''));
   });
 
   test('menu: age bands change Math/Geometry/Science section lineups', async () => {
     await start();
-    // Welcome shows the age toggle; default after start() is Young Explorer.
-    assert.match(await page.textContent('#app-content'), /Choose your adventure|Young Explorer/);
+    // Age tiles sit above the section menu; default after start() is Young Explorer.
+    assert.match(await page.textContent('#band-chooser'), /Choose your adventure|Young Explorer/);
+    assert.match(await page.textContent('#app-content'), /Young Explorer|tap a section/i);
+    const chooserBox = await page.locator('#band-chooser').boundingBox();
+    const navBox = await page.locator('#topic-nav').boundingBox();
+    assert.ok(chooserBox && navBox && chooserBox.y < navBox.y, 'age tiles must appear above sections');
     let groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
       title: g.querySelector('h4').textContent.trim(),
       topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
@@ -177,7 +184,7 @@ describe('end to end', { concurrency: 1 }, () => {
     assert.deepEqual(geo.topics, ['geo2d', 'perimeter']);
     assert.ok(!science.topics.includes('electricity'));
     assert.equal(await page.locator('#topic-nav button[data-topic="decimalsPercent"]').count(), 0);
-    await page.locator('#topic-nav').scrollIntoViewIfNeeded();
+    await page.locator('#band-chooser').scrollIntoViewIfNeeded();
     await saveShot('menu-math-geometry-phone.png')();
 
     // Header age badge toggles Young ↔ Big without Settings.
@@ -188,9 +195,10 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="counting"]'));
     assert.match(await page.textContent('#age-chip'), /Young/);
 
-    // Welcome-page toggle still works and changes the section menu.
-    await page.click('input[name="welcome-age-band"][value="older"]');
+    // Top adventure tiles switch the section menu.
+    await page.click('#band-chooser .band-tile[data-band="older"]');
     await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="decimalsPercent"]'));
+    assert.equal(await page.getAttribute('#band-chooser .band-tile[data-band="older"]', 'aria-pressed'), 'true');
     groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
       title: g.querySelector('h4').textContent.trim(),
       topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
@@ -302,7 +310,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.2/);
+    assert.match(text, /Version 2\.6\.3/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

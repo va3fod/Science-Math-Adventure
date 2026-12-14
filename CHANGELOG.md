@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.3
+
+- Age adventure chooser is **large tiles at the top** (Young Explorer 6–8 vs Big Explorer 9–12), above the section menu — pick first, then sections
+- Welcome screen shortened for phones; utility buttons compacted; denser phone / tablet layout
+- Header age badge still toggles Young ↔ Big; Settings keeps a parent control
+- Version label is V2.6.3
+
 ## 2.6.2
 
 - Header age badge next to the player greeting is **clickable** — tap to toggle Young Explorer ↔ Big Explorer (rebuilds the section menu). No Settings needed
