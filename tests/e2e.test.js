@@ -31,8 +31,16 @@ async function start() {
     return m && m.style.display === 'block' && window.SMA;
   });
   await page.fill('#name-input', 'Alex');
+  // Default Young Explorer (ages ~6–8); tests can switch bands later.
+  await page.check('input[name="age-band"][value="younger"]');
   await page.click('#name-start');
   await page.waitForFunction(() => document.getElementById('name-modal').style.display !== 'block');
+  // First visit shows a short onboarding; continue to the welcome screen.
+  const onboard = page.locator('#onboard-go');
+  if (await onboard.count()) {
+    await onboard.click();
+    await page.waitForFunction(() => /Welcome/.test(document.getElementById('app-content').textContent || ''));
+  }
 }
 
 async function settle() {
@@ -77,7 +85,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Geometry/);
-    assert.match(await page.textContent('header'), /V2\.5\.1/);
+    assert.match(await page.textContent('header'), /V2\.6\.0/);
     await page.click('button[data-topic="geo2d"]');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -162,8 +170,10 @@ describe('end to end', { concurrency: 1 }, () => {
     })));
     const math = groups.find(g => /Math/.test(g.title));
     const geo = groups.find(g => /Geometry/.test(g.title));
-    assert.deepEqual(math.topics, ['🔢 Counting', '🐊 Compare', '➕ Addition', '➖ Subtraction', '🏠 Place Value', '✖️ Times Tables', '➗ Sharing', '🧩 Multiples', '📖 Word Problems', '🍕 Same Fractions', '🍰 Add Fractions']);
+    assert.deepEqual(math.topics, ['🔢 Counting', '🐊 Compare', '➕ Addition', '➖ Subtraction', '🏠 Place Value', '✖️ Times Tables', '➗ Sharing', '🧩 Multiples', '📖 Word Problems', '🍕 Same Fractions', '🍰 Add Fractions', '💯 Decimals & Percent']);
     assert.deepEqual(geo.topics, ['🔷 2D Shapes', '📐 Angles', '📏 Perimeter', '🔺 Triangle Area', '📏 Measure', '🧊 3D Shapes']);
+    const science = groups.find(g => /Science/.test(g.title));
+    assert.ok(science.topics.includes('⚡ Electricity'));
     assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
     await page.locator('#topic-nav').scrollIntoViewIfNeeded();
     await saveShot('menu-math-geometry-phone.png')();
@@ -262,7 +272,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.5\.1/);
+    assert.match(text, /Version 2\.6\.0/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

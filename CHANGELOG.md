@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.0
+
+- Target ages clarified as **6–12** (Young Explorer ~6–8, Big Explorer ~9–12)
+- Age band choice on first start (and in Settings) scales Smart Mix weighting, welcome suggestions, and Intermediate seeding for Big Explorer topics
+- New Math topic: **Decimals & Percent** (tenths, hundredths, simple percent — computed answers with short explainers)
+- New Science topic: **Electricity** with a circuit lab demo and fixed questions that teach closed/open circuits, conductors, and safety
+- **My Progress** parent/teacher report (also in Settings) with copyable summary; daily play streak; new stickers
+- First-visit onboarding, skip link, Escape to close modals, number keys 1–4 for multiple choice
+- Schema 5 localStorage fields: ageBand, onboarded, dailyStreak (progress reset still keeps name, score, stickers, lab stars, sound, theme, and age band)
+- Tests updated for V2.6.0; version label is V2.6.0
+
 ## 2.5.1
 
 - Shapes, Angles, Perimeter, and Triangle Area moved from Math to Geometry. Math now has 11 topics. Geometry has 2D Shapes, Angles, Perimeter, Triangle Area, Measure, and 3D Shapes

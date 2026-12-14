@@ -1,20 +1,24 @@
 # Science & Math Adventure — by Val, VA3FOD
 
-Science & Math Adventure is an interactive science and math learning game for kids (ages 6–10). This is a single-file web app you can open in any browser, on your phone, tablet, or computer, including offline.
+Science & Math Adventure is an interactive science and math learning game for kids (ages 6–12). This is a single-file web app you can open in any browser, on your phone, tablet, or computer, including offline.
 
 [Play now on GitHub Pages](https://va3fod.github.io/Science-Math-Adventure/)
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**V2.5.1** moves every geometry topic out of Math and into Geometry (details below). **V2.5.0** added three things: answered questions do not come back, every quiz section has Easy / Intermediate / Advanced levels, and a new Geometry section with diagrams.
+**V2.6.0** targets ages **6–12** with Young Explorer (~6–8) and Big Explorer (~9–12) bands, Decimals & Percent, Electricity with a circuit lab, a parent/teacher progress report, daily streaks, and clearer onboarding. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
 
 ## Features
 
+- **Ages 6–12** with two bands: Young Explorer (~6–8) and Big Explorer (~9–12). The band shapes welcome suggestions, Smart Mix weighting, and Intermediate starts for decimals/electricity and a few Big Explorer topics
+- **Decimals & Percent** (Math) and **Electricity** (Science, with a tap-the-switch circuit lab) teach real ideas with short explainers after answers
+- **My Progress** report for parents and teachers (copyable summary), plus a **daily play streak**
+- First-visit **onboarding**, skip-to-content link, Escape closes dialogs, and keys **1–4** pick multiple-choice answers
 - **No repeated questions.** An answered question stays answered on this device, including after the browser is closed
 - **Adaptive levels** on every quiz section: Easy, Intermediate, and Advanced. The current level is shown on the lesson and on each question
 - **Geometry:** 2D Shapes, Angles, Perimeter, Triangle Area, Measure (perimeter, area, and circles), and 3D Shapes, with inline diagrams
-- **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, and fractions (same fractions and adding fractions)
-- **Science and space:** living things, states of matter, magnets, the water cycle, planets, sun/moon/stars, day and night, and a **Moon Phases** lab
+- **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, fractions (same fractions and adding fractions), and **decimals & percent**
+- **Science and space:** living things, states of matter, magnets, **electricity** (circuits lab), the water cycle, planets, sun/moon/stars, day and night, and a **Moon Phases** lab
 - **Physics labs:** gears, pulleys, levers, gravity, forces, and simple machines
 - **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. Lab quiz answers and finished builds count on the Score / Streak bar, and finished lab levels fill the overall progress bar. The lab keeps its own 9-level star system and does not use the quiz Easy / Intermediate / Advanced levels
 - **Light and Dark themes:** a sun/moon button in the header switches the whole app, including labs, geometry diagrams, and canvas drawings. On a first visit it follows the device setting; after that it remembers your choice on this device
@@ -103,14 +107,14 @@ Diagrams use the theme colours, so the shapes and labels stay readable in light 
 
 Settings is in the top row. A parent or teacher types `RESET` (capital or small letters both work) and presses Reset progress.
 
-That clears answered questions, sets every quiz section back to Easy, and clears topic medals and topic progress. It keeps the player name, score, best score, stickers, Chain Reaction Lab stars, sound, and theme.
+That clears answered questions, sets every quiz section back to Easy, and clears topic medals and topic progress. It keeps the player name, score, best score, stickers, Chain Reaction Lab stars, daily streak, age band, sound, and theme.
 
 ## How to use
 
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.5.1, as `Science_Math_Adventure_V2.5.1.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.0, as `Science_Math_Adventure_V2.6.0.html`).
 
 ## Tests
 
@@ -122,7 +126,7 @@ npm run test:e2e
 npm run test:contrast
 ```
 
-`npm test` is 32 unit tests: generators, no-repeat storage, the exhaustion message, level moves in both directions, and geometry answers. `npm run test:e2e` is 9 browser tests, including Geometry and the level badge. `npm run test:contrast` checks welcome, Geometry lessons and diagrams, the level-change notes, the exhaustion message, and Settings in light and dark. This repository did not have an older test suite to keep.
+`npm test` covers generators, no-repeat storage, level moves, geometry, age bands (6–12), decimals/percent, electricity explainers, and the parent report. `npm run test:e2e` covers Geometry, menus (including Decimals & Electricity), levels, reset, and the lab. `npm run test:contrast` checks welcome, Geometry, level notes, exhaustion, and Settings in light and dark.
 
 ## Screenshots
 

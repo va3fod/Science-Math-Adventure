@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.5.1 · Ages 6–10</title>
+<title>Science &amp; Math Adventure! V2.6.0 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -398,6 +398,38 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 #about-modal #about-close{background:var(--btn-close)}
 #about-modal #about-close:hover,#about-modal #about-close:focus{background:var(--btn-muted)}
 @media(max-width:420px){#about-modal .modal-content{padding:16px 14px;margin:6vh auto}#about-modal .about-email-row{flex-direction:column}#about-modal .about-email{font-size:.9em}}
+/* ===== V2.6.0: age bands, onboarding, report, explainers, a11y ===== */
+.skip-link{position:absolute;left:8px;top:8px;z-index:10000;background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:10px;font-weight:800;text-decoration:none;transform:translateY(-120%);transition:transform .15s ease}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid #38bdf8;outline-offset:2px}
+.age-pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+.age-pick label{display:flex;align-items:flex-start;gap:8px;text-align:left;background:var(--surface-3);border:2px solid var(--border);border-radius:14px;padding:10px 12px;cursor:pointer;max-width:240px;font-weight:700;color:var(--text);min-height:44px}
+.age-pick label:has(input:checked),.age-pick label.picked{border-color:var(--btn-practice);box-shadow:0 0 0 3px var(--focus-halo)}
+.age-pick input{margin-top:4px;accent-color:var(--btn-practice)}
+.age-pick .age-title{display:block;font-weight:800}
+.age-pick .age-desc{display:block;font-size:.82em;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35}
+.age-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.75em;font-weight:800;background:var(--chip-bg);color:var(--chip-fg);border:1px solid var(--chip-bd);vertical-align:middle}
+.onboard{text-align:left}
+.onboard-steps{display:grid;gap:10px;margin:12px 0}
+.onboard-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.onboard-card h4{margin:0 0 4px;color:var(--heading);font-size:1.05em}
+.onboard-card p{margin:0;color:var(--text);line-height:1.45}
+.onboard-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.explain-box{margin:10px auto 0;max-width:520px;padding:8px 12px;border-radius:10px;background:var(--example-bg);border-left:4px solid var(--demo-border);color:var(--text);font-weight:700;font-size:.98em;line-height:1.4;text-align:left}
+.welcome-suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.welcome-suggest button{background:var(--btn-nav);color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
+.daily-streak{font-weight:800;color:var(--heading);margin:4px 0 0;font-size:.9em}
+#summary-btn{background:#1d4ed8}
+#report-modal .modal-content{text-align:left;max-width:560px}
+.report-block{background:var(--surface-3);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0}
+.report-block h4{margin:0 0 6px;color:var(--heading)}
+.report-block ul{margin:0;padding-left:18px;color:var(--text);line-height:1.45}
+.report-meta{color:var(--muted);font-size:.9em;margin:0 0 8px}
+.report-table{width:100%;border-collapse:collapse;font-size:.9em}
+.report-table th,.report-table td{border-bottom:1px solid var(--border);padding:6px 4px;text-align:left;color:var(--text)}
+.report-table th{color:var(--heading);font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#feedback[aria-live]{outline:none}
+@media(max-width:420px){.age-pick label{max-width:100%}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #cat-icon{transition:none}
@@ -405,7 +437,8 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 </style>
 </head>
 <body>
-<div id="cat-icon">🐱</div>
+<a class="skip-link" href="#app-content">Skip to learning area</a>
+<div id="cat-icon" aria-hidden="true">🐱</div>
 <div id="fx-layer"></div>
 <div id="toast"></div>
 <canvas id="fireworks-canvas"></canvas>
@@ -430,7 +463,18 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
   <div class="modal-content">
     <h3 id="name-title">Who’s playing the Science &amp; Math Adventure? 🧑‍🚀</h3>
     <input id="name-input" type="text" maxlength="20" placeholder="Your name" autocomplete="off" aria-label="Your name">
-    <div id="name-error"></div>
+    <fieldset class="age-pick" id="age-pick">
+      <legend class="sr-only">Choose your age band</legend>
+      <label>
+        <input type="radio" name="age-band" value="younger" checked>
+        <span><span class="age-title">Young Explorer</span><span class="age-desc">About ages 6–8 · friendlier start, counting &amp; early science</span></span>
+      </label>
+      <label>
+        <input type="radio" name="age-band" value="older">
+        <span><span class="age-title">Big Explorer</span><span class="age-desc">About ages 9–12 · decimals, percent, electricity &amp; tougher mixes</span></span>
+      </label>
+    </fieldset>
+    <div id="name-error" role="alert"></div>
     <button id="name-start" style="background:#22c55e">Start! 🚀</button>
   </div>
 </div>
@@ -445,8 +489,8 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.5.1</p>
-    <p class="about-lead">A free science and math learning game for kids. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
+    <p id="about-version" class="about-ver">Version 2.6.0</p>
+    <p class="about-lead">A free science and math learning game for kids ages about 6–12. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
       <h4>Support the developer</h4>
@@ -464,13 +508,37 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
   <div class="modal-content" role="document">
     <h3 id="settings-title">Settings</h3>
-    <p class="settings-note">For a parent or teacher. <b>Reset progress</b> clears every answered question, sets every section back to <b>Easy</b>, and clears topic medals so questions can be practiced again.</p>
-    <p class="settings-warn">The player name, score, stickers, Chain Reaction Lab stars, sound, and theme stay on this device.</p>
+    <p class="settings-note">For a parent or teacher. Change the <b>age band</b>, open a <b>progress report</b>, or <b>Reset progress</b> (clears answered questions, sets every section back to Easy, and clears topic medals).</p>
+    <p class="settings-warn">The player name, score, stickers, Chain Reaction Lab stars, daily streak, sound, theme, and age band stay on this device.</p>
+    <fieldset class="age-pick" id="settings-age-pick" style="margin-top:8px">
+      <legend style="font-weight:800;color:var(--heading);margin-bottom:6px">Age band</legend>
+      <label>
+        <input type="radio" name="settings-age-band" value="younger">
+        <span><span class="age-title">Young Explorer</span><span class="age-desc">Ages ~6–8</span></span>
+      </label>
+      <label>
+        <input type="radio" name="settings-age-band" value="older">
+        <span><span class="age-title">Big Explorer</span><span class="age-desc">Ages ~9–12</span></span>
+      </label>
+    </fieldset>
+    <button type="button" id="settings-summary-btn" style="margin:8px 0;background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer">📊 Progress report</button>
     <label for="reset-confirm">Type RESET to confirm</label><br>
     <input id="reset-confirm" type="text" autocomplete="off" aria-label="Type RESET to confirm">
-    <div id="reset-error"></div>
+    <div id="reset-error" role="alert"></div>
     <button type="button" id="reset-progress-btn">Reset progress</button>
     <button type="button" id="settings-close">Close</button>
+  </div>
+</div>
+
+<div id="report-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-hidden="true">
+  <div class="modal-content" role="document" tabindex="-1">
+    <h3 id="report-title">📊 Progress report</h3>
+    <p class="report-meta">Kid-friendly summary for parents and teachers. Saved only on this device.</p>
+    <div id="report-body"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">
+      <button type="button" id="report-copy">Copy summary</button>
+      <button type="button" id="report-close" class="close-challenge">Close</button>
+    </div>
   </div>
 </div>
 
@@ -507,17 +575,18 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle">V2.5.1 · Ages 6–10 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.6.0 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
     </div>
     <p id="visit-count" class="visit-count" hidden></p>
   </header>
-  <div id="player-hi"><span id="player-hi-text"></span><button id="change-name-btn" type="button">Change name</button></div>
+  <div id="player-hi"><span id="player-hi-text"></span><span id="age-chip" class="age-chip" hidden></span><button id="change-name-btn" type="button">Change name</button><div id="daily-streak" class="daily-streak" hidden></div></div>
   <div class="top-actions">
     <button id="smart-mix-btn">🎲 Smart Mix Quiz</button>
     <button id="lab-btn">🧪 Chain Reaction Lab</button>
+    <button id="summary-btn" type="button" aria-haspopup="dialog" aria-controls="report-modal">📊 My Progress</button>
     <button id="rewards-btn">🏆 My Stickers</button>
     <button id="sound-btn" aria-label="Sound on/off">🔊</button>
     <button id="settings-btn" type="button" aria-haspopup="dialog" aria-controls="settings-modal">⚙️ Settings</button>
@@ -1261,6 +1330,97 @@ function genAddFractions() {
   return { type:'num', q:`${frac(a, d)} + ${frac(b, d)} = ${frac('?', d)}`, a:a + b, sig:got[0], pool:'gen', level:lvl,
     visual:`<div>${fracBar(a, d)}</div><div>${fracBar(b, d, '#86efac')}</div>`,
     hints:['When the bottoms are the same, keep the bottom!', `Just add the tops: ${a} + ${b}.`] };
+}
+/* Decimals & percent for ages ~9–12 (Big Explorer). Numbers stay small; answers are computed. */
+function genDecimalsPercent() {
+  const lvl = GEN_LEVEL;
+  const opts = [];
+  if (lvl === 1) {
+    for (let t = 1; t <= 9; t++) opts.push(['dp|tenths|' + t, 'tenths', t]);
+    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) if (a + b <= 9) opts.push(['dp|addt|' + a + '|' + b, 'addt', a, b]);
+    for (let p = 10; p <= 90; p += 10) opts.push(['dp|p100|' + p, 'p100', p]);
+    for (let c = 10; c <= 90; c += 10) opts.push(['dp|cents|' + c, 'cents', c]);
+  } else if (lvl === 2) {
+    for (let h = 1; h <= 9; h++) opts.push(['dp|hundredths|' + h, 'hundredths', h]);
+    for (let a = 11; a <= 45; a++) for (let b = 11; b <= 45; b++) if ((a + b) % 10 !== 0 && a + b <= 99) opts.push(['dp|addh|' + a + '|' + b, 'addh', a, b]);
+    [10, 20, 25, 50].forEach(p => { for (let n = 20; n <= 80; n += 20) opts.push(['dp|pctof|' + p + '|' + n, 'pctof', p, n]); });
+    for (let d = 1; d <= 9; d++) opts.push(['dp|place|' + d, 'place', d]);
+  } else {
+    for (let a = 15; a <= 85; a += 5) for (let b = 15; b <= 85; b += 5) if (a >= b) opts.push(['dp|subh|' + a + '|' + b, 'subh', a, b]);
+    [10, 20, 25, 50].forEach(p => { for (let n = 40; n <= 200; n += 20) opts.push(['dp|pctof|' + p + '|' + n, 'pctof', p, n]); });
+    for (let t = 1; t <= 9; t++) opts.push(['dp|todec|' + t, 'todec', t]);
+    for (let p = 5; p <= 95; p += 5) opts.push(['dp|pfrac|' + p, 'pfrac', p]);
+  }
+  const got = chooseBuild(opts);
+  if (!got) return null;
+  const kind = got[1];
+  if (kind === 'tenths') {
+    const t = got[2];
+    return { type:'num', q:`What is ${t}/10 as a decimal?`, a: t / 10, sig:got[0], pool:'gen', level:lvl,
+      explain:`${t}/10 means ${t} tenths, written 0.${t}.`,
+      hints:[`${t} tenths is 0.${t}.`, 'The first digit after the point is tenths.'] };
+  }
+  if (kind === 'addt') {
+    const a = got[2], b = got[3], ans = (a + b) / 10;
+    return { type:'num', q:`0.${a} + 0.${b} = ?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`Add the tenths: ${a} + ${b} = ${a + b} tenths → ${ans}.`,
+      hints:[`Think of tenths: ${a} + ${b}.`, `Write the answer as a decimal with one digit after the point (or more if needed).`] };
+  }
+  if (kind === 'p100') {
+    const p = got[2];
+    return { type:'num', q:`${p}% of 100 = ?`, a: p, sig:got[0], pool:'gen', level:lvl,
+      explain:`Percent means “per 100,” so ${p}% of 100 is ${p}.`,
+      hints:['% means out of 100.', `${p}% of 100 is just ${p}.`] };
+  }
+  if (kind === 'cents') {
+    const c = got[2], ans = c / 100;
+    return { type:'num', q:`${c} cents is how many dollars as a decimal?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`100 cents = $1, so ${c} cents = $${ans.toFixed(2)}.`,
+      hints:['100 cents make 1 dollar.', `Write ${c}/100 as a decimal.`] };
+  }
+  if (kind === 'hundredths') {
+    const h = got[2], ans = h / 100;
+    return { type:'num', q:`What is ${h}/100 as a decimal?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`${h}/100 is ${ans} (two digits after the point are hundredths).`,
+      hints:['Hundredths are the second digit after the decimal point.', `0.0${h} if ${h} is a single digit.`] };
+  }
+  if (kind === 'addh') {
+    const a = got[2], b = got[3], ans = (a + b) / 100;
+    return { type:'num', q:`0.${String(a).padStart(2,'0')} + 0.${String(b).padStart(2,'0')} = ?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`Add hundredths: ${a} + ${b} = ${a + b} hundredths → ${ans}.`,
+      hints:[`Add ${a} + ${b}, then put the decimal point.`, 'Keep two digits after the point when you can.'] };
+  }
+  if (kind === 'pctof') {
+    const p = got[2], n = got[3], ans = n * p / 100;
+    return { type:'num', q:`What is ${p}% of ${n}?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`${p}% means ${p}/100. ${p}/100 × ${n} = ${ans}.`,
+      hints:[`${p}% = ${p}/100.`, p === 50 ? `Half of ${n} is ${n / 2}.` : p === 25 ? `A quarter of ${n} is ${n / 4}.` : p === 10 ? `Move the decimal one place left: ${n / 10}.` : `Try ${p}/100 × ${n}.`] };
+  }
+  if (kind === 'place') {
+    const d = got[2];
+    return { type:'mc', q:`In 3.${d}2, which digit is in the tenths place?`, a: String(d), options: shuffle([String(d), '3', '2', String((d % 9) + 1)]), sig:got[0], pool:'gen', level:lvl,
+      explain:`Tenths is the first digit after the decimal point — here it is ${d}.`,
+      hints:['Tenths = first digit after the point.', 'Hundredths = second digit after the point.'] };
+  }
+  if (kind === 'subh') {
+    const a = got[2], b = got[3], ans = (a - b) / 100;
+    return { type:'num', q:`0.${String(a).padStart(2,'0')} − 0.${String(b).padStart(2,'0')} = ?`, a: ans, sig:got[0], pool:'gen', level:lvl,
+      explain:`Subtract hundredths: ${a} − ${b} = ${a - b} hundredths → ${ans}.`,
+      hints:[`Subtract ${b} from ${a}.`, 'Write the difference as a decimal.'] };
+  }
+  if (kind === 'todec') {
+    const t = got[2], ans = t / 10;
+    return { type:'mc', q:`Which decimal equals ${t} tenths?`, a: String(ans), options: shuffle([String(ans), String(t / 100), String(t), String((t + 1) / 10)]), sig:got[0], pool:'gen', level:lvl,
+      explain:`${t} tenths = ${ans}.`,
+      hints:[`${t}/10 = 0.${t}.`, 'Tenths live one place after the point.'] };
+  }
+  if (kind === 'pfrac') {
+    const p = got[2];
+    return { type:'mc', q:`${p}% is the same as which fraction out of 100?`, a: p + '/100', options: shuffle([p + '/100', p + '/10', (100 - p) + '/100', p + '/1000']), sig:got[0], pool:'gen', level:lvl,
+      explain:`Percent means “per hundred,” so ${p}% = ${p}/100.`,
+      hints:['% → out of 100.', `Keep the number ${p} on top of 100.`] };
+  }
+  return null;
 }
 function genPerimeter() {
   const lvl = GEN_LEVEL;
@@ -2190,6 +2350,64 @@ function magnetDemo(host) {
   return () => { cancelAnimationFrame(raf); stop(); };
 }
 
+/* ================= ELECTRICITY (V2.6.0) — ages ~9–12 concepts ================= */
+const ELECTRICITY_MC = [
+  ['What pushes electric charge around a simple circuit?', 'A battery (or cell)', ['A magnet alone', 'A wooden block', 'A rubber band'], 'A battery gives the push that moves charge through a closed path.', 1],
+  ['For a bulb to light, the circuit must be…', 'Closed (a complete loop)', ['Open (broken)', 'Made of only wood', 'Underwater'], 'Charge needs a complete loop from one battery end back to the other.', 1],
+  ['Which material is a good conductor of electricity?', 'Metal (like copper wire)', ['Rubber', 'Dry wood', 'Plastic wrap'], 'Metals let charge move easily. Rubber and plastic are used as insulators.', 1],
+  ['Which material is a good insulator?', 'Rubber', ['Copper', 'Aluminum foil', 'Iron nail'], 'Insulators resist the flow of charge, so they keep us safer around wires.', 1],
+  ['What happens if you snip one wire in a simple series loop with one bulb?', 'The bulb goes out', ['The bulb gets brighter', 'Nothing changes', 'The battery doubles'], 'An open circuit stops the flow, so the bulb cannot light.', 1],
+  ['A switch’s job in a circuit is to…', 'Open or close the path', ['Make the wire longer forever', 'Turn metal into rubber', 'Create gravity'], 'Open = off. Closed = on. The switch controls whether the loop is complete.', 1],
+  ['Static electricity is often caused by…', 'Rubbing materials together', ['Boiling water', 'Planting seeds', 'Folding paper quietly'], 'Rubbing can move charge from one surface to another — then you get a tiny spark or cling.', 2],
+  ['In a drawing of a circuit, a long and short line pair often means…', 'A battery (cell)', ['A switch', 'A bulb', 'A resistor only'], 'The battery symbol is usually a long line next to a short line.', 2],
+  ['Why are electric plugs covered in plastic?', 'Plastic is an insulator', ['Plastic makes sparks stronger', 'Plastic is a metal', 'Plastic stores sunlight'], 'The plastic shell keeps charge from flowing into your fingers.', 2],
+  ['Two bulbs in one single loop (series) share the same…', 'Path for the current', ['Battery chemicals forever', 'Color of wire', 'Switch made of glass'], 'In series, charge goes through one bulb and then the other on the same path.', 2],
+  ['If a circuit has a gap, we call it…', 'An open circuit', ['A closed circuit', 'A short planet', 'A full moon'], 'Open = incomplete path. Closed = complete path.', 2],
+  ['Lightning is a giant example of…', 'Electric discharge', ['Evaporation only', 'Magnet poles swapping', 'Plant photosynthesis'], 'Charge builds in clouds, then jumps — a huge spark of electricity.', 2],
+  ['A fuse or breaker is meant to…', 'Stop too much current for safety', ['Make bulbs prettier', 'Charge the Moon', 'Turn water into ice'], 'Safety devices open the circuit if current gets dangerously high.', 3],
+  ['Why does a thicker copper wire usually carry current more easily than a very thin one?', 'Less resistance in the thicker wire', ['Copper stops being metal', 'Thicker wire is an insulator', 'Current only likes paint'], 'Wider paths make it easier for charge to move (lower resistance) — keep numbers simple and stay safe.', 3],
+  ['Earth wires / grounding help by…', 'Giving a safe path for stray charge', ['Making magnets float', 'Cooling the Sun', 'Turning AC into plants'], 'A safe path into the ground can protect people if something goes wrong.', 3],
+  ['LEDs and bulbs change electric energy mainly into…', 'Light (and some heat)', ['Only sound', 'Only gravity', 'Only magnetism'], 'Lamps are energy changers: electricity in, light (and warmth) out.', 3],
+  ['You should never poke metal into wall outlets because…', 'It can cause a dangerous shock', ['It waters plants', 'It cleans the wire', 'It makes decimals'], 'Household electricity is powerful. Leave outlets and wiring to adults.', 1],
+  ['A complete simple circuit needs at least…', 'A power source, a path, and a load (like a bulb)', ['Only a switch', 'Only an insulator', 'Only a drawing'], 'Power + closed path + something to light or move = a working simple circuit.', 2],
+];
+function electricityDemo(host) {
+  const W = 400, H = 180;
+  host.innerHTML = `<div class="demo-box"><b>⚡ Circuit Lab</b> — tap the switch to open or close the loop<canvas></canvas><div class="info" id="el-info"></div>
+  <button type="button" id="el-switch" class="practice-button" style="display:inline-block;margin:6px;background:#2563eb">🔌 Toggle switch</button></div>`;
+  const cv = host.querySelector('canvas'), ctx = setupCanvas(cv, W, H);
+  let closed = true;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // battery
+    ctx.fillStyle = '#334155'; ctx.fillRect(40, 70, 18, 40); ctx.fillStyle = '#fbbf24'; ctx.fillRect(58, 78, 10, 24);
+    ctx.fillStyle = cssVar('--cv-label', '#4c1d95'); ctx.font = 'bold 12px Nunito, sans-serif'; ctx.fillText('Battery', 30, 130);
+    // wires
+    ctx.strokeStyle = closed ? '#16a34a' : '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(68, 90); ctx.lineTo(150, 90); ctx.lineTo(150, 50); ctx.lineTo(250, 50); ctx.lineTo(250, 90); ctx.lineTo(320, 90);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(68, 100); ctx.lineTo(150, 100); ctx.lineTo(150, 140); ctx.lineTo(250, 140); ctx.lineTo(250, 100); ctx.lineTo(320, 100); ctx.stroke();
+    // switch gap
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+    if (closed) { ctx.beginPath(); ctx.moveTo(320, 90); ctx.lineTo(350, 90); ctx.lineTo(350, 100); ctx.lineTo(320, 100); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(320, 90); ctx.lineTo(345, 70); ctx.stroke(); ctx.beginPath(); ctx.moveTo(320, 100); ctx.lineTo(350, 100); ctx.stroke(); }
+    // bulb
+    ctx.beginPath(); ctx.arc(200, 95, 22, 0, Math.PI * 2);
+    ctx.fillStyle = closed ? '#fde68a' : '#e2e8f0'; ctx.fill();
+    ctx.strokeStyle = '#92400e'; ctx.stroke();
+    ctx.fillStyle = closed ? '#b45309' : '#64748b'; ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(closed ? '💡' : 'Bulb', 200, 102);
+    const info = $('el-info');
+    if (info) info.textContent = closed
+      ? 'Closed circuit: the loop is complete → the bulb lights! ✅'
+      : 'Open circuit: the switch breaks the loop → the bulb is off. 🔌';
+  }
+  host.querySelector('#el-switch').onclick = () => { closed = !closed; draw(); sfx('tap'); };
+  draw();
+  return () => {};
+}
+function genElectricity() { return serveTopic('electricity', ['A circuit needs a complete loop.', 'Conductors (metals) let charge move; insulators (rubber, plastic) resist it.']); }
+
 /* ================= GEOMETRY (V2.5.0) =================
    Facts used by generators and the curated bank. Formulas are the only source of numeric answers.
    π is the kid-friendly approximation 3.14 (not the full constant). */
@@ -2719,6 +2937,7 @@ const TOPICS = [
   {id:'wordProblems', cat:'math', name:'📖 Word Problems', gen:genWordProblem, learn:`<h3>📖 Word Problems</h3><p>Look for clue words!</p><ul><li><b>more, in all, together</b> → add ➕</li><li><b>left, gave away</b> → subtract ➖</li><li><b>each bag has, groups of</b> → multiply ✖️</li><li><b>share equally</b> → divide ➗</li></ul>`},
   {id:'equivalentFractions', cat:'math', name:'🍕 Same Fractions', gen:genEqFractions, learn:`<h3>🍕 Equivalent Fractions</h3><p>Different fractions can show the <b>same amount</b>!</p><div class="example">${frac(1,2)} = ${frac(2,4)} — half a pizza is the same as 2 out of 4 slices.</div><p>Multiply the top and the bottom by the <b>same</b> number.</p>`},
   {id:'addFractions', cat:'math', name:'🍰 Add Fractions', gen:genAddFractions, learn:`<h3>🍰 Adding Fractions (same bottom)</h3><p>If the bottoms match, <b>keep the bottom</b> and <b>add the tops</b>.</p><div class="example">${frac(1,5)} + ${frac(2,5)} = ${frac(3,5)}</div>`},
+  {id:'decimalsPercent', cat:'math', name:'💯 Decimals & Percent', gen:genDecimalsPercent, learn:`<h3>💯 Decimals & Percent</h3><p>Great for ages about <b>9–12</b>. A decimal point separates whole numbers from parts of one.</p><ul><li><b>Tenths</b> are the first digit after the point: 0.3 = 3/10.</li><li><b>Hundredths</b> are the second digit: 0.25 = 25/100.</li><li><b>Percent</b> means “per 100.” So 25% = 25/100 = 0.25.</li></ul><div class="example">50% of 40 = half of 40 = <b>20</b>. 10% of 70 = 7.</div><p>Money uses hundredths: 45 cents = $0.45.</p>`},
   {id:'geo2d', cat:'geometry', name:'🔷 2D Shapes', gen:genGeo2d, learn:geoLearn('2d')},
   {id:'geoAngles', cat:'geometry', name:'📐 Angles', gen:genGeoAngles, learn:geoLearn('ang')},
   {id:'perimeter', cat:'geometry', name:'📏 Perimeter', gen:genPerimeter, learn:`<h3>📏 Perimeter</h3><p>Perimeter is the distance <b>all the way around</b> a shape. Add every side!</p><div class="example">A rectangle 5 cm by 3 cm: 5 + 3 + 5 + 3 = 16 cm</div>`},
@@ -2728,6 +2947,7 @@ const TOPICS = [
   {id:'livingThings', cat:'science', name:'🌱 Living Things', gen:genLiving, learn:`<h3>🌱 Living Things</h3><p>Living things <b>grow</b>, need <b>food/energy</b>, <b>water</b> and <b>air</b>, and make new living things.</p><ul><li>🌻 Plants need sunlight, water, air and (usually) soil. They make their own food using sunlight!</li><li>🐶 Animals eat food, drink water and breathe air.</li><li>🪨 Rocks are NOT living — they don't grow or eat.</li></ul>`},
   {id:'matter', cat:'science', name:'🧊 Solid Liquid Gas', gen:genMatter, learn:`<h3>🧊 States of Matter</h3><ul><li><b>Solid</b> 🧊 keeps its own shape (ice, rock, spoon)</li><li><b>Liquid</b> 💧 pours and takes the shape of its cup (water, milk)</li><li><b>Gas</b> 💨 spreads out to fill space (air, steam)</li></ul><div class="example">Ice 🧊 → melts → water 💧 → boils → steam 💨</div>`},
   {id:'magnets', cat:'science', name:'🧲 Magnets', gen:genMagnets, demo:magnetDemo, learn:`<h3>🧲 Magnets</h3><p>Magnets pull (<b>attract</b>) things made of <b>iron</b> or <b>steel</b> — like paperclips and nails. Not plastic, wood or glass.</p><p>Every magnet has a <b>North</b> and a <b>South</b> pole. <b>Opposite poles attract</b>; <b>the same poles repel</b> (push apart)!</p>`},
+  {id:'electricity', cat:'science', name:'⚡ Electricity', gen:genElectricity, demo:electricityDemo, learn:`<h3>⚡ Electricity (simple circuits)</h3><p>Built for ages about <b>9–12</b>. Electric charge needs a <b>closed loop</b> to light a bulb.</p><ul><li><b>Battery</b> — pushes charge around the path.</li><li><b>Wires</b> — metal paths (conductors).</li><li><b>Bulb / load</b> — turns electric energy into light.</li><li><b>Switch</b> — opens (off) or closes (on) the loop.</li></ul><div class="example">Open circuit → bulb off. Closed circuit → bulb on!</div><p><b>Conductors</b> (copper, most metals) let charge move. <b>Insulators</b> (rubber, plastic, dry wood) resist it — that is why plugs have plastic covers. Stay safe: never poke metal into wall outlets.</p>`},
   {id:'waterCycle', cat:'science', name:'💧 Water Cycle', gen:genWaterCycle, learn:`<h3>💧 The Water Cycle</h3><ol><li>☀️ <b>Evaporation</b>: the Sun warms water and it rises as invisible vapor.</li><li>☁️ <b>Condensation</b>: vapor cools and makes clouds.</li><li>🌧️ <b>Precipitation</b>: rain or snow falls.</li><li>🌊 <b>Collection</b>: water gathers in oceans, lakes and rivers… and it starts again!</li></ol>`},
   {id:'planets', cat:'space', name:'🪐 Planets', gen:genPlanets, learn:`<h3>🪐 The 8 Planets</h3><p>In order from the Sun:</p><div class="example">1 Mercury · 2 Venus · 3 Earth 🌍 · 4 Mars · 5 Jupiter · 6 Saturn 🪐 · 7 Uranus · 8 Neptune</div><p>Memory trick: "<b>M</b>y <b>V</b>ery <b>E</b>ducated <b>M</b>other <b>J</b>ust <b>S</b>erved <b>U</b>s <b>N</b>oodles!" 🍜</p><p>Jupiter is the biggest. Saturn has the biggest, brightest rings. Mars looks red.</p>`},
   {id:'sunMoonStars', cat:'space', name:'☀️ Sun, Moon & Stars', gen:genSky, learn:`<h3>☀️ Sun, Moon & Stars</h3><ul><li>The <b>Sun is a star</b> — the closest star to us. It gives us light and heat.</li><li>The <b>Moon</b> goes around Earth. It doesn't make light — it <b>reflects sunlight</b>, like a mirror.</li><li><b>Stars</b> are giant balls of hot glowing gas, super far away.</li><li><b>Earth</b> goes around the Sun once a <b>year</b>.</li></ul>`},
@@ -3375,9 +3595,112 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.5.1';
+const APP_VERSION = '2.6.0';
 const DEV_EMAIL = 'aschiuta@gmail.com';
-const SCHEMA_V = 4;
+const SCHEMA_V = 5;
+/* Age bands for ages 6–12 only: younger ≈ 6–8, older ≈ 9–12. */
+const AGE_BANDS = Object.freeze({
+  younger: { id: 'younger', label: 'Young Explorer', ages: '6–8', short: 'Young · 6–8' },
+  older: { id: 'older', label: 'Big Explorer', ages: '9–12', short: 'Big · 9–12' }
+});
+const YOUNGER_TOPICS = Object.freeze(['counting', 'compare', 'basicAddition', 'basicSubtraction', 'livingThings', 'matter', 'magnets', 'planets', 'dayNight', 'forces', 'geo2d']);
+const OLDER_FOCUS = Object.freeze(['decimalsPercent', 'electricity', 'multiplication', 'division', 'equivalentFractions', 'addFractions', 'geoMeasure', 'geo3d', 'geoAngles', 'waterCycle', 'simpleMachines', 'moonPhases']);
+const OLDER_START_INTERMEDIATE = Object.freeze(['decimalsPercent', 'electricity', 'multiplication', 'division', 'geoMeasure', 'geo3d']);
+function normalizeAgeBand(v) { return v === 'older' || v === 'younger' ? v : 'younger'; }
+function isOlderBand() { return normalizeAgeBand(state.ageBand) === 'older'; }
+function ageBandLabel(id) { const b = AGE_BANDS[normalizeAgeBand(id)]; return b ? b.label : AGE_BANDS.younger.label; }
+function todayKey() {
+  try {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  } catch (e) { return ''; }
+}
+function daysBetween(a, b) {
+  if (!a || !b) return 99;
+  const pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+  if (pa.length !== 3 || pb.length !== 3) return 99;
+  const da = Date.UTC(pa[0], pa[1] - 1, pa[2]), db = Date.UTC(pb[0], pb[1] - 1, pb[2]);
+  return Math.round((db - da) / 86400000);
+}
+function recordDailyPlay() {
+  const t = todayKey();
+  if (!t) return;
+  const last = state.lastPlayDate || '';
+  if (last === t) return;
+  const gap = daysBetween(last, t);
+  state.dailyStreak = (gap === 1) ? (toInt(state.dailyStreak) + 1) : 1;
+  if (state.dailyStreak > toInt(state.bestDailyStreak)) state.bestDailyStreak = state.dailyStreak;
+  state.lastPlayDate = t;
+  save();
+  renderDailyStreak();
+}
+function renderDailyStreak() {
+  const el = $('daily-streak');
+  if (!el) return;
+  const n = toInt(state.dailyStreak);
+  if (n <= 0) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.textContent = '📅 Daily streak: ' + n + ' day' + (n === 1 ? '' : 's') + (state.bestDailyStreak > n ? ' · best ' + state.bestDailyStreak : '');
+}
+function renderAgeChip() {
+  const chip = $('age-chip');
+  if (!chip) return;
+  const b = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  chip.hidden = false;
+  chip.textContent = b.short;
+  chip.title = b.label + ' (ages about ' + b.ages + ')';
+}
+function updateSubtitle() {
+  const el = $('app-subtitle');
+  if (!el) return;
+  const b = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  el.textContent = 'V' + APP_VERSION + ' · Ages 6–12 · ' + b.label + ' (' + b.ages + ')';
+}
+function setAgeBand(v, persist) {
+  state.ageBand = normalizeAgeBand(v);
+  if (persist !== false) save();
+  renderAgeChip();
+  updateSubtitle();
+  syncSettingsAgeRadios();
+}
+function selectedAgeBand(name) {
+  const nodes = document.querySelectorAll('input[name="' + name + '"]');
+  for (let i = 0; i < nodes.length; i++) if (nodes[i].checked) return normalizeAgeBand(nodes[i].value);
+  return 'younger';
+}
+function syncSettingsAgeRadios() {
+  const band = normalizeAgeBand(state.ageBand);
+  document.querySelectorAll('input[name="settings-age-band"]').forEach(r => { r.checked = r.value === band; });
+  document.querySelectorAll('input[name="age-band"]').forEach(r => { r.checked = r.value === band; });
+}
+function suggestTopics() {
+  const pool = isOlderBand() ? OLDER_FOCUS : YOUNGER_TOPICS;
+  const open = pool.filter(id => TOPIC_MAP[id] && !hasMedal(id));
+  const picks = (open.length ? open : pool).slice(0, 3);
+  return picks.map(id => TOPIC_MAP[id]).filter(Boolean);
+}
+function maybeSeedOlderLevel(topicId) {
+  if (!isOlderBand()) return;
+  if (!OLDER_START_INTERMEDIATE.includes(topicId)) return;
+  if (state.difficulty[topicId]) return;
+  if ((state.progress[topicId] || 0) > 0) return;
+  if (state.answered && state.answered[topicId]) return;
+  state.difficulty[topicId] = 2;
+}
+function weightedMixTopic(tried) {
+  const ids = ALL_TOPIC_IDS.filter(id => !tried[id]);
+  if (!ids.length) return null;
+  const prefer = isOlderBand() ? OLDER_FOCUS : YOUNGER_TOPICS;
+  const weighted = [];
+  ids.forEach(id => {
+    const w = prefer.includes(id) ? 3 : 1;
+    for (let i = 0; i < w; i++) weighted.push(id);
+  });
+  return pick(weighted);
+}
 const toInt = x => { const n = Math.floor(Number(x)); return Number.isFinite(n) && n > 0 ? n : 0; };
 let storageOK = true;
 function readStore(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; return null; } }
@@ -3424,6 +3747,12 @@ function normalizeState(s) {
   s.soundOn = s.soundOn !== false;
   s.lab = normalizeLab(s.lab);
   s.theme = normalizeTheme(s.theme) || normalizeTheme(typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-theme')) || preferredTheme();
+  s.ageBand = normalizeAgeBand(s.ageBand);
+  s.onboarded = !!s.onboarded;
+  s.dailyStreak = toInt(s.dailyStreak);
+  s.bestDailyStreak = toInt(s.bestDailyStreak);
+  s.lastPlayDate = (typeof s.lastPlayDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.lastPlayDate)) ? s.lastPlayDate : '';
+  if (s.bestDailyStreak < s.dailyStreak) s.bestDailyStreak = s.dailyStreak;
   migrateMergedTopics(s);
   s.v = SCHEMA_V;
   return s;
@@ -3886,6 +4215,7 @@ function ensureAllBanks() {
   TOPIC_BANKS.gears = tagRows(GEAR_MC, 'gear', 'mc');
   TOPIC_BANKS.pulleys = tagRows(PULLEY_MC, 'pulley', 'mc');
   TOPIC_BANKS.levers = tagRows(LEVER_MC, 'lever', 'mc');
+  TOPIC_BANKS.electricity = tagRows(ELECTRICITY_MC, 'elec', 'mc');
   TOPIC_BANKS.geo2d = curatedBank(GEO_CURATED.geo2d, 'geo2d');
   TOPIC_BANKS.geoAngles = curatedBank(GEO_CURATED.geoAngles, 'geoang');
   TOPIC_BANKS.geoMeasure = curatedBank(GEO_CURATED.geoMeasure, 'geomeas');
@@ -4047,16 +4377,125 @@ function freshTestState() {
   state.streak = 0;
   state.totalCorrect = 0;
   state.mixCorrect = 0;
+  state.dailyStreak = 0;
+  state.bestDailyStreak = 0;
+  state.lastPlayDate = '';
   GEN_TOPIC = null;
   save();
 }
 
+function buildParentReport() {
+  const band = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  const rows = TOPICS.map(t => {
+    const lvl = state.difficulty[t.id] || 1;
+    const p = state.progress[t.id] || 0;
+    const answered = state.answered && state.answered[t.id]
+      ? ((state.answered[t.id].ids || []).length + (state.answered[t.id].gen || []).length)
+      : 0;
+    return { name: t.name, cat: t.cat, level: LEVEL_NAMES[lvl], progress: Math.min(p, TARGET_COMPLETIONS_PER_TOPIC), answered, medal: hasMedal(t.id) };
+  }).filter(r => r.progress || r.answered || r.medal);
+  const byCat = {};
+  CATS.forEach(([c, label]) => { byCat[c] = { label, done: TOPICS.filter(t => t.cat === c && hasMedal(t.id)).length, total: TOPICS.filter(t => t.cat === c).length }; });
+  const suggest = suggestTopics().map(t => t.name.replace(/^[^\s]+\s/, ''));
+  const labStars = (typeof labTotalStars === 'function') ? labTotalStars() : 0;
+  return {
+    name: state.playerName || 'Explorer',
+    band: band.label + ' (ages about ' + band.ages + ')',
+    score: state.score,
+    best: state.best,
+    streak: state.bestStreak,
+    daily: toInt(state.dailyStreak),
+    bestDaily: toInt(state.bestDailyStreak),
+    totalCorrect: toInt(state.totalCorrect),
+    labStars,
+    progressPct: overallProgress(),
+    byCat,
+    rows,
+    suggest,
+    text: [
+      'Science & Math Adventure — Progress report',
+      'Player: ' + (state.playerName || 'Explorer'),
+      'Age band: ' + band.label + ' (~' + band.ages + ')',
+      'Score: ' + state.score + ' (best ' + state.best + ')',
+      'Best answer streak: ' + state.bestStreak,
+      'Daily streak: ' + toInt(state.dailyStreak) + ' (best ' + toInt(state.bestDailyStreak) + ')',
+      'Total correct: ' + toInt(state.totalCorrect),
+      'Overall progress: ' + overallProgress() + '%',
+      'Chain Reaction Lab stars: ' + labStars + '/27',
+      'Suggested next: ' + (suggest.join(', ') || 'any topic'),
+      'Topics practiced: ' + (rows.length ? rows.map(r => r.name + ' [' + r.level + '] ' + r.progress + '/' + TARGET_COMPLETIONS_PER_TOPIC).join('; ') : 'none yet')
+    ].join('\n')
+  };
+}
+function renderParentReport() {
+  const r = buildParentReport();
+  const catHtml = Object.keys(r.byCat).map(k => {
+    const c = r.byCat[k];
+    return '<li>' + esc(c.label) + ': ' + c.done + '/' + c.total + ' topic medals</li>';
+  }).join('');
+  const table = r.rows.length
+    ? '<table class="report-table"><thead><tr><th>Topic</th><th>Level</th><th>Medal path</th><th>Answered</th></tr></thead><tbody>' +
+      r.rows.map(row => '<tr><td>' + esc(row.name) + (row.medal ? ' ✅' : '') + '</td><td>' + esc(row.level) + '</td><td>' + row.progress + '/' + TARGET_COMPLETIONS_PER_TOPIC + '</td><td>' + row.answered + '</td></tr>').join('') +
+      '</tbody></table>'
+    : '<p>No practice saved yet — pick a topic and try a few questions!</p>';
+  return `<div class="report-block"><h4>Snapshot</h4>
+    <ul>
+      <li><b>${esc(r.name)}</b> · ${esc(r.band)}</li>
+      <li>Score ${r.score} (best ${r.best}) · Best streak ${r.streak}</li>
+      <li>Daily streak ${r.daily} (best ${r.bestDaily}) · Total correct ${r.totalCorrect}</li>
+      <li>Overall progress ${r.progressPct}% · Lab stars ${r.labStars}/27</li>
+      <li>Suggested next: ${esc(r.suggest.join(', ') || 'any topic')}</li>
+    </ul></div>
+    <div class="report-block"><h4>Subjects</h4><ul>${catHtml}</ul></div>
+    <div class="report-block"><h4>Topics practiced</h4>${table}</div>
+    <p class="report-meta">All data stays on this device. Reset progress is in Settings.</p>`;
+}
+function openReport() {
+  cancelAutoNext();
+  closeSettings();
+  const m = $('report-modal');
+  if (!m) return;
+  const body = $('report-body');
+  if (body) body.innerHTML = renderParentReport();
+  const copy = $('report-copy');
+  if (copy) copy.textContent = 'Copy summary';
+  m.style.display = 'block';
+  m.setAttribute('aria-hidden', 'false');
+  try { ($('report-close') || m).focus(); } catch (e) {}
+}
+function closeReport() {
+  const m = $('report-modal');
+  if (!m) return;
+  m.style.display = 'none';
+  m.setAttribute('aria-hidden', 'true');
+}
+function copyParentReport() {
+  const text = buildParentReport().text;
+  const btn = $('report-copy');
+  const mark = () => { if (btn) btn.textContent = 'Copied!'; };
+  try {
+    const proto = (window.location && window.location.protocol) || '';
+    if (proto !== 'file:' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(mark, () => {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        if (ta.parentNode) ta.parentNode.removeChild(ta); mark();
+      });
+      return;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); if (ta.parentNode) ta.parentNode.removeChild(ta); mark();
+  } catch (e) {}
+}
 function openSettings() {
   cancelAutoNext();
   const m = $('settings-modal');
   if (!m) return;
   if ($('reset-confirm')) $('reset-confirm').value = '';
   if ($('reset-error')) $('reset-error').textContent = '';
+  syncSettingsAgeRadios();
   m.style.display = 'block';
   m.setAttribute('aria-hidden', 'false');
   try { $('reset-confirm').focus(); } catch (e) {}
@@ -4096,6 +4535,10 @@ const BADGES = [
   {id:'cat-physics', e:'⚙️', n:'Physics Medal', d:'Finish every Physics topic', test:s => catDone(s, 'physics')},
   {id:'cat-geometry', e:'📐', n:'Geometry Medal', d:'Finish every Geometry topic', test:s => catDone(s, 'geometry')},
   {id:'fireworks', e:'🎆', n:'Fireworks Champ', d:'Win the fireworks challenge', test:s => !!s.fireworksWon},
+  {id:'daily3', e:'📅', n:'Comeback Kid', d:'3-day daily play streak', test:s => (s.bestDailyStreak || 0) >= 3},
+  {id:'daily7', e:'🗓️', n:'Week Warrior', d:'7-day daily play streak', test:s => (s.bestDailyStreak || 0) >= 7},
+  {id:'decimals5', e:'💯', n:'Decimal Detective', d:'5 right in Decimals & Percent', test:s => (s.progress && (s.progress.decimalsPercent || 0) >= 5)},
+  {id:'elec5', e:'⚡', n:'Circuit Champ', d:'5 right in Electricity', test:s => (s.progress && (s.progress.electricity || 0) >= 5)},
 ];
 function catDone(s, c) { return TOPICS.filter(t => t.cat === c).every(t => (s.medals || []).includes(t.id) || (s.progress[t.id] || 0) >= TARGET_COMPLETIONS_PER_TOPIC); }
 function checkBadges() {
@@ -4149,15 +4592,46 @@ function updateNavMarks() { TOPICS.forEach(t => { const el = $('done-' + t.id); 
 function setActive(id) { document.querySelectorAll('#topic-nav button').forEach(b => b.classList.toggle('active', !!id && b.dataset.topic === id)); }
 function cleanupDemo() { if (demoCleanup) { try { demoCleanup(); } catch (e) {} demoCleanup = null; } }
 function showWelcome() {
+  cancelAutoNext(); cleanupDemo(); mixMode = false; currentTopic = null; setActive(null);
+  const band = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  const tips = isOlderBand()
+    ? '<li>💯 Try <b>Decimals & Percent</b> and <b>Electricity</b> — short lessons with real explainers.</li><li>⭐ Smart Mix leans toward bigger-kid topics while still mixing everything.</li>'
+    : '<li>🔢 Start with <b>Counting</b>, <b>Addition</b>, or <b>Living Things</b>.</li><li>⭐ Levels stay gentle at first; right answers in a row move you up.</li>';
+  const suggestions = suggestTopics().map(t => `<button type="button" data-suggest="${t.id}">${t.name}</button>`).join('');
+  $('app-content').innerHTML = `<div class="learn-section"><h3>👋 Welcome, ${escHtml(state.playerName || 'Explorer')}!</h3>
+  <p>You are a <b>${esc(band.label)}</b> (ages about ${esc(band.ages)}, within the app’s ages 6–12). Pick a topic above to <b>learn</b>, then <b>practice</b>. Answered questions do not come back. <b>Geometry</b> covers shapes, angles, measuring, and 3D solids.</p>
+  <p class="daily-streak" style="margin:8px 0">${toInt(state.dailyStreak) ? ('📅 Daily streak: ' + toInt(state.dailyStreak) + ' day' + (toInt(state.dailyStreak) === 1 ? '' : 's')) : '📅 Play today to start a daily streak!'}</p>
+  <p><b>Try one of these next:</b></p>
+  <div class="welcome-suggest">${suggestions}</div>
+  <ul><li>📖 Read the short lesson, then tap <b>Let's Practice</b>.</li>${tips}
+  <li>🔥 Streaks win stickers. 📊 <b>My Progress</b> shows a parent/teacher summary.</li>
+  <li>🧪 Build machines in the <b>Chain Reaction Lab</b>. 🌙 Try <b>Moon Phases</b>.</li>
+  <li>📱 Best in <b>Safari</b> or <b>Chrome</b> (not inside WhatsApp or Drive preview).</li></ul></div>`;
+  $('app-content').querySelectorAll('[data-suggest]').forEach(b => b.addEventListener('click', () => showLearn(b.getAttribute('data-suggest'))));
+  $('next-problem').style.display = 'none';
+}
+function showOnboarding() {
   cancelAutoNext(); cleanupDemo();
-  $('app-content').innerHTML = `<div class="learn-section"><h3>👋 Welcome, ${escHtml(state.playerName || 'Explorer')}!</h3><p>Pick a topic above to <b>learn</b>, then <b>practice</b>. Answered questions do not come back. Geometry adds shapes, angles, measuring, and 3D solids.</p>
-  <ul><li>🔥 Get answers right in a row for a <b>streak</b> and win stickers.</li><li>🎲 Try the <b>Smart Mix Quiz</b> for surprise questions from every subject.</li><li>⭐ Each section remembers a level: <b>Easy</b>, <b>Intermediate</b>, or <b>Advanced</b>. Right answers in a row move you up.</li><li>🧪 New! Build crazy chain-reaction machines in the <b>Chain Reaction Lab</b>.</li><li>🌙 Try the <b>Moon Phases</b> lab in Astronomy.</li><li>⚙️ Play with the <b>Gears</b>, <b>Pulleys</b> and <b>Levers</b> labs in Physics!</li><li>🎆 Fill the progress bar by finishing topics and Chain Reaction Lab levels (or beat the 🎆 challenge) for <b>fireworks</b>!</li><li>📱 Best in <b>Safari</b> or <b>Chrome</b> (not inside WhatsApp or Drive preview).</li></ul></div>`;
+  const band = AGE_BANDS[normalizeAgeBand(state.ageBand)];
+  $('app-content').innerHTML = `<div class="learn-section onboard"><h3>🚀 Let's get started, ${escHtml(state.playerName || 'Explorer')}!</h3>
+  <p>You chose <b>${esc(band.label)}</b> (ages about ${esc(band.ages)}). Here is how to play:</p>
+  <div class="onboard-steps">
+    <div class="onboard-card"><h4>1. Learn</h4><p>Tap a topic. Read the short lesson. Try the lab if there is one.</p></div>
+    <div class="onboard-card"><h4>2. Practice</h4><p>Answer questions. Hints help. After you answer, a short explainer teaches the idea.</p></div>
+    <div class="onboard-card"><h4>3. Grow</h4><p>Easy → Intermediate → Advanced. Streaks earn stickers. Parents can open <b>My Progress</b>.</p></div>
+  </div>
+  <div class="onboard-actions"><button type="button" class="practice-button" id="onboard-go">Got it — let's explore! 🌟</button></div></div>`;
+  $('onboard-go').onclick = () => { state.onboarded = true; save(); showWelcome(); };
   $('next-problem').style.display = 'none';
 }
 function showLearn(id) {
   cancelAutoNext(); cleanupDemo(); mixMode = false; currentTopic = id; setActive(id);
+  maybeSeedOlderLevel(id); save();
   const t = TOPIC_MAP[id];
-  $('app-content').innerHTML = `<div class="learn-section"><div class="level-line">${levelBadgeHtml(id)}</div>${t.learn}</div><div id="demo-host"></div><button class="practice-button" id="go-practice" type="button">Let's Practice! 🎯</button>`;
+  const bandNote = (id === 'decimalsPercent' || id === 'electricity')
+    ? '<p class="report-meta">Built especially for Big Explorers (ages about 9–12). Younger explorers can still try it with hints!</p>'
+    : '';
+  $('app-content').innerHTML = `<div class="learn-section"><div class="level-line">${levelBadgeHtml(id)}</div>${bandNote}${t.learn}</div><div id="demo-host"></div><button class="practice-button" id="go-practice" type="button">Let's Practice! 🎯</button>`;
   if (t.demo) demoCleanup = t.demo($('demo-host'));
   $('go-practice').onclick = newProblem;
   $('next-problem').style.display = 'none';
@@ -4172,9 +4646,9 @@ function newProblem() {
   while (guard < (mixMode ? 40 : 1)) {
     guard++;
     if (mixMode) {
-      const choices = ALL_TOPIC_IDS.filter(id => !tried[id]);
-      if (!choices.length) break;
-      currentTopic = pick(choices);
+      const next = weightedMixTopic(tried);
+      if (!next) break;
+      currentTopic = next;
       tried[currentTopic] = 1;
       setActive(null);
     }
@@ -4198,7 +4672,7 @@ function newProblem() {
     ${flash}
     <p class="q">${current.q}</p>${current.visual ? `<div class="visual">${current.visual}</div>` : ''}${input}
     <div class="action-buttons">${current.type === 'num' ? '<button class="check-btn" id="check-btn" type="button">Check ✔️</button>' : ''}<button class="help-btn" id="hint-btn" type="button">Hint 💡</button></div>
-    <div id="hint-area"></div><div id="feedback"></div></div>`;
+    <div id="hint-area"></div><div id="feedback" role="status" aria-live="polite"></div></div>`;
   if (current.type === 'num') {
     const inp = $('answer-input');
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
@@ -4249,8 +4723,9 @@ function checkAnswer() {
       const d = applyDifficultyOutcome(currentTopic, 'clean');
       if (d.delta) announceLevel(d, currentTopic);
     } else applyDifficultyOutcome(currentTopic, 'recover');
-    setFb(pick(['Awesome! 🎉','Great job! ⭐','You got it! 🙌','Super smart! 🧠','Woohoo! 🚀','Brilliant! 🌈']) + (current.explain ? ' ' + current.explain : ''), true);
+    setFb(pick(['Awesome! 🎉','Great job! ⭐','You got it! 🙌','Super smart! 🧠','Woohoo! 🚀','Brilliant! 🌈']), true, current.explain || '');
     markChoices(); catRun();
+    recordDailyPlay();
     if (state.streak % 5 === 0) { toast('🔥 ' + state.streak + ' in a row! Amazing!'); burst(['🎉','⭐','🌟','🎊','✨'], 26); }
     save(); updateScores(); updateProgress(); updateNavMarks(); checkBadges();
     $('next-problem').style.display = 'inline-block';
@@ -4265,7 +4740,8 @@ function checkAnswer() {
       commitQuestion(currentTopic, current);
       const d = applyDifficultyOutcome(currentTopic, 'wrong');
       if (d.delta) announceLevel(d, currentTopic);
-      setFb('Good try! The answer is ' + formatAns(current.a) + '.' + (current.explain ? ' ' + current.explain : ''), false);
+      setFb('Good try! The answer is ' + formatAns(current.a) + '.', false, current.explain || '');
+      recordDailyPlay();
       markChoices();
       $('next-problem').style.display = 'inline-block';
     } else {
@@ -4281,7 +4757,24 @@ function markChoices() {
   document.querySelectorAll('.choices button').forEach(b => { const o = current.options[+b.dataset.i];
     if (String(o) === String(current.a)) b.classList.add('right'); else if (o === picked) b.classList.add('wrong'); });
 }
-function setFb(msg, ok) { const f = $('feedback'); f.textContent = msg; f.className = ok ? 'correct' : 'incorrect'; }
+function setFb(msg, ok, explain) {
+  const f = $('feedback'); if (!f) return;
+  f.className = ok ? 'correct' : 'incorrect';
+  const host = f.parentNode;
+  let box = $('explain-box');
+  if (box) box.remove();
+  if (explain) {
+    f.textContent = msg;
+    box = document.createElement('div');
+    box.id = 'explain-box';
+    box.className = 'explain-box';
+    box.setAttribute('role', 'note');
+    box.textContent = '💡 ' + explain;
+    if (host) host.insertBefore(box, f.nextSibling);
+  } else {
+    f.textContent = msg;
+  }
+}
 function updateScores() { $('score-value').textContent = state.score; $('best-score-value').textContent = state.best; $('streak-value').textContent = state.streak; $('best-streak-value').textContent = state.bestStreak; }
 function overallProgress() {
   const topicSum = ALL_TOPIC_IDS.reduce((a, id) => a + Math.min(state.progress[id] || 0, TARGET_COMPLETIONS_PER_TOPIC), 0);
@@ -4379,7 +4872,7 @@ function setupOpenTips() {
 const AUTO_NEXT_MS = 1100;
 let autoNextTimer = null;
 function cancelAutoNext() { if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; } }
-function anyModalOpen() { return ['challenge-modal','rewards-modal','name-modal','about-modal','settings-modal'].some(id => { const m = $(id); return m && m.style.display === 'block'; }) || ($('fireworks-canvas') && $('fireworks-canvas').style.display === 'block'); }
+function anyModalOpen() { return ['challenge-modal','rewards-modal','name-modal','about-modal','settings-modal','report-modal'].some(id => { const m = $(id); return m && m.style.display === 'block'; }) || ($('fireworks-canvas') && $('fireworks-canvas').style.display === 'block'); }
 function scheduleAutoNext() {
   cancelAutoNext();
   const topic = currentTopic, q = current;
@@ -4422,12 +4915,23 @@ function toggleSound() { state.soundOn = !state.soundOn; save(); renderSoundBtn(
 function escHtml(x) { return String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderPlayer() { const t = $('player-hi-text'); if (t) t.textContent = state.playerName ? `Hi, ${state.playerName}! 👋` : 'Hi, Explorer! 👋'; }
 function setPlayerName(raw) { const n = cleanName(raw); if (!n) return false; state.playerName = n; save(); renderPlayer(); return true; }
-function openNameModal() { cancelAutoNext(); const i = $('name-input'); i.value = state.playerName || ''; $('name-error').textContent = ''; $('name-modal').style.display = 'block'; try { i.focus(); } catch (e) {} }
+function openNameModal() {
+  cancelAutoNext();
+  const i = $('name-input');
+  i.value = state.playerName || '';
+  $('name-error').textContent = '';
+  syncSettingsAgeRadios();
+  $('name-modal').style.display = 'block';
+  try { i.focus(); } catch (e) {}
+}
 function submitName() {
   const raw = $('name-input').value; const err = nameError(raw);
   if (err) { $('name-error').textContent = err; return; }
+  setAgeBand(selectedAgeBand('age-band'), false);
   setPlayerName(raw); $('name-modal').style.display = 'none'; ensureAudio(); sfx('tap');
-  if (!currentTopic) showWelcome();
+  renderAgeChip(); updateSubtitle();
+  if (!state.onboarded) showOnboarding();
+  else if (!currentTopic) showWelcome();
 }
 
 /* ================= ABOUT / SUPPORT ================= */
@@ -4520,13 +5024,36 @@ function bindAbout() {
 }
 
 /* ================= INIT ================= */
+function bindGlobalKeys() {
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (aboutIsOpen()) { e.preventDefault(); closeAbout(); return; }
+      if ($('report-modal') && $('report-modal').style.display === 'block') { e.preventDefault(); closeReport(); return; }
+      if ($('settings-modal') && $('settings-modal').style.display === 'block') { e.preventDefault(); closeSettings(); return; }
+      if ($('rewards-modal') && $('rewards-modal').style.display === 'block') { e.preventDefault(); $('rewards-modal').style.display = 'none'; return; }
+      if ($('challenge-modal') && $('challenge-modal').style.display === 'block') { e.preventDefault(); $('challenge-modal').style.display = 'none'; return; }
+      if ($('name-modal') && $('name-modal').style.display === 'block' && state.playerName) { e.preventDefault(); $('name-modal').style.display = 'none'; return; }
+    }
+    if (anyModalOpen()) return;
+    if (!current || answered || current.type !== 'mc') return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4 && current.options && current.options[n - 1] != null) {
+      const btn = document.querySelector('.choices button[data-i="' + (n - 1) + '"]');
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    }
+  });
+}
 function initializeApp() {
   syncMedals(); save();
   setupOpenTips();
-  buildNav(); updateScores(); updateProgress(); renderShelf(); showWelcome();
+  buildNav(); updateScores(); updateProgress(); renderShelf();
+  renderAgeChip(); updateSubtitle(); renderDailyStreak();
+  if (state.playerName && !state.onboarded) showOnboarding();
+  else showWelcome();
   $('next-problem').onclick = newProblem;
   $('smart-mix-btn').onclick = () => { mixMode = true; newProblem(); };
   $('lab-btn').onclick = () => { sfx('tap'); showLabMenu(); };
+  if ($('summary-btn')) $('summary-btn').onclick = () => { sfx('tap'); openReport(); };
   $('rewards-btn').onclick = () => { renderBadgeGrid(); $('rewards-modal').style.display = 'block'; };
   $('rewards-close').onclick = () => { $('rewards-modal').style.display = 'none'; };
   $('challenge-fireworks-btn').onclick = openChallenge;
@@ -4538,15 +5065,22 @@ function initializeApp() {
   ensureAllBanks();
   if ($('settings-btn')) $('settings-btn').onclick = openSettings;
   if ($('settings-close')) $('settings-close').onclick = closeSettings;
+  if ($('settings-summary-btn')) $('settings-summary-btn').onclick = () => { sfx('tap'); openReport(); };
+  document.querySelectorAll('input[name="settings-age-band"]').forEach(r => {
+    r.addEventListener('change', () => { if (r.checked) { setAgeBand(r.value); toast('Age band: ' + ageBandLabel(r.value)); if (!currentTopic) showWelcome(); } });
+  });
   if ($('reset-progress-btn')) $('reset-progress-btn').onclick = tryResetProgress;
   if ($('reset-confirm')) $('reset-confirm').addEventListener('keydown', e => { if (e.key === 'Enter') tryResetProgress(); });
+  if ($('report-close')) $('report-close').onclick = closeReport;
+  if ($('report-copy')) $('report-copy').onclick = copyParentReport;
+  if ($('report-modal')) $('report-modal').addEventListener('click', e => { if (e.target === $('report-modal')) closeReport(); });
   applyTheme(state.theme, false);
   if ($('theme-btn')) $('theme-btn').onclick = toggleTheme;
   $('change-name-btn').onclick = openNameModal;
   $('name-start').onclick = submitName;
   $('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
   bindAbout();
-  // iOS: unlock audio on the first user gesture
+  bindGlobalKeys();
   document.addEventListener('pointerdown', function unlock() { ensureAudio(); document.removeEventListener('pointerdown', unlock); });
   renderPlayer();
   if (!state.playerName) openNameModal();
@@ -4669,6 +5203,8 @@ window.SMA = {
   genWordProblem: genWordProblem,
   genEqFractions: genEqFractions,
   genAddFractions: genAddFractions,
+  genDecimalsPercent: genDecimalsPercent,
+  genElectricity: genElectricity,
   genPerimeter: genPerimeter,
   genTriangleArea: genTriangleArea,
   genGeo2d: genGeo2d,
@@ -4690,6 +5226,18 @@ window.SMA = {
   SCHEMA_V: SCHEMA_V,
   TOPIC_MERGES: TOPIC_MERGES,
   CATS: CATS,
+  AGE_BANDS: AGE_BANDS,
+  normalizeAgeBand: normalizeAgeBand,
+  setAgeBand: setAgeBand,
+  isOlderBand: isOlderBand,
+  buildParentReport: buildParentReport,
+  recordDailyPlay: recordDailyPlay,
+  suggestTopics: suggestTopics,
+  weightedMixTopic: weightedMixTopic,
+  maybeSeedOlderLevel: maybeSeedOlderLevel,
+  showOnboarding: showOnboarding,
+  showWelcome: showWelcome,
+  ELECTRICITY_MC: ELECTRICITY_MC,
   normalizeState: normalizeState,
   migrateMergedTopics: migrateMergedTopics,
   legacySigMap: legacySigMap,
