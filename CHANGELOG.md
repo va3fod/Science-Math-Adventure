@@ -1,16 +1,18 @@
 # Changelog
 
-## 2.6.4
+## 2.6.4 (release)
 
-- Phone/iPad QA fixes from V2.6.3 visual review:
-  - Sticky bottom age badge + score while playing (Young ↔ Big always reachable)
-  - Section menu uses accordion categories + horizontal pill scroll on phone; Lab only from the top Lab button
-  - Compact header in short landscape (≤500px height); Dark theme moved into Settings on phone
-  - Kid-facing copy (tile blurbs, chip ⇄, lab subtitles) at least ~12px; sticker hint no longer letter-spaced
-  - Toast sits above the sticky bar and ignores taps; Settings stacks Progress / theme / RESET; About & gear meet 44px taps
+Shipped phone/iPad QA polish as the main release.
+
+- Sticky bottom age badge + score while playing (Young ↔ Big always reachable)
+- Section menu uses accordion categories + horizontal pill scroll on phone; Lab only from the top Lab button
+- Compact header in short landscape (≤500px height); Dark theme moved into Settings on phone
+- Kid-facing copy (tile blurbs, chip ⇄, lab subtitles) at least ~12px; sticker hint no longer letter-spaced
+- Toast sits above the sticky bar and ignores taps; Settings stacks Progress / theme / RESET; About & gear meet 44px taps
 - After first-visit onboarding (“Start exploring!”), the page scrolls back to the top so age tiles stay first
 - Name modal denser in short landscape
-- Version label is V2.6.4
+- Includes V2.6.0–2.6.3: ages 6–12 adventures, Decimals & Percent, Electricity, My Progress, daily streak, onboarding, clickable header badge, top age tiles
+- Version label is V2.6.4 · single-file build `Science_Math_Adventure_V2.6.4.html`
 
 ## 2.6.3 (release)
 
