@@ -6,7 +6,14 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**V2.6.3** puts large Young/Big adventure **tiles at the top** (before sections) and tightens the phone/tablet welcome UI; **V2.6.2** made the header age badge clickable; **V2.6.1** made age bands change the **section menus** themselves. **V2.6.0** added Decimals & Percent, Electricity, parent progress report, daily streaks, and onboarding. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+**Current release: V2.6.3.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+
+## What's new in V2.6
+
+- **Young Explorer (6–8)** and **Big Explorer (9–12)** show **different section menus** (not just harder questions)
+- Pick with large **tiles at the top**, or tap the age badge next to your name (⇄). Settings keeps a parent control
+- New Math: **Decimals & Percent**. New Science: **Electricity** (circuit lab + explainers)
+- **My Progress** report for parents/teachers, daily streak, first-visit onboarding, denser phone/tablet layout
 
 ## Features
 
