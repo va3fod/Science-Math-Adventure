@@ -84,8 +84,8 @@ describe('end to end', { concurrency: 1 }, () => {
     await start();
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
-    assert.match(welcome, /Geometry/);
-    assert.match(await page.textContent('header'), /V2\.6\.0/);
+    assert.match(welcome, /Choose your adventure|Young Explorer/);
+    assert.match(await page.textContent('header'), /V2\.6\.1/);
     await page.click('button[data-topic="geo2d"]');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -162,21 +162,39 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForFunction(() => /Welcome/.test(document.getElementById('app-content').textContent));
   });
 
-  test('menu: Math and Geometry sections list the right topics (phone width)', async () => {
+  test('menu: age bands change Math/Geometry/Science section lineups', async () => {
     await start();
-    const groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
+    // Welcome shows the age toggle; default after start() is Young Explorer.
+    assert.match(await page.textContent('#app-content'), /Choose your adventure|Young Explorer/);
+    let groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
       title: g.querySelector('h4').textContent.trim(),
-      topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.textContent.replace('✅', '').trim())
+      topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
     })));
-    const math = groups.find(g => /Math/.test(g.title));
-    const geo = groups.find(g => /Geometry/.test(g.title));
-    assert.deepEqual(math.topics, ['🔢 Counting', '🐊 Compare', '➕ Addition', '➖ Subtraction', '🏠 Place Value', '✖️ Times Tables', '➗ Sharing', '🧩 Multiples', '📖 Word Problems', '🍕 Same Fractions', '🍰 Add Fractions', '💯 Decimals & Percent']);
-    assert.deepEqual(geo.topics, ['🔷 2D Shapes', '📐 Angles', '📏 Perimeter', '🔺 Triangle Area', '📏 Measure', '🧊 3D Shapes']);
-    const science = groups.find(g => /Science/.test(g.title));
-    assert.ok(science.topics.includes('⚡ Electricity'));
-    assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
+    let math = groups.find(g => /Math/.test(g.title));
+    let geo = groups.find(g => /Geometry/.test(g.title));
+    let science = groups.find(g => /Science/.test(g.title));
+    assert.deepEqual(math.topics, ['counting', 'compare', 'basicAddition', 'basicSubtraction', 'placeValue', 'wordProblems']);
+    assert.deepEqual(geo.topics, ['geo2d', 'perimeter']);
+    assert.ok(!science.topics.includes('electricity'));
+    assert.equal(await page.locator('#topic-nav button[data-topic="decimalsPercent"]').count(), 0);
     await page.locator('#topic-nav').scrollIntoViewIfNeeded();
     await saveShot('menu-math-geometry-phone.png')();
+
+    // Switch to Big Explorer on the welcome page — menu lineup must change.
+    await page.click('input[name="welcome-age-band"][value="older"]');
+    await page.waitForFunction(() => document.querySelector('#topic-nav button[data-topic="decimalsPercent"]'));
+    groups = await page.evaluate(() => [...document.querySelectorAll('#topic-nav .nav-group')].map(g => ({
+      title: g.querySelector('h4').textContent.trim(),
+      topics: [...g.querySelectorAll('button[data-topic]')].map(b => b.dataset.topic)
+    })));
+    math = groups.find(g => /Math/.test(g.title));
+    geo = groups.find(g => /Geometry/.test(g.title));
+    science = groups.find(g => /Science/.test(g.title));
+    assert.ok(math.topics.includes('decimalsPercent') && math.topics.includes('multiplication'));
+    assert.equal(math.topics.includes('counting'), false);
+    assert.ok(geo.topics.includes('geoAngles') && geo.topics.includes('geo3d'));
+    assert.ok(science.topics.includes('electricity'));
+    assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
     await page.click('button[data-topic="perimeter"]');
     await page.click('#go-practice');
     await page.waitForSelector('.problem-area');
@@ -200,17 +218,21 @@ describe('end to end', { concurrency: 1 }, () => {
     });
     await page.reload();
     await page.waitForFunction(() => window.SMA && SMA.state);
-    const got = await page.evaluate(() => ({
-      name: SMA.state.playerName,
-      score: SMA.state.score,
-      level: SMA.getLevel('geoAngles'),
-      ang: SMA.state.answered.geoAngles && SMA.state.answered.geoAngles.gen,
-      shapes: SMA.state.answered.geo2d && SMA.state.answered.geo2d.gen,
-      oldKeys: ['angles', 'shapes'].filter(k => SMA.state.answered[k] || SMA.state.progress[k] || SMA.state.difficulty[k]),
-      medals: SMA.state.medals,
-      progress: SMA.state.progress,
-      buttons: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic)
-    }));
+    const got = await page.evaluate(() => {
+      SMA.state.ageBand = 'older';
+      SMA.buildNav();
+      return {
+        name: SMA.state.playerName,
+        score: SMA.state.score,
+        level: SMA.getLevel('geoAngles'),
+        ang: SMA.state.answered.geoAngles && SMA.state.answered.geoAngles.gen,
+        shapes: SMA.state.answered.geo2d && SMA.state.answered.geo2d.gen,
+        oldKeys: ['angles', 'shapes'].filter(k => SMA.state.answered[k] || SMA.state.progress[k] || SMA.state.difficulty[k]),
+        medals: SMA.state.medals,
+        progress: SMA.state.progress,
+        buttons: [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic)
+      };
+    });
     assert.equal(got.name, 'Alex');
     assert.equal(got.score, 25);
     assert.equal(got.level, 3);
@@ -272,7 +294,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.0/);
+    assert.match(text, /Version 2\.6\.1/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

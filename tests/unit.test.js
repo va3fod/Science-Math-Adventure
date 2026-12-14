@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.0', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.1', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.0', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.0', async () => {
+  test('version label is 2.6.1', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.0/);
-    assert.match(html, /V2\.6\.0 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.5\.1'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.1/);
+    assert.match(html, /V2\.6\.1 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.0'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.0');
+    assert.equal(version, '2.6.1');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.0', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.0');
+    assert.equal(got.version, '2.6.1');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -762,6 +762,47 @@ describe('Science & Math Adventure V2.6.0', { concurrency: 1 }, () => {
     assert.equal(got.bad, 'younger');
     assert.match(got.title, /Ages 6–12/);
     assert.doesNotMatch(got.title, /6–15|10–15|Ages 6–1[456]/);
+  });
+
+  test('age bands expose different section lineups for math/science/geometry', async () => {
+    const got = await page.evaluate(() => {
+      const ids = band => SMA.topicsForBand(band).map(t => t.id);
+      const y = ids('younger'), o = ids('older');
+      const byCat = (list, cat) => SMA.TOPICS.filter(t => list.includes(t.id) && t.cat === cat).map(t => t.id);
+      return {
+        yMath: byCat(y, 'math'),
+        oMath: byCat(o, 'math'),
+        ySci: byCat(y, 'science'),
+        oSci: byCat(o, 'science'),
+        yGeo: byCat(y, 'geometry'),
+        oGeo: byCat(o, 'geometry'),
+        yHasCounting: y.includes('counting'),
+        oHasCounting: o.includes('counting'),
+        yHasDecimals: y.includes('decimalsPercent'),
+        oHasDecimals: o.includes('decimalsPercent'),
+        yHasElec: y.includes('electricity'),
+        oHasElec: o.includes('electricity'),
+        yHasAngles: y.includes('geoAngles'),
+        oHasAngles: o.includes('geoAngles'),
+        navYoung: (() => { SMA.state.ageBand = 'younger'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })(),
+        navOlder: (() => { SMA.state.ageBand = 'older'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })()
+      };
+    });
+    assert.equal(got.yHasCounting, true);
+    assert.equal(got.oHasCounting, false);
+    assert.equal(got.yHasDecimals, false);
+    assert.equal(got.oHasDecimals, true);
+    assert.equal(got.yHasElec, false);
+    assert.equal(got.oHasElec, true);
+    assert.equal(got.yHasAngles, false);
+    assert.equal(got.oHasAngles, true);
+    assert.ok(got.yMath.includes('basicAddition') && !got.oMath.includes('basicAddition'));
+    assert.ok(got.oMath.includes('multiplication') && !got.yMath.includes('multiplication'));
+    assert.deepEqual(got.yGeo, ['geo2d', 'perimeter']);
+    assert.ok(got.oGeo.includes('geo3d') && got.oGeo.includes('geoAngles'));
+    assert.ok(got.navYoung.includes('counting') && !got.navYoung.includes('decimalsPercent'));
+    assert.ok(got.navOlder.includes('decimalsPercent') && !got.navOlder.includes('counting'));
+    assert.notDeepEqual(got.navYoung, got.navOlder);
   });
 
   test('decimals & percent answers match signatures for ages 9–12 content', async () => {

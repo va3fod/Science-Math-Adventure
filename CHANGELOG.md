@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1
+
+- Age band is a clear toggle on the **welcome** page (Young Explorer 6–8 vs Big Explorer 9–12)
+- Switching bands changes the **section lineup** for Math, Geometry, Science, Astronomy, and Physics — not only the questions inside the same sections
+- Copy explains that each band is a different adventure with different sections; Smart Mix uses only the active band’s sections
+- Settings age control remains as a secondary parent option
+- Version label is V2.6.1
+
 ## 2.6.0
 
 - Target ages clarified as **6–12** (Young Explorer ~6–8, Big Explorer ~9–12)
