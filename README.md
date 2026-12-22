@@ -6,7 +6,7 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**Current release: V2.6.5.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+**Current release: V2.6.6.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, **Chemistry**, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.6.6** adds Chemistry with different Young/Big topic lineups. **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
 
 ## What's new in V2.6
 
@@ -14,6 +14,7 @@ More apps by Val: [Val apps hub](https://va3fod.github.io/)
 - Pick with large **tiles at the top**, or tap the age badge next to your name (⇄). Score and streak stay in the footer (no sticky bottom dock)
 - Phone menu uses **accordion categories** and horizontal section pills; short landscape gets a compact header
 - New Math: **Decimals & Percent**. New Science: **Electricity** (circuit lab + explainers)
+- New **Chemistry:** Young gets Mixtures + gentle Acids & Bases; Big gets Atoms & Molecules, Chemical Changes, and Acids & Bases (states of matter stay in Science)
 - **My Progress** report for parents/teachers, daily streak, first-visit onboarding, denser phone/tablet layout
 
 ## Features
@@ -27,6 +28,7 @@ More apps by Val: [Val apps hub](https://va3fod.github.io/)
 - **Geometry:** 2D Shapes, Angles, Perimeter, Triangle Area, Measure (perimeter, area, and circles), and 3D Shapes, with inline diagrams
 - **Math:** counting, comparing numbers, addition, subtraction, place value, multiplication, division, multiples, word problems, fractions (same fractions and adding fractions), and **decimals & percent**
 - **Science and space:** living things, states of matter, magnets, **electricity** (circuits lab), the water cycle, planets, sun/moon/stars, day and night, and a **Moon Phases** lab
+- **Chemistry:** mixtures and gentle acids/bases for Young Explorers; atoms & molecules, chemical changes, and acids/bases for Big Explorers (with short explainers + mini labs)
 - **Physics labs:** gears, pulleys, levers, gravity, forces, and simple machines
 - **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. Lab quiz answers and finished builds count on the Score / Streak bar, and finished lab levels fill the overall progress bar. The lab keeps its own 9-level star system and does not use the quiz Easy / Intermediate / Advanced levels
 - **Light and Dark themes:** a sun/moon button in the header switches the whole app, including labs, geometry diagrams, and canvas drawings. On a first visit it follows the device setting; after that it remembers your choice on this device
@@ -90,6 +92,10 @@ Geometry practice is mostly generated (shapes, side lengths, angles, perimeter, 
 | Gravity | 26 | 26 | 28 | 80 |
 | Push & Pull | 28 | 28 | 29 | 85 |
 | Simple Machines | 28 | 28 | 29 | 85 |
+| Mixtures | 9 | 6 | 3 | 18 |
+| Acids & Bases | 8 | 6 | 4 | 18 |
+| Atoms & Molecules | 6 | 7 | 5 | 18 |
+| Chemical Changes | 8 | 6 | 4 | 18 |
 
 ## What moved in V2.5.1
 
@@ -122,7 +128,7 @@ That clears answered questions, sets every quiz section back to Easy, and clears
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.5, as `Science_Math_Adventure_V2.6.5.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.6, as `Science_Math_Adventure_V2.6.6.html`).
 
 ## Tests
 
@@ -134,7 +140,7 @@ npm run test:e2e
 npm run test:contrast
 ```
 
-`npm test` covers generators, no-repeat storage, level moves, geometry, age bands (6–12), decimals/percent, electricity explainers, and the parent report. `npm run test:e2e` covers Geometry, menus (including Decimals & Electricity), levels, reset, and the lab. `npm run test:contrast` checks welcome, Geometry, level notes, exhaustion, and Settings in light and dark.
+`npm test` covers generators, no-repeat storage, level moves, geometry, age bands (6–12), decimals/percent, electricity + chemistry explainers, and the parent report. `npm run test:e2e` covers Geometry, menus (including Decimals, Electricity & Chemistry), levels, reset, and the lab. `npm run test:contrast` checks welcome, Geometry, level notes, exhaustion, and Settings in light and dark.
 
 ## Screenshots
 

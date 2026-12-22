@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.5', async () => {
+  test('version label is 2.6.6', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.5/);
-    assert.match(html, /V2\.6\.5 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.4'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.6/);
+    assert.match(html, /V2\.6\.6 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.5'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.5');
+    assert.equal(version, '2.6.6');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.5');
+    assert.equal(got.version, '2.6.6');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -764,7 +764,7 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
     assert.doesNotMatch(got.title, /6–15|10–15|Ages 6–1[456]/);
   });
 
-  test('age bands expose different section lineups for math/science/geometry', async () => {
+  test('age bands expose different section lineups for math/science/geometry/chemistry', async () => {
     const got = await page.evaluate(() => {
       const ids = band => SMA.topicsForBand(band).map(t => t.id);
       const y = ids('younger'), o = ids('older');
@@ -774,8 +774,11 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
         oMath: byCat(o, 'math'),
         ySci: byCat(y, 'science'),
         oSci: byCat(o, 'science'),
+        yChem: byCat(y, 'chemistry'),
+        oChem: byCat(o, 'chemistry'),
         yGeo: byCat(y, 'geometry'),
         oGeo: byCat(o, 'geometry'),
+        cats: SMA.CATS.map(c => c[0]),
         yHasCounting: y.includes('counting'),
         oHasCounting: o.includes('counting'),
         yHasDecimals: y.includes('decimalsPercent'),
@@ -784,8 +787,14 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
         oHasElec: o.includes('electricity'),
         yHasAngles: y.includes('geoAngles'),
         oHasAngles: o.includes('geoAngles'),
+        yHasMixtures: y.includes('mixtures'),
+        oHasMixtures: o.includes('mixtures'),
+        yHasAtoms: y.includes('atomsMolecules'),
+        oHasAtoms: o.includes('atomsMolecules'),
         navYoung: (() => { SMA.state.ageBand = 'younger'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })(),
-        navOlder: (() => { SMA.state.ageBand = 'older'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })()
+        navOlder: (() => { SMA.state.ageBand = 'older'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav button[data-topic]')].map(b => b.dataset.topic); })(),
+        navCatsYoung: (() => { SMA.state.ageBand = 'younger'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav details.nav-group')].map(g => g.dataset.cat); })(),
+        navCatsOlder: (() => { SMA.state.ageBand = 'older'; SMA.buildNav(); return [...document.querySelectorAll('#topic-nav details.nav-group')].map(g => g.dataset.cat); })()
       };
     });
     assert.equal(got.yHasCounting, true);
@@ -796,12 +805,22 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
     assert.equal(got.oHasElec, true);
     assert.equal(got.yHasAngles, false);
     assert.equal(got.oHasAngles, true);
+    assert.equal(got.yHasMixtures, true);
+    assert.equal(got.oHasMixtures, false);
+    assert.equal(got.yHasAtoms, false);
+    assert.equal(got.oHasAtoms, true);
+    assert.ok(got.cats.includes('chemistry'));
+    assert.deepEqual(got.yChem, ['mixtures', 'acidsBases']);
+    assert.deepEqual(got.oChem, ['acidsBases', 'atomsMolecules', 'chemicalChanges']);
+    assert.ok(got.navCatsYoung.includes('chemistry') && got.navCatsOlder.includes('chemistry'));
     assert.ok(got.yMath.includes('basicAddition') && !got.oMath.includes('basicAddition'));
     assert.ok(got.oMath.includes('multiplication') && !got.yMath.includes('multiplication'));
     assert.deepEqual(got.yGeo, ['geo2d', 'perimeter']);
     assert.ok(got.oGeo.includes('geo3d') && got.oGeo.includes('geoAngles'));
     assert.ok(got.navYoung.includes('counting') && !got.navYoung.includes('decimalsPercent'));
     assert.ok(got.navOlder.includes('decimalsPercent') && !got.navOlder.includes('counting'));
+    assert.ok(got.navYoung.includes('mixtures') && !got.navYoung.includes('atomsMolecules'));
+    assert.ok(got.navOlder.includes('atomsMolecules') && !got.navOlder.includes('mixtures'));
     assert.notDeepEqual(got.navYoung, got.navOlder);
   });
 
@@ -970,6 +989,48 @@ describe('Science & Math Adventure V2.6.5', { concurrency: 1 }, () => {
     assert.ok(got.levels[1] >= 1 && got.levels[2] >= 1 && got.levels[3] >= 1);
     assert.equal(got.missing, 0);
     assert.ok(got.total >= 12);
+  });
+
+  test('chemistry banks have levels, explainers, and no states-of-matter topic', async () => {
+    const got = await page.evaluate(() => {
+      SMA.ensureAllBanks();
+      const ids = ['mixtures', 'acidsBases', 'atomsMolecules', 'chemicalChanges'];
+      const out = {};
+      let missing = 0;
+      ids.forEach(id => {
+        const bank = SMA.TOPIC_BANKS[id] || [];
+        const levels = { 1: 0, 2: 0, 3: 0 };
+        bank.forEach(it => {
+          levels[it.level] = (levels[it.level] || 0) + 1;
+          const q = SMA.renderFixed(it);
+          if (!q.explain) missing++;
+          if (q.type === 'mc' && q.options.map(String).indexOf(String(q.a)) < 0) missing += 10;
+        });
+        out[id] = { levels, total: bank.length, topic: !!SMA.TOPIC_MAP[id], cat: SMA.TOPIC_MAP[id] && SMA.TOPIC_MAP[id].cat };
+      });
+      const chemLearn = ids.map(id => SMA.TOPIC_MAP[id].learn).join(' ');
+      return {
+        out, missing,
+        hasMatterDup: !!SMA.TOPIC_MAP.matter && SMA.TOPIC_MAP.matter.cat === 'science',
+        chemMentionsStatesAsOwnTopic: /Solid Liquid Gas|states of matter/i.test(ids.map(id => SMA.TOPIC_MAP[id].name).join(' ')),
+        learnPointsToScience: /Solid Liquid Gas/.test(chemLearn),
+        demos: {
+          mixtures: typeof SMA.TOPIC_MAP.mixtures.demo === 'function',
+          atoms: typeof SMA.TOPIC_MAP.atomsMolecules.demo === 'function'
+        }
+      };
+    });
+    assert.equal(got.missing, 0);
+    assert.equal(got.hasMatterDup, true);
+    assert.equal(got.chemMentionsStatesAsOwnTopic, false);
+    assert.equal(got.learnPointsToScience, true);
+    assert.equal(got.demos.mixtures, true);
+    assert.equal(got.demos.atoms, true);
+    ['mixtures', 'acidsBases', 'atomsMolecules', 'chemicalChanges'].forEach(id => {
+      assert.equal(got.out[id].cat, 'chemistry');
+      assert.ok(got.out[id].total >= 12, id + ' total');
+      assert.ok(got.out[id].levels[1] >= 1 && got.out[id].levels[2] >= 1 && got.out[id].levels[3] >= 1, id + ' levels');
+    });
   });
 
   test('parent report and daily streak helpers work', async () => {
