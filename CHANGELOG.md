@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.6 (release)
+
+Shipped the Chemistry category for ages 6–12 as the main release.
+
+- New **Chemistry** category with age-appropriate lineups (states of matter stay in Science — no duplicate)
+  - **Young Explorer (6–8):** Mixtures (with sort-the-mix lab), Acids & Bases (gentle kitchen science + safety)
+  - **Big Explorer (9–12):** Atoms & Molecules (with H₂O lab), Chemical Changes, plus Acids & Bases
+- Questions teach real ideas with short explainers after answers (not trivia-only)
+- Chemistry Medal + Molecule Rookie stickers; accordion nav picks up Chemistry automatically
+- Acids & Bases copy scrubbed for ages 6–12: kitchen-safe analogies, adult supervision, protective gear, “never taste chemicals” — no graphic injury or drinking-as-wrong-answer options
+- Version label is V2.6.6 · single-file build `Science_Math_Adventure_V2.6.6.html`
+
 ## 2.6.5 (release)
 
 Shipped sticky-bar removal so the victory cat stays fully visible.

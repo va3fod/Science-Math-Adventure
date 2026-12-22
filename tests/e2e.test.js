@@ -103,7 +103,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Choose your adventure|Young Explorer/);
-    assert.match(await page.textContent('header'), /V2\.6\.5/);
+    assert.match(await page.textContent('header'), /V2\.6\.6/);
     await openTopic('geo2d');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -191,10 +191,14 @@ describe('end to end', { concurrency: 1 }, () => {
     let math = groups.find(g => /Math/.test(g.title));
     let geo = groups.find(g => /Geometry/.test(g.title));
     let science = groups.find(g => /Science/.test(g.title));
+    let chemistry = groups.find(g => /Chemistry/.test(g.title));
     assert.deepEqual(math.topics, ['counting', 'compare', 'basicAddition', 'basicSubtraction', 'placeValue', 'wordProblems']);
     assert.deepEqual(geo.topics, ['geo2d', 'perimeter']);
     assert.ok(!science.topics.includes('electricity'));
+    assert.ok(chemistry, 'Young Explorer should see Chemistry');
+    assert.deepEqual(chemistry.topics, ['mixtures', 'acidsBases']);
     assert.equal(await page.locator('#topic-nav button[data-topic="decimalsPercent"]').count(), 0);
+    assert.equal(await page.locator('#topic-nav button[data-topic="atomsMolecules"]').count(), 0);
     await page.locator('#band-chooser').scrollIntoViewIfNeeded();
     await saveShot('menu-math-geometry-phone.png')();
 
@@ -217,10 +221,14 @@ describe('end to end', { concurrency: 1 }, () => {
     math = groups.find(g => /Math/.test(g.title));
     geo = groups.find(g => /Geometry/.test(g.title));
     science = groups.find(g => /Science/.test(g.title));
+    chemistry = groups.find(g => /Chemistry/.test(g.title));
     assert.ok(math.topics.includes('decimalsPercent') && math.topics.includes('multiplication'));
     assert.equal(math.topics.includes('counting'), false);
     assert.ok(geo.topics.includes('geoAngles') && geo.topics.includes('geo3d'));
     assert.ok(science.topics.includes('electricity'));
+    assert.ok(chemistry, 'Big Explorer should see Chemistry');
+    assert.deepEqual(chemistry.topics, ['acidsBases', 'atomsMolecules', 'chemicalChanges']);
+    assert.equal(await page.locator('#topic-nav button[data-topic="mixtures"]').count(), 0);
     assert.equal(await page.locator('#topic-nav button[data-topic="angles"], #topic-nav button[data-topic="shapes"]').count(), 0);
     await openTopic('perimeter');
     await page.click('#go-practice');
@@ -321,7 +329,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.5/);
+    assert.match(text, /Version 2\.6\.6/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');

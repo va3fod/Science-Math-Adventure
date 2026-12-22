@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.6.5 · Ages 6–12</title>
+<title>Science &amp; Math Adventure! V2.6.6 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -579,7 +579,7 @@ details.nav-group{margin-bottom:10px}
       </label>
       <label>
         <input type="radio" name="age-band" value="older">
-        <span><span class="age-title">🚀 Big Explorer</span><span class="age-desc">Ages 9–12 · decimals, electricity &amp; more</span></span>
+        <span><span class="age-title">🚀 Big Explorer</span><span class="age-desc">Ages 9–12 · decimals, chemistry &amp; more</span></span>
       </label>
     </fieldset>
     <div id="name-error" role="alert"></div>
@@ -597,8 +597,8 @@ details.nav-group{margin-bottom:10px}
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.6.5</p>
-    <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
+    <p id="about-version" class="about-ver">Version 2.6.6</p>
+    <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus — including Chemistry. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
       <h4>Support the developer</h4>
@@ -686,7 +686,7 @@ details.nav-group{margin-bottom:10px}
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle" id="app-subtitle">V2.6.5 · Ages 6–12 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.6.6 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
@@ -2520,6 +2520,164 @@ function electricityDemo(host) {
 }
 function genElectricity() { return serveTopic('electricity', ['A circuit needs a complete loop.', 'Conductors (metals) let charge move; insulators (rubber, plastic) resist it.']); }
 
+/* ================= CHEMISTRY (V2.6.6) — ages 6–12; no states-of-matter (that lives in Science) ================= */
+const MIXTURES_MC = [
+  ['A mixture is…', 'Two or more things put together that keep their own properties', ['A brand-new element from nowhere', 'Only one pure metal', 'Something that is never separable'], 'In a mixture, the parts are still themselves — you can often sort them again.', 1],
+  ['Trail mix with nuts and raisins is a…', 'Mixture', ['New element', 'Planet', 'Magnet'], 'You can still see (and pick out) the nuts and raisins — classic mixture!', 1],
+  ['Can you usually separate a salad back into lettuce and tomatoes?', 'Yes — pick the pieces apart', ['No, never', 'Only with lightning', 'Only on the Moon'], 'Many mixtures are easy to separate by hand, sifting, or filtering.', 1],
+  ['Sand mixed with pebbles is still…', 'A mixture of sand and pebbles', ['One new rock type only', 'A gas', 'Not matter'], 'Each piece stays sand or pebble — mixed, not chemically changed.', 1],
+  ['Sugar stirred into warm water mostly…', 'Dissolves and spreads through the water', ['Turns into ice instantly', 'Becomes a magnet', 'Disappears from the universe'], 'Dissolving means tiny bits spread out so the drink tastes sweet everywhere.', 1],
+  ['A solution is a special mixture where…', 'One substance dissolves evenly into another', ['Nothing mixes', 'Everything becomes solid rock', 'Colors must be purple'], 'Sugar water is a solution: sugar spreads evenly through the water.', 1],
+  ['Oil floating on top of water shows…', 'Some liquids do not mix well', ['Oil is not matter', 'Water always sinks under air only', 'Mixtures never separate'], 'Oil and water stay in layers — you can still tell them apart.', 1],
+  ['Filtering muddy water through a cloth can…', 'Catch the dirt and let clearer water through', ['Create a new planet', 'Turn mud into gold', 'Make magnets'], 'Filters separate undissolved bits from a liquid.', 1],
+  ['Is air a mixture?', 'Yes — mostly nitrogen and oxygen mixed', ['No — air is one pure metal', 'No — air is empty space', 'Only on Tuesdays'], 'The air we breathe is a mixture of gases, mostly nitrogen and oxygen.', 2],
+  ['Salt water is a solution because…', 'Salt dissolves evenly in the water', ['Salt floats as big cubes forever', 'Water turns into salt', 'Salt becomes a gas always'], 'You cannot see salt crystals after it dissolves, but the salt is still there.', 2],
+  ['Which is the best way to separate iron nails from sand?', 'Use a magnet to pull the nails', ['Blow on the sand only', 'Ask the Moon', 'Freeze the sand into ice cream'], 'Magnets attract iron/steel — a smart way to sort that mixture.', 2],
+  ['Shaking vinegar and oil makes tiny droplets, but later they…', 'Often separate into layers again', ['Become one new element forever', 'Turn into magnets', 'Disappear'], 'Temporary mixing can reverse — the parts are still oil and vinegar.', 2],
+  ['A mixture keeps the properties of its parts. That means sugar water still…', 'Tastes sweet and can pour like a liquid', ['Must be magnetic', 'Must glow in the dark', 'Cannot freeze'], 'Sweet taste + pourable liquid = sugar’s and water’s properties together.', 2],
+  ['Which is NOT a mixture?', 'A pure gold coin made of only gold atoms', ['Trail mix', 'Salt water', 'Air'], 'A pure substance is not a mixture — mixtures have more than one kind of stuff.', 2],
+  ['Evaporating salt water can leave…', 'Salt crystals behind', ['Only empty nothing', 'A new planet', 'Frozen lightning'], 'Water turns to vapor; dissolved salt stays as solid crystals.', 3],
+  ['A suspension (like muddy water) is different from sugar water because…', 'Bits may settle or look cloudy', ['It is always a pure element', 'It has no matter', 'It cannot be filtered ever'], 'Suspensions have larger bits that may settle; true solutions look clear.', 3],
+  ['Sorting laundry by color before washing is like…', 'Separating a mixture by properties', ['Making a new chemical element', 'Turning clothes into gas', 'Changing gravity'], 'You group things by a property (color) — chemistry-style sorting!', 3],
+  ['Why can you still taste lemon in lemonade?', 'Lemon juice is mixed in, so its flavor remains', ['Lemon becomes invisible metal', 'Water destroys all flavors', 'Lemons are not matter'], 'Mixtures keep properties of the parts — sour lemon flavor stays.', 1],
+];
+const ACIDS_BASES_MC = [
+  ['Lemon juice tastes sour because it is a gentle kitchen…', 'Acid', ['Base (alkali)', 'Metal gear', 'Planet'], 'Many sour foods (lemon, vinegar) are mild acids — talk about food flavors with an adult, and never taste lab or cleaning chemicals.', 1],
+  ['Hand soap often feels slippery because many soaps are mild…', 'Bases (alkaline)', ['Acids only', 'Pure magnets', 'Empty air'], 'Bases can feel slippery on skin. Keep soap for washing — never taste it as a science experiment.', 1],
+  ['Vinegar used in cooking is a kitchen…', 'Acid', ['Base that is never sour', 'Metal wire', 'Moon rock'], 'Cooking vinegar’s sour flavor comes from a weak acid — a familiar kitchen example.', 1],
+  ['Baking soda is a common kitchen…', 'Base', ['Strong acid', 'Planet', 'Insulator wire'], 'Baking soda is a mild base — great for baking and adult-supervised kitchen demos.', 1],
+  ['Before any kitchen chemistry demo, you should…', 'Ask an adult to help and follow safety rules', ['Skip the grown-up and rush ahead', 'Invent a demo with no plan', 'Mix mystery liquids for fun'], 'Adult supervision keeps demos safe. Never taste chemicals that are not ordinary food.', 1],
+  ['Red cabbage juice can change color to help show…', 'Whether a liquid is more acid or more base', ['The day of the week', 'Your age exactly', 'Magnet poles only'], 'Some plant juices act like simple indicators — colors shift with acid/base.', 2],
+  ['An indicator is something that…', 'Changes color to show acid or base', ['Makes gravity stronger', 'Turns water into gold', 'Counts planets'], 'Indicators (like cabbage juice or litmus paper) give a color clue instead of tasting.', 2],
+  ['Mixing baking soda with vinegar often makes…', 'Bubbles of gas (a fun reaction)', ['A permanent magnet', 'Solid iron nails', 'A new moon'], 'Acid + base can react and release gas bubbles — try only with an adult nearby.', 2],
+  ['Which is a kid-friendly way to explore acids and bases?', 'Adult-led kitchen demos with food items like lemon or vinegar', ['Guessing mystery bottles alone', 'Skipping the adult helper', 'Skipping safety goggles “just this once”'], 'Stick to kitchen foods and adult help. Use protective gear when your grown-up says so.', 1],
+  ['A base is also sometimes called…', 'Alkaline', ['A planet only', 'A fulcrum', 'A decimal'], '“Base” and “alkaline” are related ideas for kids’ science.', 2],
+  ['Toothpaste is often a mild…', 'Base', ['Strong acid', 'Metal conductor only', 'Moon phase'], 'Many toothpastes are mild bases that help clean teeth — spit after brushing; it is not a tasting game.', 2],
+  ['On a simple pH idea, acids are more toward…', 'Lower pH numbers', ['Only the color blue always', 'Higher than 14 always', 'Zero gravity'], 'pH is a scale: lower often means more acidic; higher often means more basic.', 3],
+  ['Pure water is close to…', 'Neutral (not strong acid or base)', ['The strongest acid', 'The strongest base', 'A metal'], 'Around the middle of the pH idea, water is roughly neutral.', 3],
+  ['Why do scientists use indicators instead of tasting?', 'Color clues are safer than tasting chemicals', ['Indicators are magnets', 'Taste always lies', 'Acids have no taste ever'], 'Indicators and protective gear beat tasting. Rule: never taste chemicals.', 2],
+  ['Orange juice is usually…', 'A bit acidic', ['A strong industrial base', 'Not matter', 'A pure element gold'], 'Citrus drinks are mild acids — that’s part of the tangy food flavor.', 1],
+  ['If cabbage juice turns a different color in soapy water, that hints the soap is…', 'More basic (alkaline)', ['A planet', 'Only sugar', 'Frozen nitrogen always'], 'Color shift toward “base” colors is a gentle clue — exact colors vary.', 3],
+  ['Acids and bases can…', 'Cancel toward neutral when mixed carefully with an adult', ['Create new moons', 'Turn off gravity', 'Erase decimals'], 'They can neutralize each other — still a job for careful adult-led demos.', 3],
+  ['The most important acids & bases safety rule is…', 'Never taste chemicals; ask an adult and use protective gear', ['Skip the adult and invent your own mix', 'Ignore labels and rush ahead', 'Ignore goggles and gloves'], 'Curiosity is great — adult help, goggles when needed, and never tasting chemicals keep you safe.', 1],
+];
+const ATOMS_MOLECULES_MC = [
+  ['Everything around you is made of tiny building bits called…', 'Atoms', ['Only stickers', 'Only sounds', 'Empty wishes'], 'Atoms are the basic building blocks of ordinary matter.', 1],
+  ['A molecule is…', 'Two or more atoms joined together', ['A single planet', 'A type of magnet only', 'A math decimal'], 'Atoms can link up to make molecules — like tiny LEGO models.', 1],
+  ['Water’s molecule is often written H₂O because it has…', '2 hydrogen atoms and 1 oxygen atom', ['2 oxygen and 0 hydrogen', 'Only gold atoms', '10 magnets'], 'H = hydrogen, O = oxygen. Two H + one O make a water molecule.', 1],
+  ['Are atoms bigger than a marble?', 'No — atoms are far too tiny to see', ['Yes — atoms are huge rocks', 'Atoms are the size of buses', 'Atoms are moons'], 'Even a dust speck holds huge numbers of atoms.', 1],
+  ['Oxygen gas we breathe is often O₂, which means…', 'Two oxygen atoms joined as a molecule', ['One lonely atom forever', 'Ten planets glued', 'A decimal percent'], 'The little “2” means two atoms of oxygen linked.', 2],
+  ['Different elements are different kinds of…', 'Atoms', ['Only colors of paint with no atoms', 'Only sounds', 'Empty boxes'], 'Gold atoms are not the same as oxygen atoms — different elements.', 2],
+  ['Carbon dioxide (CO₂) has…', '1 carbon and 2 oxygen atoms', ['2 carbons and 0 oxygen', 'Only hydrogen', 'Three magnets'], 'C = carbon, O = oxygen; CO₂ is the gas we breathe out.', 2],
+  ['If atoms are LEGO bricks, molecules are…', 'Models built from those bricks', ['The box the bricks came in only', 'The instruction paper only', 'The table legs'], 'Same idea: pieces (atoms) build bigger pieces (molecules).', 1],
+  ['Most of an atom’s mass is in the tiny center called the…', 'Nucleus', ['Empty shadow', 'Magnet sticker', 'Decimal point'], 'The nucleus holds protons (and neutrons); electrons are outside.', 3],
+  ['Electrons are…', 'Tiny parts that move around the nucleus', ['Giant planets', 'Only found on the Moon', 'Bigger than houses'], 'Electrons are very light and surround the nucleus.', 3],
+  ['Why don’t we see individual atoms with our eyes?', 'They are incredibly small', ['They are always invisible paint', 'They hide only at night', 'They are not real'], 'Special tools (not eyeballs alone) are needed to study them.', 2],
+  ['Air is mostly molecules of gases like…', 'Nitrogen and oxygen', ['Liquid steel only', 'Pure gold bars', 'Frozen lemonade only'], 'Gas molecules bounce around and fill the room.', 2],
+  ['Joining atoms into molecules is how nature builds…', 'Familiar stuff like water and air', ['Only fireworks stickers', 'Empty space with no matter', 'Decimals'], 'Everyday materials are huge collections of atoms/molecules.', 1],
+  ['H₂ is a molecule of…', 'Hydrogen (two H atoms)', ['Only oxygen', 'Only carbon', 'Only iron'], 'The subscript 2 means two hydrogen atoms bonded.', 2],
+  ['Atoms of the same element…', 'Are the same kind of building bit', ['Must be different colors always', 'Cannot make molecules', 'Are always bigger than Earth'], 'Same element ⇒ same kind of atom (gold is gold).', 3],
+  ['A chemical formula like H₂O is a short way to…', 'Count which atoms are in a molecule', ['Name a planet', 'Measure gravity only', 'Count stickers'], 'Formulas are a kid-friendly code for atom counts.', 3],
+  ['Solids, liquids, and gases are still made of…', 'Atoms and molecules', ['Only magnets', 'Only light with no matter', 'Empty numbers'], 'States of matter (in Science) describe how those bits are packed — Chemistry asks what the bits are.', 2],
+  ['The smallest piece of water that is still water is…', 'A water molecule (H₂O)', ['A single lonely proton with no partners always', 'A grain of sand', 'A lightning bolt'], 'Break H₂O further and it is no longer “water” as a molecule.', 3],
+];
+const CHEMICAL_CHANGES_MC = [
+  ['A physical change…', 'Alters shape or state but keeps the same stuff', ['Always makes a brand-new element from nothing', 'Deletes all atoms', 'Turns matter into pure silence'], 'Melting ice is still H₂O — physical change.', 1],
+  ['A chemical change…', 'Makes new substances with new properties', ['Only moves furniture', 'Only changes the volume knob', 'Never happens in kitchens'], 'Baking a cake or rusting iron makes new materials.', 1],
+  ['Melting ice cream is mostly a…', 'Physical change', ['Chemical change that makes new elements', 'Planet forming', 'Magnet flip'], 'It is still ice cream — just liquid-er. Heat changed the state.', 1],
+  ['Burning wood is a…', 'Chemical change', ['Physical change only', 'Pure sorting of a mixture', 'Moon phase'], 'Ash and smoke are different substances than the original wood.', 1],
+  ['Baking soda + vinegar bubbling often signals…', 'A chemical change (new gas forms)', ['Only a color sticker', 'Gravity turning off', 'A decimal appearing'], 'New gas bubbles are a clue that new stuff formed.', 1],
+  ['Tearing paper into scraps is usually…', 'A physical change', ['A chemical change to gold', 'Creating a new element', 'Turning paper into oxygen gas'], 'Same paper material — just smaller pieces.', 1],
+  ['Rust on an old bike is…', 'A chemical change with oxygen', ['Only paint peeling with no chemistry', 'A magnet pole swap', 'A math percent'], 'Iron reacts with oxygen (and moisture) to make rust — a new substance.', 2],
+  ['Cooking an egg until it is firm is…', 'A chemical change', ['Only a physical freeze', 'Turning the egg into a planet', 'Removing all atoms'], 'Heat changes the egg’s proteins — you cannot “uncook” it easily.', 2],
+  ['Dissolving sugar in water (no new substance) is best called…', 'A physical change / mixture process', ['Burning', 'Rusting', 'Making a new element named sugarium'], 'Sugar is still sugar — just spread out. (You can get it back by evaporating.)', 2],
+  ['Clues of a chemical change can include…', 'New color, gas bubbles, heat, or a new solid', ['Only rearranging toys', 'Changing the TV channel', 'Counting by twos'], 'Not every clue means chemistry, but together they are helpful hints.', 2],
+  ['Why is chopping a carrot usually physical?', 'You still have carrot pieces — same substance', ['Carrots become oxygen gas', 'Chopping creates rust', 'Carrots turn into magnets'], 'Smaller pieces, same material.', 1],
+  ['Photosynthesis in plants is a…', 'Chemical change that builds sugar using sunlight', ['Physical tearing only', 'A magnet demo', 'A perimeter formula'], 'Plants rearrange atoms from CO₂ and water into food molecules.', 3],
+  ['When wax melts on a warm day, the wax molecules…', 'Stay wax — they just move more freely', ['Become oxygen forever', 'Turn into iron', 'Vanish from existence'], 'Melting rearranges how molecules sit — same chemical identity.', 2],
+  ['Firework sparks involve…', 'Chemical changes releasing light and heat', ['Only physical sorting of sand', 'Turning off atoms', 'Making silent decimals'], 'New substances and energy shows are chemistry in action (watch from a safe distance!).', 3],
+  ['Opening a bag of chips (no cooking) is…', 'Not really a chemical change of the chips', ['Rusting the chips into iron', 'Burning them', 'Turning them into CO₂ only'], 'You changed the bag — the chips are the same food chemistry.', 2],
+  ['A new smell after mixing two kitchen liquids can hint…', 'A chemical change may be happening', ['That gravity increased', 'That atoms disappeared', 'That decimals melted'], 'New odors can mean new substances — still use adult supervision.', 3],
+  ['Freezing juice into a popsicle is…', 'Mostly a physical change', ['A chemical change into a new metal', 'Creating the element “popsiclium”', 'Photosynthesis'], 'Same juice stuff — colder and solid.', 1],
+  ['The big idea: chemistry asks…', 'How substances change into new substances', ['Only how tall a triangle is', 'Only star names', 'Only gear tooth counts'], 'Physical vs chemical helps you classify everyday changes.', 3],
+];
+function mixturesDemo(host) {
+  const W = 400, H = 170;
+  host.innerHTML = `<div class="demo-box"><b>🧪 Mixture Lab</b> — tap to sort trail mix<canvas></canvas><div class="info" id="mx-info"></div>
+  <button type="button" id="mx-sort" class="practice-button" style="display:inline-block;margin:6px;background:#0d9488">🥜 Sort the mix</button>
+  <button type="button" id="mx-remix" class="practice-button" style="display:inline-block;margin:6px;background:#6366f1">🔀 Mix again</button></div>`;
+  const cv = host.querySelector('canvas'), ctx = setupCanvas(cv, W, H);
+  let sorted = false;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = cssVar('--cv-label', '#4c1d95'); ctx.font = 'bold 13px Nunito, sans-serif';
+    ctx.fillText(sorted ? 'Separated parts (still a mixture you sorted!)' : 'Trail mix = mixture (parts keep their properties)', 12, 22);
+    const bits = [
+      { x: 70, y: 90, c: '#b45309', r: 14, label: '🥜' },
+      { x: 130, y: 110, c: '#dc2626', r: 10, label: '🍇' },
+      { x: 190, y: 85, c: '#ca8a04', r: 12, label: '🍫' },
+      { x: 250, y: 105, c: '#b45309', r: 14, label: '🥜' },
+      { x: 310, y: 88, c: '#dc2626', r: 10, label: '🍇' }
+    ];
+    bits.forEach((b, i) => {
+      const x = sorted ? 60 + (i % 3) * 110 : b.x;
+      const y = sorted ? (i < 3 ? 70 : 120) : b.y;
+      ctx.beginPath(); ctx.arc(x, y, b.r, 0, Math.PI * 2); ctx.fillStyle = b.c; ctx.fill();
+      ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(b.label, x, y + 5);
+    });
+    const info = $('mx-info');
+    if (info) info.textContent = sorted
+      ? 'Sorted! Each piece is still itself — mixtures can often be separated. ✅'
+      : 'Mixed together, but nuts are still nuts and raisins are still raisins.';
+  }
+  host.querySelector('#mx-sort').onclick = () => { sorted = true; draw(); sfx('tap'); };
+  host.querySelector('#mx-remix').onclick = () => { sorted = false; draw(); sfx('tap'); };
+  draw();
+  return () => {};
+}
+function atomsDemo(host) {
+  const W = 400, H = 170;
+  host.innerHTML = `<div class="demo-box"><b>⚛️ Molecule Lab</b> — tap to build a water molecule (H₂O)<canvas></canvas><div class="info" id="at-info"></div>
+  <button type="button" id="at-build" class="practice-button" style="display:inline-block;margin:6px;background:#2563eb">💧 Build H₂O</button>
+  <button type="button" id="at-apart" class="practice-button" style="display:inline-block;margin:6px;background:#64748b">🔘 Show loose atoms</button></div>`;
+  const cv = host.querySelector('canvas'), ctx = setupCanvas(cv, W, H);
+  let built = true;
+  function atom(x, y, r, fill, label) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Nunito, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(label, x, y + 5);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = cssVar('--cv-label', '#4c1d95'); ctx.font = 'bold 13px Nunito, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(built ? 'Water molecule: 2 hydrogen + 1 oxygen' : 'Loose atoms (not a water molecule yet)', 12, 22);
+    if (built) {
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(160, 100); ctx.lineTo(200, 80); ctx.lineTo(240, 100); ctx.stroke();
+      atom(200, 80, 22, '#ef4444', 'O');
+      atom(160, 100, 14, '#3b82f6', 'H');
+      atom(240, 100, 14, '#3b82f6', 'H');
+    } else {
+      atom(120, 95, 22, '#ef4444', 'O');
+      atom(220, 70, 14, '#3b82f6', 'H');
+      atom(280, 110, 14, '#3b82f6', 'H');
+    }
+    const info = $('at-info');
+    if (info) info.textContent = built
+      ? 'H₂O: atoms joined → a water molecule. Billions make a drop! ✅'
+      : 'Same atoms, not joined yet. Molecules are atoms linked together.';
+  }
+  host.querySelector('#at-build').onclick = () => { built = true; draw(); sfx('tap'); };
+  host.querySelector('#at-apart').onclick = () => { built = false; draw(); sfx('tap'); };
+  draw();
+  return () => {};
+}
+function genMixtures() { return serveTopic('mixtures', ['Mixtures keep the properties of their parts.', 'Many mixtures can be separated again (sorting, filtering, magnets).']); }
+function genAcidsBases() { return serveTopic('acidsBases', ['Sour kitchen foods are often mild acids; soapy feel often means a mild base.', 'Never taste chemicals — ask an adult, use protective gear, stick to kitchen-safe demos.']); }
+function genAtomsMolecules() { return serveTopic('atomsMolecules', ['Atoms are tiny building blocks; molecules are atoms joined.', 'H₂O means 2 hydrogen + 1 oxygen.']); }
+function genChemicalChanges() { return serveTopic('chemicalChanges', ['Physical change: same stuff, different form. Chemical change: new substances.', 'Bubbles, new color, heat, or ash can be clues.']); }
+
 /* ================= GEOMETRY (V2.5.0) =================
    Facts used by generators and the curated bank. Formulas are the only source of numeric answers.
    π is the kid-friendly approximation 3.14 (not the full constant). */
@@ -3061,6 +3219,10 @@ const TOPICS = [
   {id:'magnets', band:'both', cat:'science', name:'🧲 Magnets', gen:genMagnets, demo:magnetDemo, learn:`<h3>🧲 Magnets</h3><p>Magnets pull (<b>attract</b>) things made of <b>iron</b> or <b>steel</b> — like paperclips and nails. Not plastic, wood or glass.</p><p>Every magnet has a <b>North</b> and a <b>South</b> pole. <b>Opposite poles attract</b>; <b>the same poles repel</b> (push apart)!</p>`},
   {id:'electricity', band:'older', cat:'science', name:'⚡ Electricity', gen:genElectricity, demo:electricityDemo, learn:`<h3>⚡ Electricity (simple circuits)</h3><p>Built for ages about <b>9–12</b>. Electric charge needs a <b>closed loop</b> to light a bulb.</p><ul><li><b>Battery</b> — pushes charge around the path.</li><li><b>Wires</b> — metal paths (conductors).</li><li><b>Bulb / load</b> — turns electric energy into light.</li><li><b>Switch</b> — opens (off) or closes (on) the loop.</li></ul><div class="example">Open circuit → bulb off. Closed circuit → bulb on!</div><p><b>Conductors</b> (copper, most metals) let charge move. <b>Insulators</b> (rubber, plastic, dry wood) resist it — that is why plugs have plastic covers. Stay safe: never poke metal into wall outlets.</p>`},
   {id:'waterCycle', band:'older', cat:'science', name:'💧 Water Cycle', gen:genWaterCycle, learn:`<h3>💧 The Water Cycle</h3><ol><li>☀️ <b>Evaporation</b>: the Sun warms water and it rises as invisible vapor.</li><li>☁️ <b>Condensation</b>: vapor cools and makes clouds.</li><li>🌧️ <b>Precipitation</b>: rain or snow falls.</li><li>🌊 <b>Collection</b>: water gathers in oceans, lakes and rivers… and it starts again!</li></ol>`},
+  {id:'mixtures', band:'younger', cat:'chemistry', name:'🧪 Mixtures', gen:genMixtures, demo:mixturesDemo, learn:`<h3>🧪 Mixtures</h3><p>Built for <b>Young Explorers (~6–8)</b>. A <b>mixture</b> puts two or more things together — and each part usually keeps its own properties.</p><ul><li>🥜🍇 Trail mix is a mixture you can sort by hand.</li><li>💧 Sugar in water <b>dissolves</b> into a <b>solution</b> (still a mixture!).</li><li>🧲 Sometimes a magnet or a filter helps you separate parts.</li></ul><div class="example">Mixed ≠ brand-new substance. Nuts stay nuts!</div><p>States of matter (solid / liquid / gas) live in <b>Science → Solid Liquid Gas</b> — Chemistry here is about mixing and separating.</p>`},
+  {id:'acidsBases', band:'both', cat:'chemistry', name:'🍋 Acids & Bases', gen:genAcidsBases, learn:`<h3>🍋 Acids & Bases (gentle)</h3><p>Kitchen science with an <b>adult</b> — goggles when your grown-up says so!</p><ul><li>🍋 <b>Acids</b> in food often taste sour (lemon, vinegar) — that’s a flavor clue about food, not a reason to taste anything else.</li><li>🧼 <b>Bases</b> (alkaline) often feel slippery (many soaps). Baking soda is a mild kitchen base.</li><li>🟣 Plant juice (like red cabbage) can act as an <b>indicator</b> — color clues beat tasting.</li></ul><div class="example">Safety: never taste chemicals. Ask an adult. Stick to kitchen-safe demos.</div>`},
+  {id:'atomsMolecules', band:'older', cat:'chemistry', name:'⚛️ Atoms & Molecules', gen:genAtomsMolecules, demo:atomsDemo, learn:`<h3>⚛️ Atoms & Molecules</h3><p>Built for ages about <b>9–12</b>. Ordinary stuff is made of tiny <b>atoms</b>. When atoms join, they make <b>molecules</b>.</p><ul><li>💧 Water is <b>H₂O</b> — 2 hydrogen atoms + 1 oxygen atom.</li><li>🫁 Oxygen gas is often <b>O₂</b> (two oxygen atoms linked).</li><li>🧱 Different <b>elements</b> are different kinds of atoms (oxygen ≠ gold).</li></ul><div class="example">Atoms ≈ LEGO bricks · Molecules ≈ the model you build</div>`},
+  {id:'chemicalChanges', band:'older', cat:'chemistry', name:'🔥 Chemical Changes', gen:genChemicalChanges, learn:`<h3>🔥 Chemical Changes</h3><p>For <b>Big Explorers (~9–12)</b>.</p><ul><li><b>Physical change</b> — same substance, different form (ice melts → still water).</li><li><b>Chemical change</b> — new substances appear (wood burns → ash & smoke; iron rusts).</li></ul><div class="example">Clues: new color, gas bubbles, heat/light, or a new solid.</div><p>Try adult-safe demos only. Sorting a mixture is usually physical — burning or baking often chemical.</p>`},
   {id:'planets', band:'both', cat:'space', name:'🪐 Planets', gen:genPlanets, learn:`<h3>🪐 The 8 Planets</h3><p>In order from the Sun:</p><div class="example">1 Mercury · 2 Venus · 3 Earth 🌍 · 4 Mars · 5 Jupiter · 6 Saturn 🪐 · 7 Uranus · 8 Neptune</div><p>Memory trick: "<b>M</b>y <b>V</b>ery <b>E</b>ducated <b>M</b>other <b>J</b>ust <b>S</b>erved <b>U</b>s <b>N</b>oodles!" 🍜</p><p>Jupiter is the biggest. Saturn has the biggest, brightest rings. Mars looks red.</p>`},
   {id:'sunMoonStars', band:'both', cat:'space', name:'☀️ Sun, Moon & Stars', gen:genSky, learn:`<h3>☀️ Sun, Moon & Stars</h3><ul><li>The <b>Sun is a star</b> — the closest star to us. It gives us light and heat.</li><li>The <b>Moon</b> goes around Earth. It doesn't make light — it <b>reflects sunlight</b>, like a mirror.</li><li><b>Stars</b> are giant balls of hot glowing gas, super far away.</li><li><b>Earth</b> goes around the Sun once a <b>year</b>.</li></ul>`},
   {id:'dayNight', band:'both', cat:'space', name:'🌗 Day & Night', gen:genDayNight, demo:dayNightDemo, learn:`<h3>🌗 Day & Night</h3><p>Earth <b>spins</b> like a top, once about every <b>24 hours</b>. The side facing the Sun has <b>day</b>; the side facing away has <b>night</b>.</p><p>The Sun seems to rise in the <b>east</b> and set in the <b>west</b> — but really, it's Earth turning!</p>`},
@@ -3072,7 +3234,7 @@ const TOPICS = [
   {id:'forces', band:'both', cat:'physics', name:'💪 Push & Pull', gen:genForces, learn:`<h3>💪 Push & Pull Forces</h3><p>A <b>force</b> is a push or a pull. Forces can make things start, stop, speed up, or change direction.</p><ul><li><b>Push</b> = away from you (kicking a ball ⚽)</li><li><b>Pull</b> = toward you (opening a drawer)</li><li><b>Friction</b> is rubbing that slows things down (carpet slows a toy car more than ice).</li></ul>`},
   {id:'simpleMachines', band:'older', cat:'physics', name:'🛠️ Simple Machines', gen:genMachines, learn:`<h3>🛠️ Simple Machines</h3><p>Simple machines make work <b>easier</b>!</p><ul><li>⚖️ <b>Lever</b> – see-saw</li><li>🪢 <b>Pulley</b> – flagpole</li><li>🛞 <b>Wheel & axle</b> – wagon wheel</li><li>⛰️ <b>Inclined plane</b> – ramp</li><li>🪓 <b>Wedge</b> – axe head</li><li>🔩 <b>Screw</b> – jar lid</li></ul><p>Try the Gears, Pulleys and Levers labs! ⚙️</p>`},
 ];
-const CATS = [['math','🧮 Math'],['geometry','📐 Geometry'],['science','🔬 Science'],['space','🔭 Astronomy'],['physics','⚙️ Physics']];
+const CATS = [['math','🧮 Math'],['geometry','📐 Geometry'],['science','🔬 Science'],['chemistry','🧪 Chemistry'],['space','🔭 Astronomy'],['physics','⚙️ Physics']];
 const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const ALL_TOPIC_IDS = TOPICS.map(t => t.id);
 const TARGET_COMPLETIONS_PER_TOPIC = 5;
@@ -3710,21 +3872,21 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.6.5';
+const APP_VERSION = '2.6.6';
 const DEV_EMAIL = 'aschiuta@gmail.com';
 const SCHEMA_V = 5;
-/* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/space/physics). */
+/* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/chemistry/space/physics). */
 const AGE_BANDS = Object.freeze({
   younger: {
     id: 'younger', label: 'Young Explorer', ages: '6–8', short: 'Young · 6–8',
-    blurb: 'Counting, early math & science', emoji: '🌱'
+    blurb: 'Counting, mixtures & early science', emoji: '🌱'
   },
   older: {
     id: 'older', label: 'Big Explorer', ages: '9–12', short: 'Big · 9–12',
-    blurb: 'Decimals, electricity, angles & more', emoji: '🚀'
+    blurb: 'Decimals, atoms, electricity & more', emoji: '🚀'
   }
 });
-const OLDER_START_INTERMEDIATE = Object.freeze(['decimalsPercent', 'electricity', 'multiplication', 'division', 'geoMeasure', 'geo3d', 'geoAngles', 'factorsMultiples']);
+const OLDER_START_INTERMEDIATE = Object.freeze(['decimalsPercent', 'electricity', 'atomsMolecules', 'chemicalChanges', 'multiplication', 'division', 'geoMeasure', 'geo3d', 'geoAngles', 'factorsMultiples']);
 function normalizeAgeBand(v) { return v === 'older' || v === 'younger' ? v : 'younger'; }
 function isOlderBand() { return normalizeAgeBand(state.ageBand) === 'older'; }
 function ageBandLabel(id) { const b = AGE_BANDS[normalizeAgeBand(id)]; return b ? b.label : AGE_BANDS.younger.label; }
@@ -4402,6 +4564,10 @@ function ensureAllBanks() {
   TOPIC_BANKS.pulleys = tagRows(PULLEY_MC, 'pulley', 'mc');
   TOPIC_BANKS.levers = tagRows(LEVER_MC, 'lever', 'mc');
   TOPIC_BANKS.electricity = tagRows(ELECTRICITY_MC, 'elec', 'mc');
+  TOPIC_BANKS.mixtures = tagRows(MIXTURES_MC, 'mix', 'mc');
+  TOPIC_BANKS.acidsBases = tagRows(ACIDS_BASES_MC, 'acid', 'mc');
+  TOPIC_BANKS.atomsMolecules = tagRows(ATOMS_MOLECULES_MC, 'atom', 'mc');
+  TOPIC_BANKS.chemicalChanges = tagRows(CHEMICAL_CHANGES_MC, 'chem', 'mc');
   TOPIC_BANKS.geo2d = curatedBank(GEO_CURATED.geo2d, 'geo2d');
   TOPIC_BANKS.geoAngles = curatedBank(GEO_CURATED.geoAngles, 'geoang');
   TOPIC_BANKS.geoMeasure = curatedBank(GEO_CURATED.geoMeasure, 'geomeas');
@@ -4717,6 +4883,7 @@ const BADGES = [
   {id:'mix10', e:'🎲', n:'Mix Master', d:'10 right in Smart Mix', test:s => s.mixCorrect >= 10},
   {id:'cat-math', e:'🧮', n:'Math Medal', d:'Finish every Math topic', test:s => catDone(s, 'math')},
   {id:'cat-science', e:'🔬', n:'Science Medal', d:'Finish every Science topic', test:s => catDone(s, 'science')},
+  {id:'cat-chemistry', e:'🧪', n:'Chemistry Medal', d:'Finish every Chemistry topic', test:s => catDone(s, 'chemistry')},
   {id:'cat-space', e:'🔭', n:'Space Medal', d:'Finish every Astronomy topic', test:s => catDone(s, 'space')},
   {id:'cat-physics', e:'⚙️', n:'Physics Medal', d:'Finish every Physics topic', test:s => catDone(s, 'physics')},
   {id:'cat-geometry', e:'📐', n:'Geometry Medal', d:'Finish every Geometry topic', test:s => catDone(s, 'geometry')},
@@ -4725,6 +4892,10 @@ const BADGES = [
   {id:'daily7', e:'🗓️', n:'Week Warrior', d:'7-day daily play streak', test:s => (s.bestDailyStreak || 0) >= 7},
   {id:'decimals5', e:'💯', n:'Decimal Detective', d:'5 right in Decimals & Percent', test:s => (s.progress && (s.progress.decimalsPercent || 0) >= 5)},
   {id:'elec5', e:'⚡', n:'Circuit Champ', d:'5 right in Electricity', test:s => (s.progress && (s.progress.electricity || 0) >= 5)},
+  {id:'chem5', e:'🧪', n:'Molecule Rookie', d:'5 right in any Chemistry topic', test:s => {
+    const p = s.progress || {};
+    return ['mixtures', 'acidsBases', 'atomsMolecules', 'chemicalChanges'].some(id => (p[id] || 0) >= 5);
+  }},
 ];
 function catDone(s, c) { const band = (s && s.ageBand) || (state && state.ageBand) || 'younger'; return topicsForBand(band).filter(t => t.cat === c).every(t => (s.medals || []).includes(t.id) || (s.progress[t.id] || 0) >= TARGET_COMPLETIONS_PER_TOPIC); }
 function checkBadges() {
@@ -5418,6 +5589,10 @@ window.SMA = {
   genAddFractions: genAddFractions,
   genDecimalsPercent: genDecimalsPercent,
   genElectricity: genElectricity,
+  genMixtures: genMixtures,
+  genAcidsBases: genAcidsBases,
+  genAtomsMolecules: genAtomsMolecules,
+  genChemicalChanges: genChemicalChanges,
   genPerimeter: genPerimeter,
   genTriangleArea: genTriangleArea,
   genGeo2d: genGeo2d,
@@ -5462,6 +5637,10 @@ window.SMA = {
   applyTheme: applyTheme,
   toggleTheme: toggleTheme,
   ELECTRICITY_MC: ELECTRICITY_MC,
+  MIXTURES_MC: MIXTURES_MC,
+  ACIDS_BASES_MC: ACIDS_BASES_MC,
+  ATOMS_MOLECULES_MC: ATOMS_MOLECULES_MC,
+  CHEMICAL_CHANGES_MC: CHEMICAL_CHANGES_MC,
   normalizeState: normalizeState,
   migrateMergedTopics: migrateMergedTopics,
   legacySigMap: legacySigMap,
