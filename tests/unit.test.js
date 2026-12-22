@@ -991,6 +991,35 @@ describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
     assert.ok(got.total >= 12);
   });
 
+  test('acids & bases copy stays kid-safe (no injury or drinking options)', async () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const start = html.indexOf('const ACIDS_BASES_MC');
+    const end = html.indexOf('const ATOMS_MOLECULES_MC');
+    assert.ok(start > 0 && end > start);
+    const block = html.slice(start, end);
+    assert.doesNotMatch(block, /Put (it|acids?) in your eye/i);
+    assert.doesNotMatch(block, /Drink any bottle|Always drink a big gulp|big gulp/i);
+    assert.doesNotMatch(block, /Oven cleaner|Battery fluid|Drain unblocker|battery acid/i);
+    assert.doesNotMatch(block, /Mix random garage|under the sink|car battery/i);
+    assert.match(block, /Never taste chemicals/i);
+    assert.match(block, /protective gear|Adult|adult/i);
+    const got = await page.evaluate(() => {
+      SMA.ensureAllBanks();
+      const bank = SMA.TOPIC_BANKS.acidsBases;
+      const blob = bank.map(it => [it.q, it.a, ...(it.wrong || []), it.explain].join(' ')).join('\n');
+      return {
+        total: bank.length,
+        hasEyeInjury: /in your eye|acids in your eyes/i.test(blob),
+        hasDrinkOption: /drink a big gulp|Drink any bottle/i.test(blob),
+        hasNeverTaste: /never taste chemicals/i.test(blob)
+      };
+    });
+    assert.ok(got.total >= 12);
+    assert.equal(got.hasEyeInjury, false);
+    assert.equal(got.hasDrinkOption, false);
+    assert.equal(got.hasNeverTaste, true);
+  });
+
   test('chemistry banks have levels, explainers, and no states-of-matter topic', async () => {
     const got = await page.evaluate(() => {
       SMA.ensureAllBanks();
