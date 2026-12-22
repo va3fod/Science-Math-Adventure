@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.6.6
+## 2.6.6 (release)
+
+Shipped the Chemistry category for ages 6–12 as the main release.
 
 - New **Chemistry** category with age-appropriate lineups (states of matter stay in Science — no duplicate)
   - **Young Explorer (6–8):** Mixtures (with sort-the-mix lab), Acids & Bases (gentle kitchen science + safety)
