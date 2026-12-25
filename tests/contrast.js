@@ -238,6 +238,14 @@ for (const theme of ['light', 'dark']) {
   await page.waitForFunction(() => document.getElementById('settings-modal').style.display === 'block');
   await scene('settings-' + theme, theme);
   await page.click('#settings-close');
+  await page.click('#lab-btn');
+  await page.waitForSelector('#hub-gyro');
+  await scene('labs-hub-' + theme, theme);
+  await page.click('#hub-gyro');
+  await page.waitForSelector('#gyro-canvas');
+  await page.locator('#gyro-lab').scrollIntoViewIfNeeded();
+  await scene('gyro-lab-' + theme, theme);
+  await page.evaluate(() => SMA.showWelcome());
 }
 
 await browser.close();
