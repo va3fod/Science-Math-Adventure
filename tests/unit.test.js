@@ -1069,12 +1069,14 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
       SMA.state.ageBand = 'older';
       SMA.state.progress.basicAddition = 2;
       SMA.state.difficulty.basicAddition = 2;
+      SMA.state.lab.gyro = { stars: 2, quiz: true, perfect: false };
       SMA.recordDailyPlay();
       const r = SMA.buildParentReport();
       return {
         band: r.band,
         daily: SMA.state.dailyStreak,
         text: r.text,
+        gyroStars: r.gyroStars,
         suggest: r.suggest.length,
         seeded: (() => { SMA.freshTestState(); SMA.state.ageBand = 'older'; SMA.maybeSeedOlderLevel('decimalsPercent'); return SMA.state.difficulty.decimalsPercent; })()
       };
@@ -1082,6 +1084,8 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
     assert.match(got.band, /9–12/);
     assert.equal(got.daily, 1);
     assert.match(got.text, /Science & Math Adventure/);
+    assert.match(got.text, /Gyroscope Lab stars: 2\/3/);
+    assert.equal(got.gyroStars, 2);
     assert.ok(got.suggest >= 1);
     assert.equal(got.seeded, 2);
   });
@@ -1110,6 +1114,7 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
         cwOp: cw.Omega_p,
         fc: ccw.fc_mag,
         fcVec: ccw.f_c_vec,
+        fcDot: ccw.f_c_vec.x * ccw.CM.x + ccw.f_c_vec.y * ccw.CM.y,
         tipOp: tip.Omega_p,
         tipLs: tip.L_s_mag,
         chainStars: saved.lab.lv.drop.stars,
@@ -1123,11 +1128,48 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
     assert.ok(got.cwOp < 0);
     assert.ok(Math.abs(got.ccwOp + got.cwOp) < 1e-12);
     assert.ok(got.fc > 0);
-    assert.ok(got.fcVec.x < 0 || got.fcVec.y !== 0);
+    assert.ok(got.fcDot < 0, 'f_c must point inward, toward the axis');
     assert.equal(got.tipOp, 0);
     assert.equal(got.tipLs, 0);
     assert.equal(got.chainStars, 2);
     assert.equal(got.gyroStars, 3);
     assert.ok(got.quizCount >= 3);
+  });
+
+  test('Gyroscope arrow lengths stay on canvas and visual spin keeps rising', async () => {
+    const got = await page.evaluate(() => {
+      const rows = [30, 45, 60, 120, 280].map(omega_s => {
+        const phys = SMA.computeGyroPhysics({ mass: 0.4, thetaRad: 60 * Math.PI / 180, phi: 0.2, omega_s, spinSign: 1 });
+        return { omega_s, ...SMA.gyroArrowMetrics(phys), vis: SMA.gyroVisualSpinRate(omega_s) };
+      });
+      const slow = SMA.computeGyroPhysics({ mass: 0.4, thetaRad: 75 * Math.PI / 180, phi: 0, omega_s: 30, spinSign: 1 });
+      return { rows, slow: SMA.gyroArrowMetrics(slow) };
+    });
+    got.rows.forEach(r => {
+      assert.ok(r.fc <= r.w * 0.88 + 1e-9, 'f_c longer than cap at ' + r.omega_s);
+      assert.ok(r.ls <= 0.125 + 1e-9, 'L_s too long at ' + r.omega_s);
+    });
+    assert.ok(got.rows[0].fc < got.rows[0].w, 'slow-spin f_c should stay shorter than W');
+    assert.ok(got.slow.fc <= got.slow.w * 0.88 + 1e-9);
+    assert.ok(got.rows[4].lsCapped, 'L_s should cap at 280 rad/s');
+    for (let i = 1; i < got.rows.length; i++) assert.ok(got.rows[i].vis > got.rows[i - 1].vis);
+  });
+
+  test('a V2.6.6 save loads Chain Reaction stars and starts Gyroscope empty', async () => {
+    const got = await page.evaluate(() => {
+      const old = {
+        v: 5, playerName: 'Alex', score: 18, best: 18, theme: 'dark', soundOn: false, onboarded: true, ageBand: 'older',
+        progress: { moonPhases: 3 },
+        lab: { v: 1, lv: { drop: { stars: 2, quiz: true, perfect: false, best: 2, plays: 3 } } }
+      };
+      const m = SMA.normalizeState(old);
+      return { name: m.playerName, score: m.score, drop: m.lab.lv.drop.stars, gyro: m.lab.gyro, theme: m.theme, moon: m.progress.moonPhases };
+    });
+    assert.equal(got.name, 'Alex');
+    assert.equal(got.score, 18);
+    assert.equal(got.drop, 2);
+    assert.equal(got.gyro.stars, 0);
+    assert.equal(got.theme, 'dark');
+    assert.equal(got.moon, 3);
   });
 });

@@ -416,6 +416,7 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .labs-hub-card .labs-hub-em{font-size:2.1em;line-height:1.15}
 .labs-hub-card .lab-st{color:var(--chip-fg);font-size:1.15em;letter-spacing:2px}
 
+.gyro-lab [hidden]{display:none!important}
 .gyro-lab{--gyro-bg:#e8f1fb;--gyro-panel:var(--surface);--gyro-card:var(--surface-3);--gyro-border:var(--border);--gyro-text:var(--text);--gyro-muted:var(--muted);--gyro-accent:#0369a1;--gyro-btn:#e0f2fe;--gyro-btn-fg:#0c4a6e;--gyro-btn-bd:#0369a1;--gyro-primary:#0369a1;--gyro-primary-fg:#ffffff;--gyro-on:#dbeafe;--gyro-explain-bg:#fff1f2;--gyro-explain-bd:#be123c;--gyro-explain-fg:#9f1239;--gyro-eq-ok:#166534;--gyro-stage:#dbeafe;color:var(--gyro-text);text-align:left}
 html[data-theme="dark"] .gyro-lab{--gyro-bg:#0b1020;--gyro-panel:#10172b;--gyro-card:#151f38;--gyro-border:#3b4f7a;--gyro-text:#eef3fc;--gyro-muted:#c5d0e6;--gyro-accent:#38bdf8;--gyro-btn:#1c2a4b;--gyro-btn-fg:#eef3fc;--gyro-btn-bd:#4f6ba8;--gyro-primary:#1d5785;--gyro-primary-fg:#f0f9ff;--gyro-on:#1e2f54;--gyro-explain-bg:#2a1a28;--gyro-explain-bd:#fb7185;--gyro-explain-fg:#fecdd3;--gyro-eq-ok:#86efac;--gyro-stage:#0b1020}
 .gyro-lab h3{margin:0 0 6px;color:var(--heading);text-align:center}
@@ -433,7 +434,7 @@ html[data-theme="dark"] .gyro-title-badge span{color:#c5d0e6}
 .gyro-cam-bar{display:flex;gap:6px;pointer-events:auto}
 .gyro-hud-hint{position:absolute;bottom:8px;left:10px;right:10px;font-size:12px;font-weight:700;color:#1e293b;background:rgba(255,255,255,.88);border:1px solid #64748b;border-radius:8px;padding:5px 9px;pointer-events:none}
 html[data-theme="dark"] .gyro-hud-hint{color:#e2e8f0;background:rgba(11,16,32,.78);border-color:#3b4f7a}
-.gyro-panel{width:340px;flex:0 0 340px;max-height:min(78vh,720px);overflow-y:auto;background:var(--gyro-panel);border:2px solid var(--gyro-border);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.gyro-panel{width:368px;flex:0 0 368px;max-height:min(78vh,720px);overflow-y:auto;background:var(--gyro-panel);border:2px solid var(--gyro-border);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
 .gyro-card{background:var(--gyro-card);border:1px solid var(--gyro-border);border-radius:12px;padding:10px}
 .gyro-card-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gyro-muted);margin-bottom:8px}
 .gyro-lab button.gyro-btn,.gyro-lab button.gyro-vp,.gyro-lab button.gyro-hud-btn,.gyro-lab button.gyro-collapse,.gyro-lab button.gyro-level{font-family:inherit;font-weight:700;min-height:44px;color:var(--gyro-btn-fg);background:var(--gyro-btn);border:2px solid var(--gyro-btn-bd);border-radius:10px;padding:8px 12px;cursor:pointer}
@@ -480,7 +481,7 @@ html[data-theme="dark"] .gyro-red{color:#fb7185}
 .gyro-eq-note{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--gyro-text)}
 .gyro-eq-verify{margin-top:7px;padding-top:6px;border-top:1px dashed var(--gyro-eq-ok);font-size:12px;color:var(--gyro-eq-ok);display:flex;justify-content:space-between;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
 .gyro-level-row{display:flex;flex-wrap:wrap;gap:6px}
-.gyro-lab button.gyro-level{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px}
+.gyro-lab button.gyro-level{flex:1 1 0;min-width:0;padding:8px 10px;font-size:13px;white-space:nowrap}
 .gyro-status{margin:8px 0 0;font-weight:800;color:var(--heading);text-align:center;min-height:22px}
 .gyro-quiz{margin-top:12px}
 .gyro-tip-banner{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--hint-bg);border:1px dashed var(--hint-bd);color:var(--hint-fg);font-weight:700;text-align:center}
@@ -708,7 +709,7 @@ details.nav-group{margin-bottom:10px}
   <div class="modal-content" role="document">
     <h3 id="settings-title">Settings</h3>
     <p class="settings-note">For a parent or teacher. Kids pick Young / Big with the <b>tiles at the top</b> (or the badge next to their name). Here you can also change the band, open a <b>progress report</b>, or <b>Reset progress</b>.</p>
-    <p class="settings-warn">The player name, score, stickers, Chain Reaction Lab stars, daily streak, sound, theme, and age band stay on this device.</p>
+    <p class="settings-warn">The player name, score, stickers, Chain Reaction Lab stars, Gyroscope Lab stars, daily streak, sound, theme, and age band stay on this device.</p>
     <fieldset class="age-pick age-pick-tiles" id="settings-age-pick" style="margin-top:8px">
       <legend>Age adventure</legend>
       <label>
@@ -4849,6 +4850,7 @@ function buildParentReport() {
   CATS.forEach(([c, label]) => { byCat[c] = { label, done: TOPICS.filter(t => t.cat === c && hasMedal(t.id)).length, total: TOPICS.filter(t => t.cat === c).length }; });
   const suggest = suggestTopics().map(t => t.name.replace(/^[^\s]+\s/, ''));
   const labStars = (typeof labTotalStars === 'function') ? labTotalStars() : 0;
+  const gyroStars = (state.lab && state.lab.gyro && state.lab.gyro.stars) || 0;
   return {
     name: state.playerName || 'Explorer',
     band: band.label + ' (ages about ' + band.ages + ', ' + activeTopics().length + ' sections)',
@@ -4859,6 +4861,7 @@ function buildParentReport() {
     bestDaily: toInt(state.bestDailyStreak),
     totalCorrect: toInt(state.totalCorrect),
     labStars,
+    gyroStars,
     progressPct: overallProgress(),
     byCat,
     rows,
@@ -4873,6 +4876,7 @@ function buildParentReport() {
       'Total correct: ' + toInt(state.totalCorrect),
       'Overall progress: ' + overallProgress() + '%',
       'Chain Reaction Lab stars: ' + labStars + '/27',
+      'Gyroscope Lab stars: ' + gyroStars + '/3',
       'Suggested next: ' + (suggest.join(', ') || 'any topic'),
       'Topics practiced: ' + (rows.length ? rows.map(r => r.name + ' [' + r.level + '] ' + r.progress + '/' + TARGET_COMPLETIONS_PER_TOPIC).join('; ') : 'none yet')
     ].join('\n')
@@ -4894,7 +4898,7 @@ function renderParentReport() {
       <li><b>${esc(r.name)}</b> · ${esc(r.band)}</li>
       <li>Score ${r.score} (best ${r.best}) · Best streak ${r.streak}</li>
       <li>Daily streak ${r.daily} (best ${r.bestDaily}) · Total correct ${r.totalCorrect}</li>
-      <li>Overall progress ${r.progressPct}% · Lab stars ${r.labStars}/27</li>
+      <li>Overall progress ${r.progressPct}% · Chain Reaction Lab stars ${r.labStars}/27 · Gyroscope Lab stars ${r.gyroStars}/3</li>
       <li>Suggested next: ${esc(r.suggest.join(', ') || 'any topic')}</li>
     </ul></div>
     <div class="report-block"><h4>Subjects</h4><ul>${catHtml}</ul></div>
@@ -5650,6 +5654,10 @@ const GYRO_R_ARM = 0.082;
 const GYRO_FLOOR_Z = -0.102;
 const GYRO_I_FACTOR = 0.72;
 const GYRO_SPIN_MIN = 30;
+const GYRO_FORCE_SCALE = 0.024;
+const GYRO_FC_MIN_LEN = 0.012;
+const GYRO_LS_MAX_LEN = 0.125;
+const GYRO_SPIN_MAX = 280;
 const GYRO_DEFAULT_CAM = { az: -1.16, elev: 0.42, dist: 0.45 };
 const GYRO_TOP_CAM = { az: -Math.PI / 2, elev: 1.545, dist: 0.44 };
 const GYRO_QUIZ = [
@@ -5707,6 +5715,32 @@ function computeGyroPhysics(params) {
   };
 }
 
+function gyroVisualSpinRate(omega_s) {
+  const u = Math.max(0, Math.min(1, (omega_s - GYRO_SPIN_MIN) / (GYRO_SPIN_MAX - GYRO_SPIN_MIN)));
+  return 10 + 18 * u;
+}
+function gyroLsDraw(phys) {
+  const raw = phys.L_s_mag * 0.72;
+  const len = Math.min(raw, GYRO_LS_MAX_LEN);
+  const scale = phys.L_s_mag > 1e-9 ? len / phys.L_s_mag : 0;
+  return { vec: gyroScale(phys.L_s_vec, scale), len, raw, capped: raw > GYRO_LS_MAX_LEN + 1e-9 };
+}
+function gyroFcDraw(phys) {
+  const wLen = phys.m * GYRO_G * GYRO_FORCE_SCALE;
+  const honest = phys.fc_mag * GYRO_FORCE_SCALE;
+  let len = honest, magnified = false;
+  if (phys.fc_mag > 1e-6 && len < GYRO_FC_MIN_LEN) { len = GYRO_FC_MIN_LEN; magnified = true; }
+  const cap = Math.max(GYRO_FC_MIN_LEN, wLen * 0.88);
+  if (len > cap) { len = cap; magnified = true; }
+  const dir = gyroNorm(phys.f_c_vec) > 1e-12 ? gyroNormalize(phys.f_c_vec) : gyroV3(0, 0, 0);
+  return { vec: gyroScale(dir, len), len, wLen, honest, magnified };
+}
+function gyroArrowMetrics(phys) {
+  phys = phys || gyroCurrentPhysics();
+  const fc = gyroFcDraw(phys), ls = gyroLsDraw(phys);
+  return { w: phys.m * GYRO_G * GYRO_FORCE_SCALE, fc: fc.len, fcHonest: fc.honest, fcMagnified: fc.magnified, ls: ls.len, lsRaw: ls.raw, lsCapped: ls.capped };
+}
+
 if (typeof window !== 'undefined') {
   window.__GYRO_PHYSICS__ = {
     computeGyroPhysics, cross: gyroCross, dot: gyroDot, norm: gyroNorm, sub: gyroSub, add: gyroAdd,
@@ -5716,7 +5750,7 @@ if (typeof window !== 'undefined') {
 
 const gyroUI = {
   running: false, raf: 0, lastTime: null, ro: null, unbind: null,
-  playing: true, slowMo: false, omega_s: 120, lastSpin: 120, thetaDeg: 60, mass: 0.40, spinSign: 1,
+  playing: true, slowMo: false, omega_s: 120, lastSpin: 120, thetaDeg: 60, savedTheta: 60, mass: 0.40, spinSign: 1,
   phi: 0.14, spinAngle: Math.PI, tipMode: false, tipOmega: 0, fallen: false,
   showForces: true, showLs: true, showTau: true, showDL: true, showLever: false, showOmegaP: false, showFc: false,
   camAz: GYRO_DEFAULT_CAM.az, camElev: GYRO_DEFAULT_CAM.elev, camDist: GYRO_DEFAULT_CAM.dist,
@@ -5911,8 +5945,13 @@ function gyroDrawFloor(cam, pal) {
   const pZ = gyroProject(gyroV3(0, 0, 0.158), cam);
   if (pZ) {
     const ctx = gyroUI.ctx;
+    let lx = pZ.sx, ly = pZ.sy;
+    if (gyroUI.viewW < 560) {
+      ly = Math.max(ly, 62);
+      if (lx < 168) lx = Math.min(gyroUI.viewW - 48, 176);
+    }
     ctx.save(); ctx.font = '700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillStyle = pal.axisText; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+z (up)', pZ.sx, pZ.sy); ctx.restore();
+    ctx.fillStyle = pal.axisText; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+z (up)', lx, ly); ctx.restore();
   }
 }
 function gyroDrawPedestal(cam) {
@@ -6076,12 +6115,12 @@ function gyroUpdateReadouts(phys) {
   set('gyro-eq-ls', phys.L_s_mag.toFixed(3) + ' kg·m²/s');
   const signStr = phys.Omega_p >= 0 ? '+' : '';
   set('gyro-eq-op', gyroUI.tipMode ? '0 (tip-over mode)' : signStr + phys.Omega_p.toFixed(2) + ' rad/s (' + signStr + rpmP.toFixed(1) + ' RPM)');
-  set('gyro-eq-fc', phys.fc_mag.toFixed(3) + ' N toward the axis');
+  set('gyro-eq-fc', phys.fc_mag.toFixed(3) + ' N toward the axis' + (gyroFcDraw(phys).magnified ? ' (arrow magnified)' : ''));
   set('gyro-eq-err', gyroUI.tipMode ? 'tip-over' : phys.checks.cross_err.toExponential(2));
   const banner = $('gyro-tip-banner');
   if (banner) {
     banner.hidden = !gyroUI.tipMode;
-    banner.textContent = gyroUI.fallen ? 'The wheel stopped spinning, so gravity tipped it over. Press Spin again to stand it back up.' : 'No spin: gravity is tipping the gyroscope over. Watch it fall!';
+    banner.textContent = gyroUI.fallen ? 'The wheel stopped spinning, so gravity tipped it over. The stand stops the fall near 83°. Press Spin again to stand it back up.' : 'No spin: gravity is tipping the gyroscope over. Watch it fall!';
   }
   const status = $('gyro-status');
   if (status) status.textContent = gyroUI.tipMode ? (gyroUI.fallen ? 'Tipped over — gravity won.' : 'Tip-over mode: ω_s = 0') : (phys.spinSign > 0 ? 'Steady precession · CCW spin' : 'Steady precession · CW spin');
@@ -6108,19 +6147,20 @@ function gyroRender() {
     ctx.restore();
   }
   gyroDrawPedestal(cam);
-  const lsScale = 0.72, lsVecDisp = gyroScale(phys.L_s_vec, lsScale), lsTip = gyroAdd(phys.CM, lsVecDisp);
+  const lsDraw = gyroLsDraw(phys), lsVecDisp = lsDraw.vec, lsTip = gyroAdd(phys.CM, lsVecDisp);
   if ((gyroUI.showLs || gyroUI.showDL) && !gyroUI.tipMode) {
     const tipR = Math.sqrt(lsTip.x * lsTip.x + lsTip.y * lsTip.y);
     if (tipR > 0.005) gyroDrawCircle3D(gyroV3(0, 0, lsTip.z), tipR, gyroV3(0, 0, 1), cam, pal.tipRing, 1.35, [5, 5], 72);
   }
   gyroDrawRotor(phys, cam);
-  const placedLabels = [], forceScale = 0.024, tauScale = 0.33, omegaPScale = 0.048, dLDispScale = 2.0, fcScale = 0.42;
+  const placedLabels = [], forceScale = GYRO_FORCE_SCALE, tauScale = 0.33, omegaPScale = 0.048, dLDispScale = 2.0;
+  const fcDraw = gyroFcDraw(phys);
   if (gyroUI.showLever) gyroDrawArrow3D(phys.O, phys.r_vec, cam, pal.r, 4.2, 'r', placedLabels, { originDot: false });
   if (gyroUI.showForces) {
     gyroDrawArrow3D(phys.CM, gyroScale(phys.W_vec, forceScale), cam, pal.W, 4.2, 'W', placedLabels);
-    gyroDrawArrow3D(phys.O, gyroScale(phys.N_vec, forceScale), cam, pal.N, 4.2, 'N', placedLabels, { offsetX: -24, offsetY: 6 });
+    if (!gyroUI.tipMode) gyroDrawArrow3D(phys.O, gyroScale(phys.N_vec, forceScale), cam, pal.N, 4.2, 'N', placedLabels, { offsetX: -24, offsetY: 6 });
   }
-  if (gyroUI.showFc && phys.fc_mag > 1e-6) gyroDrawArrow3D(phys.O, gyroScale(phys.f_c_vec, fcScale), cam, pal.fc, 4.2, 'f_c', placedLabels, { offsetX: 18, offsetY: 10 });
+  if (gyroUI.showFc && phys.fc_mag > 1e-6) gyroDrawArrow3D(phys.O, fcDraw.vec, cam, pal.fc, 4.2, fcDraw.magnified ? 'f_c ×' : 'f_c', placedLabels, { offsetX: 18, offsetY: 10 });
   if (gyroUI.showOmegaP && !gyroUI.tipMode) gyroDrawArrow3D(phys.O, gyroScale(phys.Omega_p_vec, omegaPScale), cam, pal.Op, 3.8, 'Ω_p', placedLabels, { offsetX: 26, offsetY: -8 });
   if (gyroUI.showTau) gyroDrawArrow3D(phys.O, gyroScale(phys.tau_vec, tauScale), cam, pal.tau, 4.4, 'τ', placedLabels);
   if (gyroUI.showLs && !gyroUI.tipMode) gyroDrawArrow3D(phys.CM, lsVecDisp, cam, pal.Ls, 4.4, 'L_s', placedLabels);
@@ -6152,7 +6192,7 @@ function gyroStep(dtSec) {
   }
   const phys = gyroCurrentPhysics();
   gyroUI.phi += phys.Omega_p * dtEff;
-  gyroUI.spinAngle += phys.spinSign * Math.min(phys.omega_s * dtEff * 0.22, 0.30);
+  gyroUI.spinAngle += phys.spinSign * gyroVisualSpinRate(phys.omega_s) * dtEff;
   const newCM = gyroV3(GYRO_R_ARM * Math.sin(phys.theta) * Math.cos(gyroUI.phi), GYRO_R_ARM * Math.sin(phys.theta) * Math.sin(gyroUI.phi), GYRO_R_ARM * Math.cos(phys.theta));
   const last = gyroUI.trail.length ? gyroUI.trail[gyroUI.trail.length - 1] : null;
   if (!last || gyroNorm(gyroSub(newCM, last)) > 0.0025) { gyroUI.trail.push(newCM); if (gyroUI.trail.length > 38) gyroUI.trail.shift(); }
@@ -6239,7 +6279,7 @@ function gyroSyncControls() {
   const tip = $('gyro-tip'); if (tip) tip.classList.toggle('active', gyroUI.tipMode);
   const spinBack = $('gyro-spin-again'); if (spinBack) spinBack.hidden = !gyroUI.tipMode;
   const slO = $('gyro-slider-omega'); if (slO) { slO.disabled = gyroUI.tipMode; slO.value = String(Math.max(GYRO_SPIN_MIN, gyroUI.lastSpin)); }
-  const slT = $('gyro-slider-theta'); if (slT) { slT.disabled = gyroUI.tipMode; slT.value = String(Math.round(gyroUI.thetaDeg)); }
+  const slT = $('gyro-slider-theta'); if (slT) { slT.disabled = gyroUI.tipMode; slT.value = String(Math.round(gyroUI.tipMode ? gyroUI.savedTheta : gyroUI.thetaDeg)); }
   const slM = $('gyro-slider-mass'); if (slM) slM.value = String(gyroUI.mass);
   [['gyro-pill-forces', 'showForces'], ['gyro-pill-ls', 'showLs'], ['gyro-pill-tau', 'showTau'], ['gyro-pill-dl', 'showDL'], ['gyro-pill-lever', 'showLever'], ['gyro-pill-op', 'showOmegaP'], ['gyro-pill-fc', 'showFc']].forEach(([id, key]) => {
     const b = $(id); if (b) b.classList.toggle('on', !!gyroUI[key]);
@@ -6254,18 +6294,23 @@ function gyroApplyLevelCards() {
   if (eqHead && eqBody) {
     const open = lvl >= 2;
     eqHead.classList.toggle('open', open); eqHead.setAttribute('aria-expanded', open ? 'true' : 'false'); eqBody.hidden = !open;
+    const label = eqHead.querySelector('span');
+    if (label) label.textContent = lvl === 1 ? 'Basic Equations (peek)' : 'Basic Equations';
   }
 }
 function gyroEnterTip() {
-  if (!gyroUI.tipMode) gyroUI.lastSpin = Math.max(GYRO_SPIN_MIN, gyroUI.omega_s);
+  if (!gyroUI.tipMode) {
+    gyroUI.lastSpin = Math.max(GYRO_SPIN_MIN, gyroUI.omega_s);
+    gyroUI.savedTheta = gyroUI.thetaDeg;
+  }
+  gyroUI.playing = true;
   gyroUI.tipMode = true; gyroUI.fallen = false; gyroUI.tipOmega = 0; gyroUI.omega_s = 0; gyroUI.trail = [];
   gyroSyncControls(); gyroRender(); try { sfx('tap'); } catch (e) {}
 }
 function gyroSpinAgain() {
   gyroUI.tipMode = false; gyroUI.fallen = false; gyroUI.tipOmega = 0;
   gyroUI.omega_s = Math.max(GYRO_SPIN_MIN, gyroUI.lastSpin || 120);
-  const slT = $('gyro-slider-theta');
-  gyroUI.thetaDeg = slT ? +slT.value : 60;
+  gyroUI.thetaDeg = gyroUI.savedTheta || 60;
   gyroResetTrail(); gyroSyncControls(); gyroRender(); try { sfx('tap'); } catch (e) {}
 }
 function gyroQuizStars(firstTryCorrect, total) {
@@ -6421,7 +6466,7 @@ function showGyroLab() {
     <div id="gyro-quiz"></div>
   </div>`;
   gyroUI.running = true; gyroUI.playing = true; gyroUI.slowMo = false; gyroUI.tipMode = false; gyroUI.fallen = false;
-  gyroUI.omega_s = 120; gyroUI.lastSpin = 120; gyroUI.thetaDeg = 60; gyroUI.mass = 0.40; gyroUI.spinSign = 1;
+  gyroUI.omega_s = 120; gyroUI.lastSpin = 120; gyroUI.thetaDeg = 60; gyroUI.savedTheta = 60; gyroUI.mass = 0.40; gyroUI.spinSign = 1;
   gyroUI.phi = 0.14; gyroUI.spinAngle = Math.PI; gyroUI.camAz = GYRO_DEFAULT_CAM.az; gyroUI.camElev = GYRO_DEFAULT_CAM.elev; gyroUI.camDist = GYRO_DEFAULT_CAM.dist;
   gyroUI.showForces = true; gyroUI.showLs = true; gyroUI.showTau = true; gyroUI.showDL = true; gyroUI.showLever = false; gyroUI.showOmegaP = false; gyroUI.showFc = false;
   gyroResetTrail();
@@ -6461,7 +6506,9 @@ function gyroDebug() {
     running: !!gyroUI.running, raf: gyroUI.raf || 0, tipMode: !!gyroUI.tipMode, fallen: !!gyroUI.fallen,
     omega_s: gyroUI.tipMode ? 0 : gyroUI.omega_s, spinSign: gyroUI.spinSign, thetaDeg: gyroUI.thetaDeg, mass: gyroUI.mass,
     showFc: !!gyroUI.showFc, residual: phys.checks.cross_err, Omega_p: phys.Omega_p, fc_mag: phys.fc_mag,
-    level: gyroLevel(), eqOpen: !!($('gyro-eq-body') && !$('gyro-eq-body').hidden)
+    level: gyroLevel(), eqOpen: !!($('gyro-eq-body') && !$('gyro-eq-body').hidden),
+    playing: !!gyroUI.playing, savedTheta: gyroUI.savedTheta, sliderTheta: $('gyro-slider-theta') ? +$('gyro-slider-theta').value : null,
+    arrows: gyroArrowMetrics(phys)
   };
 }
 
@@ -6592,6 +6639,8 @@ window.SMA = {
   gyroStop: gyroStop,
   gyroDebug: gyroDebug,
   computeGyroPhysics: computeGyroPhysics,
+  gyroArrowMetrics: gyroArrowMetrics,
+  gyroVisualSpinRate: gyroVisualSpinRate,
   GYRO_QUIZ: GYRO_QUIZ
 };
 

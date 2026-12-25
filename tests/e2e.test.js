@@ -360,10 +360,46 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForFunction(() => SMA.gyroDebug().spinSign === -1 && SMA.gyroDebug().residual < 1e-9);
     await page.click('#gyro-pill-fc');
     assert.equal(await page.evaluate(() => SMA.gyroDebug().showFc), true);
+    await page.click('#gyro-start-quiz');
+    await page.waitForSelector('#gyro-qnext', { state: 'attached' });
+    const nextHidden = await page.evaluate(() => {
+      const btn = document.getElementById('gyro-qnext');
+      const style = getComputedStyle(btn);
+      return { hidden: btn.hidden, display: style.display };
+    });
+    assert.equal(nextHidden.hidden, true);
+    assert.equal(nextHidden.display, 'none');
+    await page.evaluate(() => {
+      SMA.state.ageBand = 'younger';
+      SMA.state.difficulty.gyroscope = 1;
+      SMA.showGyroLab();
+    });
+    await page.waitForSelector('#gyro-canvas');
+    assert.equal(await page.evaluate(() => SMA.gyroDebug().eqOpen), false);
+    assert.match(await page.textContent('#gyro-eq-toggle'), /peek/);
+    await page.click('.gyro-level[data-level="2"]');
+    assert.equal(await page.evaluate(() => SMA.gyroDebug().eqOpen), true);
+    assert.doesNotMatch(await page.textContent('#gyro-eq-toggle'), /peek/);
+    await page.click('.gyro-level[data-level="1"]');
+    assert.match(await page.textContent('#gyro-eq-toggle'), /peek/);
+    await page.evaluate(() => {
+      const sl = document.getElementById('gyro-slider-theta');
+      sl.value = '60';
+      sl.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.click('#gyro-play');
     await page.click('#gyro-tip');
-    await page.waitForFunction(() => SMA.gyroDebug().tipMode && SMA.gyroDebug().omega_s === 0);
+    await page.waitForFunction(() => SMA.gyroDebug().tipMode && SMA.gyroDebug().omega_s === 0 && SMA.gyroDebug().playing);
+    await page.click('#gyro-pill-fc');
+    await page.click('#gyro-slow');
+    await page.waitForFunction(() => SMA.gyroDebug().thetaDeg > 70, null, { timeout: 4000 });
+    const mid = await page.evaluate(() => SMA.gyroDebug());
+    assert.equal(Math.round(mid.savedTheta), 60);
+    assert.equal(Math.round(mid.sliderTheta), 60);
     await page.click('#gyro-spin-again');
     await page.waitForFunction(() => !SMA.gyroDebug().tipMode && SMA.gyroDebug().omega_s >= 30);
+    const restored = await page.evaluate(() => SMA.gyroDebug());
+    assert.equal(Math.round(restored.thetaDeg), 60);
     await page.click('#gyro-back');
     await page.waitForSelector('#hub-chain');
     const stopped = await page.evaluate(() => SMA.gyroDebug());
