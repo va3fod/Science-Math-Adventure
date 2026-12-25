@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,13 +25,13 @@ describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.6.6', async () => {
+  test('version label is 2.7.0', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.6\.6/);
-    assert.match(html, /V2\.6\.6 · Ages 6–12/);
-    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.5'/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.7\.0/);
+    assert.match(html, /V2\.7\.0 · Ages 6–12/);
+    assert.doesNotMatch(html, /APP_VERSION = '2\.6\.6'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.6.6');
+    assert.equal(version, '2.7.0');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.6.6');
+    assert.equal(got.version, '2.7.0');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
@@ -1094,5 +1094,40 @@ describe('Science & Math Adventure V2.6.6', { concurrency: 1 }, () => {
     assert.equal(got.gens, true);
     assert.ok(got.ids.includes('geo2d') && got.ids.includes('geoAngles') && got.ids.includes('perimeter') && got.ids.includes('triangleArea'));
     assert.equal(got.ids.includes('shapes') || got.ids.includes('angles'), false);
+  });
+
+  test('Gyroscope Lab keeps audited precession physics for CCW and CW spin', async () => {
+    const got = await page.evaluate(() => {
+      const base = { mass: 0.4, thetaRad: 60 * Math.PI / 180, phi: 0.3, omega_s: 120 };
+      const ccw = SMA.computeGyroPhysics({ ...base, spinSign: 1 });
+      const cw = SMA.computeGyroPhysics({ ...base, spinSign: -1 });
+      const tip = SMA.computeGyroPhysics({ ...base, omega_s: 0, spinSign: 1 });
+      const saved = SMA.normalizeState({ lab: { lv: { drop: { stars: 2, quiz: true } }, gyro: { stars: 3, quiz: true, perfect: true } } });
+      return {
+        ccwErr: ccw.checks.cross_err,
+        cwErr: cw.checks.cross_err,
+        ccwOp: ccw.Omega_p,
+        cwOp: cw.Omega_p,
+        fc: ccw.fc_mag,
+        fcVec: ccw.f_c_vec,
+        tipOp: tip.Omega_p,
+        tipLs: tip.L_s_mag,
+        chainStars: saved.lab.lv.drop.stars,
+        gyroStars: saved.lab.gyro.stars,
+        quizCount: SMA.GYRO_QUIZ.length
+      };
+    });
+    assert.ok(got.ccwErr < 1e-12, 'CCW residual ' + got.ccwErr);
+    assert.ok(got.cwErr < 1e-12, 'CW residual ' + got.cwErr);
+    assert.ok(got.ccwOp > 0);
+    assert.ok(got.cwOp < 0);
+    assert.ok(Math.abs(got.ccwOp + got.cwOp) < 1e-12);
+    assert.ok(got.fc > 0);
+    assert.ok(got.fcVec.x < 0 || got.fcVec.y !== 0);
+    assert.equal(got.tipOp, 0);
+    assert.equal(got.tipLs, 0);
+    assert.equal(got.chainStars, 2);
+    assert.equal(got.gyroStars, 3);
+    assert.ok(got.quizCount >= 3);
   });
 });

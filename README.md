@@ -6,7 +6,14 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**Current release: V2.6.6.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, **Chemistry**, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.6.6** adds Chemistry with different Young/Big topic lineups. **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+**Current release: V2.7.0.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, **Chemistry**, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.7.0** adds the **Gyroscope Lab**. **V2.6.6** adds Chemistry with different Young/Big topic lineups. **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+
+## What's new in V2.7
+
+- **Gyroscope Lab:** a 3D spinning-wheel toy. Watch the red dot, flip CCW/CW spin, try No Spin / Tip Over, and peek at the fast-spin equations
+- Lab button opens a Science Labs hub so Chain Reaction Lab and Gyroscope Lab are both easy to find
+- Easy keeps the kid explanation in front; Intermediate and Advanced open the equations and the live `|Ω_p × L_s − τ|` check
+- Optional `f_c` pivot-friction arrow completes Newton’s force balance
 
 ## What's new in V2.6
 
@@ -31,6 +38,7 @@ More apps by Val: [Val apps hub](https://va3fod.github.io/)
 - **Chemistry:** mixtures and gentle acids/bases for Young Explorers; atoms & molecules, chemical changes, and acids/bases for Big Explorers (with short explainers + mini labs)
 - **Physics labs:** gears, pulleys, levers, gravity, forces, and simple machines
 - **Chain Reaction Lab:** 9 physics-puzzle levels. Each one is *learn → quiz → build → reflect*: a short lesson, a quick quiz that unlocks the build stage, then place ramps, bouncy pads and springs so a ball sets off a chain reaction (dominoes, seesaws, bells and baskets). Earn up to 3 stars per level. Lab quiz answers and finished builds count on the Score / Streak bar, and finished lab levels fill the overall progress bar. The lab keeps its own 9-level star system and does not use the quiz Easy / Intermediate / Advanced levels
+- **Gyroscope Lab:** a 3D gyroscope on a stand. A fast spin turns gravity’s tip-over push sideways, so the toy walks in a circle. Stop the spin and it tips over. Easy shows the red-dot story first; Intermediate and Advanced open the fast-spin equations, including `f_c`. A short check can earn up to 3 stars
 - **Light and Dark themes:** a sun/moon button in the header switches the whole app, including labs, geometry diagrams, and canvas drawings. On a first visit it follows the device setting; after that it remembers your choice on this device
 - Colours are chosen to stay readable in both themes (WCAG AA contrast)
 - On a phone or tablet, picking a topic or starting a question jumps the view to the lesson or the answer box, so you do not have to scroll to find it
@@ -121,14 +129,14 @@ Diagrams use the theme colours, so the shapes and labels stay readable in light 
 
 Settings is in the top row. A parent or teacher types `RESET` (capital or small letters both work) and presses Reset progress.
 
-That clears answered questions, sets every quiz section back to Easy, and clears topic medals and topic progress. It keeps the player name, score, best score, stickers, Chain Reaction Lab stars, daily streak, age band, sound, and theme.
+That clears answered questions, sets every quiz section back to Easy, and clears topic medals and topic progress. It keeps the player name, score, best score, stickers, Chain Reaction Lab stars, Gyroscope Lab stars, daily streak, age band, sound, and theme.
 
 ## How to use
 
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.6.6, as `Science_Math_Adventure_V2.6.6.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.7.0, as `Science_Math_Adventure_V2.7.0.html`).
 
 ## Tests
 
@@ -140,7 +148,7 @@ npm run test:e2e
 npm run test:contrast
 ```
 
-`npm test` covers generators, no-repeat storage, level moves, geometry, age bands (6–12), decimals/percent, electricity + chemistry explainers, and the parent report. `npm run test:e2e` covers Geometry, menus (including Decimals, Electricity & Chemistry), levels, reset, and the lab. `npm run test:contrast` checks welcome, Geometry, level notes, exhaustion, and Settings in light and dark.
+`npm test` covers generators, no-repeat storage, level moves, geometry, age bands (6–12), decimals/percent, electricity + chemistry explainers, gyroscope physics, and the parent report. `npm run test:e2e` covers Geometry, menus (including Decimals, Electricity & Chemistry), levels, reset, Chain Reaction Lab, and Gyroscope Lab. `npm run test:contrast` checks welcome, Geometry, level notes, exhaustion, and Settings in light and dark.
 
 ## Screenshots
 
@@ -179,6 +187,10 @@ Chain Reaction Lab level select on a phone:
 Moon Phases lab:
 
 ![Interactive Moon Phases lab with Earth, the Moon, and a phase slider](screenshots/desktop-moon-lab.png)
+
+Gyroscope Lab:
+
+![Gyroscope Lab: a 3D spinning wheel walking in a circle on a stand](screenshots/desktop-gyro-lab.png)
 
 ## Credit
 

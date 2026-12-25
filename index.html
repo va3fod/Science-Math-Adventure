@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<title>Science &amp; Math Adventure! V2.6.6 · Ages 6–12</title>
+<title>Science &amp; Math Adventure! V2.7.0 · Ages 6–12</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -404,6 +404,97 @@ nav button[data-lab].active{background-color:var(--btn-active);background-image:
 .lab-win-pts{color:var(--heading);font-weight:800;margin:4px 0}
 @keyframes labpop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
 @media(max-width:420px){.lab-ctrl button{padding:8px 10px;font-size:.95em}.lab-grid{grid-template-columns:1fr 1fr;gap:8px}.lab-card{padding:8px 4px 6px}.lab-part{padding:5px 9px;font-size:.9em}}
+/* ===== Gyroscope Lab (V2.7.0) — namespaced so it cannot collide with the rest of the app ===== */
+.container.gyro-wide{max-width:1180px}
+.labs-hub{text-align:center}
+.labs-hub h3{margin-bottom:6px}
+.labs-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.labs-hub-card{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--lab-card-bg);border:2px solid var(--lab-card-bd);border-radius:16px;padding:16px 12px;cursor:pointer;font-family:inherit;color:var(--lab-card-fg);box-shadow:0 3px 6px rgba(0,0,0,.08);min-height:44px}
+.labs-hub-card:hover{transform:translateY(-2px);border-color:var(--focus)}
+.labs-hub-card b{font-size:1.12em}
+.labs-hub-card small{color:var(--lab-muted);font-weight:600;font-size:13px;line-height:1.35}
+.labs-hub-card .labs-hub-em{font-size:2.1em;line-height:1.15}
+.labs-hub-card .lab-st{color:var(--chip-fg);font-size:1.15em;letter-spacing:2px}
+
+.gyro-lab{--gyro-bg:#e8f1fb;--gyro-panel:var(--surface);--gyro-card:var(--surface-3);--gyro-border:var(--border);--gyro-text:var(--text);--gyro-muted:var(--muted);--gyro-accent:#0369a1;--gyro-btn:#e0f2fe;--gyro-btn-fg:#0c4a6e;--gyro-btn-bd:#0369a1;--gyro-primary:#0369a1;--gyro-primary-fg:#ffffff;--gyro-on:#dbeafe;--gyro-explain-bg:#fff1f2;--gyro-explain-bd:#be123c;--gyro-explain-fg:#9f1239;--gyro-eq-ok:#166534;--gyro-stage:#dbeafe;color:var(--gyro-text);text-align:left}
+html[data-theme="dark"] .gyro-lab{--gyro-bg:#0b1020;--gyro-panel:#10172b;--gyro-card:#151f38;--gyro-border:#3b4f7a;--gyro-text:#eef3fc;--gyro-muted:#c5d0e6;--gyro-accent:#38bdf8;--gyro-btn:#1c2a4b;--gyro-btn-fg:#eef3fc;--gyro-btn-bd:#4f6ba8;--gyro-primary:#1d5785;--gyro-primary-fg:#f0f9ff;--gyro-on:#1e2f54;--gyro-explain-bg:#2a1a28;--gyro-explain-bd:#fb7185;--gyro-explain-fg:#fecdd3;--gyro-eq-ok:#86efac;--gyro-stage:#0b1020}
+.gyro-lab h3{margin:0 0 6px;color:var(--heading);text-align:center}
+.gyro-lead{text-align:center;margin:0 0 10px;color:var(--text);font-weight:600}
+.gyro-layout{display:flex;gap:12px;align-items:stretch}
+.gyro-stage-wrap{position:relative;flex:1 1 auto;min-width:0;min-height:420px;height:min(62vh,560px);border:3px solid var(--lab-stage-bd);border-radius:14px;overflow:hidden;background:var(--gyro-stage)}
+.gyro-lab canvas#gyro-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.gyro-lab canvas#gyro-canvas.dragging{cursor:grabbing}
+.gyro-hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.gyro-title-badge{background:rgba(255,255,255,.88);border:1px solid #64748b;border-radius:12px;padding:8px 12px;color:#0f172a}
+html[data-theme="dark"] .gyro-title-badge{background:rgba(16,23,43,.86);border-color:#3b4f7a;color:#f8fbff}
+.gyro-title-badge strong{display:block;font-size:15px}
+.gyro-title-badge span{display:block;font-size:12px;color:#334155;font-weight:600}
+html[data-theme="dark"] .gyro-title-badge span{color:#c5d0e6}
+.gyro-cam-bar{display:flex;gap:6px;pointer-events:auto}
+.gyro-hud-hint{position:absolute;bottom:8px;left:10px;right:10px;font-size:12px;font-weight:700;color:#1e293b;background:rgba(255,255,255,.88);border:1px solid #64748b;border-radius:8px;padding:5px 9px;pointer-events:none}
+html[data-theme="dark"] .gyro-hud-hint{color:#e2e8f0;background:rgba(11,16,32,.78);border-color:#3b4f7a}
+.gyro-panel{width:340px;flex:0 0 340px;max-height:min(78vh,720px);overflow-y:auto;background:var(--gyro-panel);border:2px solid var(--gyro-border);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.gyro-card{background:var(--gyro-card);border:1px solid var(--gyro-border);border-radius:12px;padding:10px}
+.gyro-card-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gyro-muted);margin-bottom:8px}
+.gyro-lab button.gyro-btn,.gyro-lab button.gyro-vp,.gyro-lab button.gyro-hud-btn,.gyro-lab button.gyro-collapse,.gyro-lab button.gyro-level{font-family:inherit;font-weight:700;min-height:44px;color:var(--gyro-btn-fg);background:var(--gyro-btn);border:2px solid var(--gyro-btn-bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+.gyro-lab button.gyro-btn.primary,.gyro-lab button.gyro-hud-btn.primary{background:var(--gyro-primary);border-color:var(--gyro-primary);color:var(--gyro-primary-fg)}
+.gyro-lab button.gyro-btn.active,.gyro-lab button.gyro-level.active{background:var(--btn-active);border-color:var(--btn-active);color:#fff}
+.gyro-btn-row{display:flex;gap:8px}
+.gyro-btn-row button{flex:1 1 0}
+.gyro-hud-btn{min-height:40px;font-size:12.5px;padding:6px 10px}
+.gyro-flip{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+.gyro-flip .gyro-pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;padding:3px 8px;border-radius:6px;background:#cffafe;color:#155e75;border:1px solid #0e7490}
+html[data-theme="dark"] .gyro-flip .gyro-pill{background:rgba(34,211,238,.18);color:#67e8f9;border-color:#22d3ee}
+.gyro-flip.neg .gyro-pill{background:#fce7f3;color:#9d174d;border-color:#be185d}
+html[data-theme="dark"] .gyro-flip.neg .gyro-pill{background:rgba(244,114,182,.18);color:#f9a8d4;border-color:#f472b6}
+.gyro-slider{margin-bottom:10px}
+.gyro-slider:last-child{margin-bottom:0}
+.gyro-slider-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px;gap:8px}
+.gyro-slider-head .lbl{color:var(--gyro-text);font-weight:700}
+.gyro-slider-head .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gyro-text);font-size:12.5px;font-weight:700}
+.gyro-lab input[type="range"]{width:100%;height:10px;appearance:none;background:#cbd5e1;border-radius:6px;outline:none;cursor:pointer}
+html[data-theme="dark"] .gyro-lab input[type="range"]{background:#243356}
+.gyro-lab input[type="range"]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gyro-accent);border:3px solid #fff;box-shadow:0 0 0 1px var(--gyro-accent)}
+.gyro-lab input[type="range"]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gyro-accent);border:3px solid #fff}
+.gyro-lab input[type="range"]:disabled{opacity:.55;cursor:default}
+.gyro-pill-grid{display:flex;flex-wrap:wrap;gap:7px}
+.gyro-lab button.gyro-vp{min-height:40px;padding:6px 11px;border-radius:999px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-color:var(--gyro-border);color:var(--gyro-muted)}
+.gyro-lab button.gyro-vp.on{background:var(--gyro-on);border-color:var(--gyro-accent);color:var(--gyro-text)}
+.gyro-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.gyro-explain{background:var(--gyro-explain-bg);border:2px solid var(--gyro-explain-bd)}
+.gyro-lab button.gyro-collapse{width:100%;background:transparent;border:none;padding:0;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--gyro-explain-fg);font-size:15px}
+.gyro-lab button.gyro-collapse.eq{color:var(--heading)}
+.gyro-collapse .chev{font-size:12px;color:var(--gyro-muted);transition:transform .16s}
+.gyro-collapse.open .chev{transform:rotate(180deg)}
+.gyro-explain-body,.gyro-eq-body{margin-top:8px;padding-top:8px;border-top:1px solid var(--gyro-border);font-size:14px;color:var(--gyro-text);line-height:1.45}
+.gyro-explain-body[hidden],.gyro-eq-body[hidden]{display:none}
+.gyro-explain-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gyro-explain-list li{padding-left:16px;position:relative}
+.gyro-explain-list li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:#b45309}
+.gyro-explain-list li.red-step::before{background:#e11d48}
+.gyro-red{color:#be123c;font-weight:800}
+html[data-theme="dark"] .gyro-red{color:#fb7185}
+.gyro-eq-grid{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:baseline;font-size:13px}
+.gyro-eq-grid .eq-k{color:var(--gyro-muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.gyro-eq-grid .eq-v{color:var(--gyro-text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;text-align:right}
+.gyro-eq-note{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--gyro-text)}
+.gyro-eq-verify{margin-top:7px;padding-top:6px;border-top:1px dashed var(--gyro-eq-ok);font-size:12px;color:var(--gyro-eq-ok);display:flex;justify-content:space-between;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+.gyro-level-row{display:flex;flex-wrap:wrap;gap:6px}
+.gyro-lab button.gyro-level{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px}
+.gyro-status{margin:8px 0 0;font-weight:800;color:var(--heading);text-align:center;min-height:22px}
+.gyro-quiz{margin-top:12px}
+.gyro-tip-banner{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--hint-bg);border:1px dashed var(--hint-bd);color:var(--hint-fg);font-weight:700;text-align:center}
+.gyro-tip-banner[hidden]{display:none}
+@media (max-width:900px){
+  .gyro-layout{flex-direction:column}
+  .gyro-stage-wrap{width:100%;height:52vh;min-height:320px;flex:0 0 auto}
+  .gyro-panel{width:100%;flex:0 0 auto;max-height:none;overflow:visible}
+}
+@media (max-width:420px){
+  .gyro-stage-wrap{min-height:280px;height:48vh}
+  .gyro-title-badge strong{font-size:13.5px}
+}
+
 /* ===== About / Support (V2.3.3) ===== */
 .about-row{margin:12px 0 2px;padding:0;text-align:center}
 .about-btn{background:var(--surface);border:1.5px solid var(--border-strong);color:var(--heading);padding:6px 14px;min-height:40px;border-radius:999px;font-size:.85em;font-weight:700;cursor:pointer;box-shadow:none}
@@ -597,7 +688,7 @@ details.nav-group{margin-bottom:10px}
 <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
   <div class="modal-content" role="document" tabindex="-1">
     <h3 id="about-title">Science &amp; Math Adventure</h3>
-    <p id="about-version" class="about-ver">Version 2.6.6</p>
+    <p id="about-version" class="about-ver">Version 2.7.0</p>
     <p class="about-lead">A free science and math learning game for kids ages about 6–12, with two adventures (Young Explorer 6–8 and Big Explorer 9–12) that show different section menus — including Chemistry. It works offline, has no ads and no sign-up, and your progress is saved only on this device.</p>
     <p class="about-made">Made by Val, VA3FOD</p>
     <div class="about-support">
@@ -686,7 +777,7 @@ details.nav-group{margin-bottom:10px}
 <div class="container">
   <header>
     <h1>Science &amp; Math Adventure! 🚀 <button id="challenge-fireworks-btn" title="Unlock Fireworks with a Challenge!" aria-label="Fireworks challenge">🎆</button></h1>
-    <p class="subtitle" id="app-subtitle">V2.6.6 · Ages 6–12 · Learn, play, and collect stickers!</p>
+    <p class="subtitle" id="app-subtitle">V2.7.0 · Ages 6–12 · Learn, play, and collect stickers!</p>
     <p class="app-credit">Made by Val, VA3FOD</p>
     <div class="header-tools">
       <button type="button" id="theme-btn" class="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button>
@@ -3492,8 +3583,13 @@ function labStars(lv, used, plays) {
 }
 
 /* ---- Lab progress lives in state.lab (inside the existing sciMathAdventureV2 save; old saves simply start empty) ---- */
+function normalizeGyroLab(x) {
+  const r = (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+  const st = Math.floor(Number(r.stars));
+  return { stars: st >= 1 ? Math.min(3, st) : 0, quiz: !!r.quiz, perfect: !!r.perfect };
+}
 function normalizeLab(x) {
-  const out = { v:1, lv:{} };
+  const out = { v:1, lv:{}, gyro: normalizeGyroLab(x && x.gyro) };
   const src = (x && typeof x === 'object' && !Array.isArray(x) && x.lv && typeof x.lv === 'object' && !Array.isArray(x.lv)) ? x.lv : {};
   Object.keys(src).forEach(id => { if (!LAB_MAP[id]) return; const r = src[id]; if (!r || typeof r !== 'object') return;
     const st = Math.floor(Number(r.stars)); out.lv[id] = { stars:st >= 1 ? Math.min(3, st) : 0, quiz:!!r.quiz, perfect:!!r.perfect, best:toInt(r.best), plays:toInt(r.plays) }; });
@@ -3513,12 +3609,14 @@ function showLabMenu() { labEnter(() => {
   labUI.mode = 'menu'; const tot = labTotalStars();
   $('app-content').innerHTML = `<div class="lab"><div class="learn-section lab-head"><h3>🧪 Chain Reaction Lab</h3>
    <p>Each level: <b>learn</b> a science idea, answer a quick <b>quiz</b>, then <b>build</b> a crazy machine that gets the ball to the goal!</p>
-   <div class="lab-total" id="lab-total">⭐ ${tot} / ${LAB_LEVELS.length * 3} stars</div></div>
+   <div class="lab-total" id="lab-total">⭐ ${tot} / ${LAB_LEVELS.length * 3} stars</div>
+   <div class="lab-row"><button type="button" class="lab-link" id="lab-hub-back">← All labs</button></div></div>
    <div class="lab-grid">${LAB_LEVELS.map((l, i) => { const r = state.lab.lv[l.id] || {}, open = labUnlocked(i);
      return `<button class="lab-card${open ? '' : ' locked'}${r.stars ? ' done' : ''}" data-lv="${l.id}" ${open ? '' : 'disabled aria-disabled="true"'}>
       <span class="lab-n">${l.n}</span><span class="lab-em">${open ? l.emoji : '🔒'}</span><b>${esc(l.name)}</b><small>${esc(l.concept)}</small>
       <span class="lab-st" aria-label="${r.stars || 0} of 3 stars">${labStarStr(r.stars || 0)}</span>${r.perfect ? '<span class="lab-brain" title="Perfect quiz">🧠</span>' : ''}</button>`; }).join('')}</div></div>`;
   document.querySelectorAll('.lab-card[data-lv]').forEach(b => b.addEventListener('click', () => { if (!b.disabled) { sfx('tap'); showLabLesson(b.dataset.lv); } }));
+  if ($('lab-hub-back')) $('lab-hub-back').onclick = () => { sfx('tap'); showLabsHub(); };
   focusAnswerArea();
 }); }
 const LAB_DIAGRAMS = {
@@ -3822,6 +3920,7 @@ function applyTheme(theme, persist) {
     btn.setAttribute('aria-pressed', String(t === 'dark'));
   });
   if (persist !== false && typeof state !== 'undefined' && state) { state.theme = t; try { save(); } catch (e) {} }
+  try { if (typeof gyroUI !== 'undefined' && gyroUI.running && typeof gyroRender === 'function') gyroRender(); } catch (e) {}
   return t;
 }
 function toggleTheme() { applyTheme((state && state.theme) === 'dark' ? 'light' : 'dark', true); try { sfx('tap'); } catch (e) {} }
@@ -3872,7 +3971,7 @@ function focusAnswerArea() {
 
 /* ================= STATE + STORAGE (durable; schema v2; never resets by date, reload or fireworks) ================= */
 const KEY = 'sciMathAdventureV2';
-const APP_VERSION = '2.6.6';
+const APP_VERSION = '2.7.0';
 const DEV_EMAIL = 'aschiuta@gmail.com';
 const SCHEMA_V = 5;
 /* Age bands for ages 6–12: each band has its own section lineup (math/geometry/science/chemistry/space/physics). */
@@ -4978,7 +5077,7 @@ function showWelcome() {
   <p class="age-now"><b>${esc(band.label)}</b> · ages ${esc(band.ages)} · tap a section above to play</p>
   ${streak ? `<p class="daily-streak">📅 ${streak} day streak</p>` : ''}
   <div class="welcome-suggest">${suggestions}</div>
-  <p class="welcome-hint">Answered questions do not come back. Lab works in both adventures.</p>
+  <p class="welcome-hint">Answered questions do not come back. Labs work in both adventures.</p>
   </div>`;
   $('app-content').querySelectorAll('[data-suggest]').forEach(b => b.addEventListener('click', () => showLearn(b.getAttribute('data-suggest'))));
   $('next-problem').style.display = 'none';
@@ -5161,8 +5260,9 @@ function overallProgress() {
   const topicSum = ids.reduce((a, id) => a + Math.min(state.progress[id] || 0, TARGET_COMPLETIONS_PER_TOPIC), 0);
   const lv = (state.lab && state.lab.lv) || {};
   const labSum = LAB_LEVELS.reduce((a, l) => a + (((lv[l.id] || {}).stars || 0) >= 1 ? TARGET_COMPLETIONS_PER_TOPIC : 0), 0);
-  const denom = (ids.length + LAB_LEVELS.length) * TARGET_COMPLETIONS_PER_TOPIC;
-  return denom ? Math.round(100 * (topicSum + labSum) / denom) : 0;
+  const gyroSum = ((state.lab && state.lab.gyro && state.lab.gyro.stars) || 0) >= 1 ? TARGET_COMPLETIONS_PER_TOPIC : 0;
+  const denom = (ids.length + LAB_LEVELS.length + 1) * TARGET_COMPLETIONS_PER_TOPIC;
+  return denom ? Math.round(100 * (topicSum + labSum + gyroSum) / denom) : 0;
 }
 function updateProgress() { const p = overallProgress(), f = $('progress-bar-fill'); f.style.width = Math.max(p, 8) + '%'; f.textContent = p + '%'; }
 
@@ -5434,7 +5534,7 @@ function initializeApp() {
   else showWelcome();
   $('next-problem').onclick = newProblem;
   $('smart-mix-btn').onclick = () => { mixMode = true; newProblem(); };
-  $('lab-btn').onclick = () => { sfx('tap'); showLabMenu(); };
+  $('lab-btn').onclick = () => { sfx('tap'); showLabsHub(); };
   if ($('summary-btn')) $('summary-btn').onclick = () => { sfx('tap'); openReport(); };
   $('rewards-btn').onclick = () => { renderBadgeGrid(); $('rewards-modal').style.display = 'block'; };
   $('rewards-close').onclick = () => { $('rewards-modal').style.display = 'none'; };
@@ -5540,6 +5640,831 @@ function debugSubmit(value) {
     badge: badge ? badge.textContent : ''
   };
 }
+/* ================= GYROSCOPE LAB (V2.7.0) =================
+   Physics & 3D engine adapted from Val's audited Gyroscope Toy:
+   right-handed orbit camera, (e_theta, e_phi, e_r) basis, τ = r × W,
+   Ω_p = ±mgr/(I_s ω_s), live |Ω_p × L_s − τ| check, rotor spin by the right-hand rule. */
+const GYRO_G = 9.81;
+const GYRO_R_ROTOR = 0.068;
+const GYRO_R_ARM = 0.082;
+const GYRO_FLOOR_Z = -0.102;
+const GYRO_I_FACTOR = 0.72;
+const GYRO_SPIN_MIN = 30;
+const GYRO_DEFAULT_CAM = { az: -1.16, elev: 0.42, dist: 0.45 };
+const GYRO_TOP_CAM = { az: -Math.PI / 2, elev: 1.545, dist: 0.44 };
+const GYRO_QUIZ = [
+  { q: 'A spinning gyroscope is tilted. Why does it walk in a circle instead of falling straight down?', a: 'The fast spin turns gravity’s tip-over push sideways', w: ['The stand is magnetic', 'The wheel is lighter than air', 'Gravity turns off while it spins'], ex: 'Gravity still pulls down. The spinning wheel turns that tip-over push sideways, so the toy precesses in a circle.', hint: 'Watch the red dot: the push moves a quarter turn.' },
+  { q: 'If the wheel stops spinning (ω_s = 0), what happens?', a: 'It tips over under gravity', w: ['It keeps walking in a circle', 'It floats up', 'It spins faster by itself'], ex: 'No spin means no angular momentum to turn the torque sideways, so gravity tips the gyroscope over.', hint: 'Try the No Spin / Tip Over button.' },
+  { q: 'You flip the spin from CCW to CW. What happens to the circle walk?', a: 'It walks the other way', w: ['It walks the same way', 'It stops moving', 'It jumps off the stand'], ex: 'Ω_p = ±mgr/(I_s ω_s). The sign follows the spin, so clockwise spin precesses the opposite way.', hint: 'Flip Spin Direction and watch the gold trail.' },
+  { q: 'The wheel spins faster, and everything else stays the same. The circle walk becomes…', a: 'Slower', w: ['Faster', 'Exactly the same speed', 'Up and down only'], ex: 'Fast-spin steady precession: Ω_p = mgr / (I_s ω_s). Bigger spin speed means slower precession.', hint: 'Look at the spin-speed slider.' }
+];
+
+function gyroV3(x, y, z) { return { x: x, y: y, z: z }; }
+function gyroAdd(a, b) { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
+function gyroSub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+function gyroScale(a, s) { return { x: a.x * s, y: a.y * s, z: a.z * s }; }
+function gyroDot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+function gyroCross(a, b) { return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x }; }
+function gyroNorm(a) { return Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z); }
+function gyroNormalize(a) { const n = gyroNorm(a); return n > 1e-12 ? { x: a.x / n, y: a.y / n, z: a.z / n } : { x: 0, y: 0, z: 0 }; }
+
+function computeGyroPhysics(params) {
+  const m = params.mass;
+  const theta = params.thetaRad;
+  const phi = params.phi;
+  const omega_s = params.omega_s;
+  const spinSign = params.spinSign;
+  const sinT = Math.sin(theta), cosT = Math.cos(theta), sinP = Math.sin(phi), cosP = Math.cos(phi);
+  const e_r = gyroV3(sinT * cosP, sinT * sinP, cosT);
+  const e_phi = gyroV3(-sinP, cosP, 0);
+  const e_theta = gyroV3(cosT * cosP, cosT * sinP, -sinT);
+  const O = gyroV3(0, 0, 0);
+  const r_vec = gyroScale(e_r, GYRO_R_ARM);
+  const CM = r_vec;
+  const W_vec = gyroV3(0, 0, -m * GYRO_G);
+  const N_vec = gyroV3(0, 0, m * GYRO_G);
+  const I_s = GYRO_I_FACTOR * m * GYRO_R_ROTOR * GYRO_R_ROTOR;
+  const spinning = omega_s >= GYRO_SPIN_MIN;
+  const L_s_mag = I_s * Math.max(0, omega_s);
+  const L_s_vec = gyroScale(e_r, spinSign * L_s_mag);
+  const tau_vec = gyroCross(r_vec, W_vec);
+  const tau_mag = gyroNorm(tau_vec);
+  const Omega_p = spinning ? (spinSign * m * GYRO_G * GYRO_R_ARM) / L_s_mag : 0;
+  const Omega_p_vec = gyroV3(0, 0, Omega_p);
+  const fc_mag = spinning ? m * Omega_p * Omega_p * GYRO_R_ARM * sinT : 0;
+  const f_c_vec = gyroV3(-fc_mag * cosP, -fc_mag * sinP, 0);
+  const dL_vec = gyroScale(tau_vec, 0.088);
+  const nw_err = gyroNorm(gyroAdd(N_vec, W_vec));
+  const horiz = gyroAdd(gyroAdd(N_vec, W_vec), f_c_vec);
+  const force_err = spinning ? Math.abs(gyroNorm(gyroV3(horiz.x, horiz.y, 0)) - fc_mag) + Math.abs(horiz.z) : gyroNorm(gyroAdd(N_vec, W_vec));
+  const dotR_norm = (tau_mag * GYRO_R_ARM) > 0 ? gyroDot(tau_vec, r_vec) / (tau_mag * GYRO_R_ARM) : 0;
+  const dotW_norm = (tau_mag * m * GYRO_G) > 0 ? gyroDot(tau_vec, W_vec) / (tau_mag * m * GYRO_G) : 0;
+  const cross_err = spinning ? gyroNorm(gyroSub(gyroCross(Omega_p_vec, L_s_vec), tau_vec)) : 0;
+  return {
+    m, theta, phi, omega_s, spinSign, I_s, O, CM, e_r, e_phi, e_theta, r_vec, W_vec, N_vec, f_c_vec, fc_mag,
+    L_s_vec, L_s_mag, tau_vec, tau_mag, Omega_p, Omega_p_vec, dL_vec, spinning,
+    checks: { nw_err, force_err, dotR_norm, dotW_norm, cross_err }
+  };
+}
+
+if (typeof window !== 'undefined') {
+  window.__GYRO_PHYSICS__ = {
+    computeGyroPhysics, cross: gyroCross, dot: gyroDot, norm: gyroNorm, sub: gyroSub, add: gyroAdd,
+    G: GYRO_G, R_ARM: GYRO_R_ARM, R_ROTOR: GYRO_R_ROTOR, I_FACTOR: GYRO_I_FACTOR, SPIN_MIN: GYRO_SPIN_MIN
+  };
+}
+
+const gyroUI = {
+  running: false, raf: 0, lastTime: null, ro: null, unbind: null,
+  playing: true, slowMo: false, omega_s: 120, lastSpin: 120, thetaDeg: 60, mass: 0.40, spinSign: 1,
+  phi: 0.14, spinAngle: Math.PI, tipMode: false, tipOmega: 0, fallen: false,
+  showForces: true, showLs: true, showTau: true, showDL: true, showLever: false, showOmegaP: false, showFc: false,
+  camAz: GYRO_DEFAULT_CAM.az, camElev: GYRO_DEFAULT_CAM.elev, camDist: GYRO_DEFAULT_CAM.dist,
+  target: gyroV3(0.028, 0, 0.018), trail: [], viewW: 640, viewH: 420, dpr: 1,
+  canvas: null, ctx: null, stage: null, lastPhys: null, quizQi: 0, quizWrong: 0, quizPerfect: true, quizOpts: [], quizMode: 'play'
+};
+
+function gyroIsDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function gyroPalette() {
+  if (gyroIsDark()) {
+    return {
+      bg0: '#070a14', bg1: '#162140', bg2: '#0b1020',
+      grid: 'rgba(100,132,190,0.34)', gridMinor: 'rgba(58,82,128,0.22)', axis: 'rgba(195,215,250,0.32)', axisText: 'rgba(215,232,255,0.92)',
+      labelBg: 'rgba(11,16,32,0.90)', labelBd: 'rgba(56,78,122,0.85)',
+      W: '#f87171', N: '#4ade80', Ls: '#22d3ee', tau: '#f472b6', dL: '#c084fc', r: '#f5b942', Op: '#e2f1ff', fc: '#fb923c',
+      origin: '#ffffff', originBd: '#0b1020', cm: '#f5b942', trail: '245,185,66', ring: 'rgba(148,163,184,0.34)', tipRing: 'rgba(192,132,252,0.32)'
+    };
+  }
+  return {
+    bg0: '#f8fbff', bg1: '#dbeafe', bg2: '#eff6ff',
+    grid: 'rgba(30,64,175,0.42)', gridMinor: 'rgba(51,65,85,0.28)', axis: 'rgba(30,58,138,0.55)', axisText: '#1e3a8a',
+    labelBg: 'rgba(255,255,255,0.94)', labelBd: 'rgba(51,65,85,0.55)',
+    W: '#b91c1c', N: '#15803d', Ls: '#0e7490', tau: '#be185d', dL: '#7e22ce', r: '#a16207', Op: '#1e3a8a', fc: '#c2410c',
+    origin: '#0f172a', originBd: '#ffffff', cm: '#a16207', trail: '180,83,9', ring: 'rgba(51,65,85,0.40)', tipRing: 'rgba(126,34,206,0.40)'
+  };
+}
+function gyroRec() {
+  if (!state.lab || !state.lab.lv) state.lab = normalizeLab(state.lab);
+  if (!state.lab.gyro) state.lab.gyro = { stars: 0, quiz: false, perfect: false };
+  return state.lab.gyro;
+}
+function gyroLevel() {
+  const n = Math.floor(Number(state.difficulty && state.difficulty.gyroscope));
+  if (n >= 1 && n <= 3) return n;
+  return isOlderBand() ? 2 : 1;
+}
+function setGyroLevel(n) {
+  state.difficulty.gyroscope = Math.max(1, Math.min(3, n | 0));
+  save();
+}
+function gyroResetTrail() {
+  gyroUI.trail = [];
+  const theta = gyroUI.thetaDeg * Math.PI / 180;
+  for (let i = 26; i >= 0; i--) {
+    const p = gyroUI.phi - gyroUI.spinSign * i * 0.045;
+    gyroUI.trail.push(gyroV3(GYRO_R_ARM * Math.sin(theta) * Math.cos(p), GYRO_R_ARM * Math.sin(theta) * Math.sin(p), GYRO_R_ARM * Math.cos(theta)));
+  }
+}
+function gyroCurrentPhysics() {
+  return computeGyroPhysics({
+    mass: gyroUI.mass,
+    thetaRad: gyroUI.thetaDeg * Math.PI / 180,
+    phi: gyroUI.phi,
+    omega_s: gyroUI.tipMode ? 0 : gyroUI.omega_s,
+    spinSign: gyroUI.spinSign
+  });
+}
+function gyroResize() {
+  if (!gyroUI.stage || !gyroUI.canvas || !gyroUI.ctx) return;
+  const rect = gyroUI.stage.getBoundingClientRect();
+  let w = rect && rect.width > 10 ? rect.width : 640;
+  let h = rect && rect.height > 10 ? rect.height : 420;
+  if (w < 80) w = 320;
+  if (h < 80) h = 280;
+  gyroUI.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  gyroUI.viewW = w; gyroUI.viewH = h;
+  gyroUI.canvas.width = Math.round(w * gyroUI.dpr);
+  gyroUI.canvas.height = Math.round(h * gyroUI.dpr);
+  gyroUI.ctx.setTransform(gyroUI.dpr, 0, 0, gyroUI.dpr, 0, 0);
+}
+function gyroCamera() {
+  const ce = Math.cos(gyroUI.camElev), se = Math.sin(gyroUI.camElev), ca = Math.cos(gyroUI.camAz), sa = Math.sin(gyroUI.camAz);
+  const pos = gyroAdd(gyroUI.target, gyroV3(gyroUI.camDist * ce * ca, gyroUI.camDist * ce * sa, gyroUI.camDist * se));
+  const fwd = gyroNormalize(gyroSub(gyroUI.target, pos));
+  const worldUp = Math.abs(se) > 0.999 ? gyroV3(-ca, -sa, 0) : gyroV3(0, 0, 1);
+  const right = gyroNormalize(gyroCross(fwd, worldUp));
+  const up = gyroCross(right, fwd);
+  const focal = Math.min(gyroUI.viewW, gyroUI.viewH) * 1.38;
+  return { pos, fwd, right, up, focal, cx: gyroUI.viewW * 0.49, cy: gyroUI.viewH * 0.54 };
+}
+function gyroProject(p, cam) {
+  const rel = gyroSub(p, cam.pos);
+  const z = gyroDot(rel, cam.fwd);
+  if (z < 0.03) return null;
+  const x = gyroDot(rel, cam.right), y = gyroDot(rel, cam.up), s = cam.focal / z;
+  return { sx: cam.cx + x * s, sy: cam.cy - y * s, depth: z, scale: s };
+}
+function gyroDrawLine3D(a, b, cam, color, width, dash) {
+  const pa = gyroProject(a, cam), pb = gyroProject(b, cam);
+  if (!pa || !pb) return;
+  const ctx = gyroUI.ctx;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke(); ctx.restore();
+}
+function gyroDrawCircle3D(center, radius, axisNormal, cam, color, width, dash, segments) {
+  segments = segments || 64;
+  const ref = Math.abs(axisNormal.z) < 0.9 ? gyroV3(0, 0, 1) : gyroV3(1, 0, 0);
+  const u = gyroNormalize(gyroCross(axisNormal, ref)), v = gyroCross(axisNormal, u);
+  const ctx = gyroUI.ctx;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); let started = false;
+  for (let i = 0; i <= segments; i++) {
+    const ang = (i / segments) * Math.PI * 2;
+    const pt = gyroAdd(center, gyroAdd(gyroScale(u, Math.cos(ang) * radius), gyroScale(v, Math.sin(ang) * radius)));
+    const pr = gyroProject(pt, cam); if (!pr) continue;
+    if (!started) { ctx.moveTo(pr.sx, pr.sy); started = true; } else ctx.lineTo(pr.sx, pr.sy);
+  }
+  ctx.stroke(); ctx.restore();
+}
+function gyroDrawPolygon3D(pts, cam, fill, stroke, strokeW) {
+  const proj = [];
+  for (let i = 0; i < pts.length; i++) { const p = gyroProject(pts[i], cam); if (!p) return; proj.push(p); }
+  const ctx = gyroUI.ctx;
+  ctx.beginPath(); ctx.moveTo(proj[0].sx, proj[0].sy);
+  for (let j = 1; j < proj.length; j++) ctx.lineTo(proj[j].sx, proj[j].sy);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeW || 1; ctx.stroke(); }
+}
+function gyroDrawDot3D(p, cam, radius, fill, stroke, strokeW) {
+  const pr = gyroProject(p, cam); if (!pr) return null;
+  const ctx = gyroUI.ctx;
+  ctx.save(); ctx.beginPath(); ctx.arc(pr.sx, pr.sy, radius, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeW || 2; ctx.stroke(); }
+  ctx.restore(); return pr;
+}
+function gyroDrawArrow3D(origin, vec, cam, color, width, label, placedLabels, opts) {
+  opts = opts || {};
+  const vlen = gyroNorm(vec); if (vlen < 1e-4) return;
+  const end = gyroAdd(origin, vec), p0 = gyroProject(origin, cam), p1 = gyroProject(end, cam);
+  if (!p0 || !p1) return;
+  const dx = p1.sx - p0.sx, dy = p1.sy - p0.sy, screenLen = Math.sqrt(dx * dx + dy * dy);
+  if (screenLen < 2) return;
+  const headLen = Math.min(16, Math.max(10, screenLen * 0.28)), headW = headLen * 0.62;
+  const ux = dx / screenLen, uy = dy / screenLen, px = -uy, py = ux;
+  const ctx = gyroUI.ctx;
+  ctx.save();
+  ctx.strokeStyle = gyroIsDark() ? 'rgba(7,10,20,0.80)' : 'rgba(15,23,42,0.55)';
+  ctx.lineWidth = width + 3.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx - ux * headLen * 0.62, p1.sy - uy * headLen * 0.62); ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx - ux * headLen * 0.62, p1.sy - uy * headLen * 0.62); ctx.stroke();
+  ctx.fillStyle = color; ctx.strokeStyle = gyroIsDark() ? 'rgba(7,10,20,0.82)' : 'rgba(15,23,42,0.55)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy);
+  ctx.lineTo(p1.sx - ux * headLen + px * headW, p1.sy - uy * headLen + py * headW);
+  ctx.lineTo(p1.sx - ux * headLen - px * headW, p1.sy - uy * headLen - py * headW);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (opts.originDot !== false) { ctx.beginPath(); ctx.arc(p0.sx, p0.sy, 3.8, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); }
+  ctx.restore();
+  if (label && placedLabels) placedLabels.push({ text: label, x: p1.sx + ux * 18 + (opts.offsetX || 0), y: p1.sy + uy * 18 + (opts.offsetY || 0), color });
+}
+function gyroResolveLabels(labels, pal) {
+  const ctx = gyroUI.ctx, fontSize = gyroUI.viewW < 520 ? 12.5 : 13.5;
+  ctx.save();
+  ctx.font = '800 ' + fontSize + 'px Nunito, system-ui, sans-serif';
+  const boxes = labels.map(l => ({ l, x: l.x, y: l.y, w: ctx.measureText(l.text).width + 16, h: fontSize + 12 }));
+  for (let iter = 0; iter < 14; iter++) {
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const ox = (a.w + b.w) * 0.5 + 4 - Math.abs(a.x - b.x), oy = (a.h + b.h) * 0.5 + 4 - Math.abs(a.y - b.y);
+      if (ox > 0 && oy > 0) {
+        const pushY = (a.y <= b.y ? -1 : 1) * (oy * 0.52), pushX = (a.x <= b.x ? -1 : 1) * (ox * 0.18);
+        a.y += pushY; b.y -= pushY; a.x += pushX; b.x -= pushX;
+      }
+    }
+    for (let k = 0; k < boxes.length; k++) {
+      const bx = boxes[k];
+      bx.x = Math.max(bx.w * 0.5 + 8, Math.min(gyroUI.viewW - bx.w * 0.5 - 8, bx.x));
+      bx.y = Math.max(bx.h * 0.5 + 56, Math.min(gyroUI.viewH - bx.h * 0.5 - 38, bx.y));
+    }
+  }
+  for (let m = 0; m < boxes.length; m++) {
+    const box = boxes[m], lbl = box.l, rx = box.x - box.w * 0.5, ry = box.y - box.h * 0.5;
+    ctx.save(); ctx.fillStyle = pal.labelBg; ctx.strokeStyle = pal.labelBd; ctx.lineWidth = 1.2;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(rx, ry, box.w, box.h, 6); else ctx.rect(rx, ry, box.w, box.h);
+    ctx.fill(); ctx.stroke();
+    ctx.font = '800 ' + fontSize + 'px Nunito, system-ui, sans-serif';
+    ctx.fillStyle = lbl.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl.text, box.x, box.y + 0.5);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function gyroDrawFloor(cam, pal) {
+  const extent = 0.21, step = 0.0525;
+  for (let g = -4; g <= 4; g++) {
+    const c = g * step, isMajor = g === 0, col = isMajor ? pal.grid : pal.gridMinor;
+    gyroDrawLine3D(gyroV3(-extent, c, GYRO_FLOOR_Z), gyroV3(extent, c, GYRO_FLOOR_Z), cam, col, isMajor ? 1.4 : 0.9);
+    gyroDrawLine3D(gyroV3(c, -extent, GYRO_FLOOR_Z), gyroV3(c, extent, GYRO_FLOOR_Z), cam, col, isMajor ? 1.4 : 0.9);
+  }
+  gyroDrawLine3D(gyroV3(0, 0, GYRO_FLOOR_Z), gyroV3(0, 0, 0.145), cam, pal.axis, 1.3, [5, 5]);
+  const pZ = gyroProject(gyroV3(0, 0, 0.158), cam);
+  if (pZ) {
+    const ctx = gyroUI.ctx;
+    ctx.save(); ctx.font = '700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = pal.axisText; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+z (up)', pZ.sx, pZ.sy); ctx.restore();
+  }
+}
+function gyroDrawPedestal(cam) {
+  const segs = 28, baseR = 0.054, baseH = 0.016, z0 = GYRO_FLOOR_Z, z1 = GYRO_FLOOR_Z + baseH;
+  const shadowPts = [];
+  for (let s = 0; s < segs; s++) { const sa = (s / segs) * Math.PI * 2; shadowPts.push(gyroV3(Math.cos(sa) * (baseR * 1.15), Math.sin(sa) * (baseR * 1.15), z0)); }
+  gyroDrawPolygon3D(shadowPts, cam, gyroIsDark() ? 'rgba(0,0,0,0.38)' : 'rgba(15,23,42,0.18)', null);
+  const sideFaces = [];
+  for (let i = 0; i < segs; i++) {
+    const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2, midA = (a0 + a1) * 0.5;
+    const p0 = gyroV3(Math.cos(a0) * baseR, Math.sin(a0) * baseR, z0), p1 = gyroV3(Math.cos(a1) * baseR, Math.sin(a1) * baseR, z0);
+    const p2 = gyroV3(Math.cos(a1) * (baseR * 0.88), Math.sin(a1) * (baseR * 0.88), z1), p3 = gyroV3(Math.cos(a0) * (baseR * 0.88), Math.sin(a0) * (baseR * 0.88), z1);
+    const mid = gyroScale(gyroAdd(gyroAdd(p0, p1), gyroAdd(p2, p3)), 0.25);
+    const nrm = gyroNormalize(gyroV3(Math.cos(midA), Math.sin(midA), 0.25));
+    const light = 0.45 + 0.55 * Math.max(0, gyroDot(nrm, gyroNormalize(gyroV3(-0.6, -0.5, 0.8))));
+    sideFaces.push({ depth: gyroDot(gyroSub(mid, cam.pos), cam.fwd), pts: [p0, p1, p2, p3], fill: 'rgb(' + Math.round(112 * light) + ',' + Math.round(72 * light) + ',' + Math.round(46 * light) + ')' });
+  }
+  sideFaces.sort((a, b) => b.depth - a.depth);
+  sideFaces.forEach(f => gyroDrawPolygon3D(f.pts, cam, f.fill, null));
+  const topPts = [];
+  for (let t = 0; t < segs; t++) { const ta = (t / segs) * Math.PI * 2; topPts.push(gyroV3(Math.cos(ta) * (baseR * 0.88), Math.sin(ta) * (baseR * 0.88), z1)); }
+  gyroDrawPolygon3D(topPts, cam, '#6b452c', '#996a46', 1.0);
+  const pillarSegs = 20, rBot = 0.017, rMid = 0.008, zMid = -0.024, pFaces = [];
+  for (let p = 0; p < pillarSegs; p++) {
+    const pa0 = (p / pillarSegs) * Math.PI * 2, pa1 = ((p + 1) / pillarSegs) * Math.PI * 2, pma = (pa0 + pa1) * 0.5;
+    const q0 = gyroV3(Math.cos(pa0) * rBot, Math.sin(pa0) * rBot, z1), q1 = gyroV3(Math.cos(pa1) * rBot, Math.sin(pa1) * rBot, z1);
+    const q2 = gyroV3(Math.cos(pa1) * rMid, Math.sin(pa1) * rMid, zMid), q3 = gyroV3(Math.cos(pa0) * rMid, Math.sin(pa0) * rMid, zMid);
+    const qmid = gyroScale(gyroAdd(gyroAdd(q0, q1), gyroAdd(q2, q3)), 0.25);
+    const qn = gyroNormalize(gyroV3(Math.cos(pma), Math.sin(pma), 0.15));
+    const ql = 0.48 + 0.62 * Math.max(0, gyroDot(qn, gyroNormalize(gyroV3(-0.7, -0.4, 0.7))));
+    pFaces.push({ depth: gyroDot(gyroSub(qmid, cam.pos), cam.fwd), pts: [q0, q1, q2, q3], fill: 'rgb(' + Math.min(255, Math.round(215 * ql)) + ',' + Math.min(255, Math.round(170 * ql)) + ',' + Math.min(255, Math.round(82 * ql)) + ')' });
+  }
+  pFaces.sort((a, b) => b.depth - a.depth);
+  pFaces.forEach(f => gyroDrawPolygon3D(f.pts, cam, f.fill, null));
+  const needleFaces = [];
+  for (let n = 0; n < pillarSegs; n++) {
+    const na0 = (n / pillarSegs) * Math.PI * 2, na1 = ((n + 1) / pillarSegs) * Math.PI * 2, nma = (na0 + na1) * 0.5;
+    const n0 = gyroV3(Math.cos(na0) * (rMid * 0.92), Math.sin(na0) * (rMid * 0.92), zMid);
+    const n1 = gyroV3(Math.cos(na1) * (rMid * 0.92), Math.sin(na1) * (rMid * 0.92), zMid);
+    const n2 = gyroV3(0, 0, 0), nmid = gyroScale(gyroAdd(gyroAdd(n0, n1), n2), 1 / 3);
+    const nn = gyroNormalize(gyroV3(Math.cos(nma), Math.sin(nma), 0.35));
+    const nl = 0.52 + 0.58 * Math.max(0, gyroDot(nn, gyroNormalize(gyroV3(-0.7, -0.4, 0.7))));
+    needleFaces.push({ depth: gyroDot(gyroSub(nmid, cam.pos), cam.fwd), pts: [n0, n1, n2], fill: 'rgb(' + Math.min(255, Math.round(228 * nl)) + ',' + Math.min(255, Math.round(188 * nl)) + ',' + Math.min(255, Math.round(100 * nl)) + ')' });
+  }
+  needleFaces.sort((a, b) => b.depth - a.depth);
+  needleFaces.forEach(f => gyroDrawPolygon3D(f.pts, cam, f.fill, null));
+}
+function gyroDrawRotor(phys, cam) {
+  const e_r = phys.e_r, e_t = phys.e_theta, e_p = phys.e_phi, CM = phys.CM;
+  const halfThick = 0.010, innerR = 0.016, rimInnerR = GYRO_R_ROTOR * 0.76, segs = 32;
+  const tipOuter = gyroScale(e_r, GYRO_R_ARM + 0.032);
+  const frontFaceCenter = gyroAdd(CM, gyroScale(e_r, halfThick)), backFaceCenter = gyroAdd(CM, gyroScale(e_r, -halfThick));
+  const viewDot = gyroDot(gyroSub(cam.pos, CM), e_r), drawFrontLast = viewDot >= 0;
+  if (drawFrontLast) { gyroDrawLine3D(phys.O, backFaceCenter, cam, '#64748b', 5.6); gyroDrawLine3D(phys.O, backFaceCenter, cam, '#f8fbff', 1.8); }
+  else { gyroDrawLine3D(frontFaceCenter, tipOuter, cam, '#64748b', 5.6); gyroDrawLine3D(frontFaceCenter, tipOuter, cam, '#f8fbff', 1.8); }
+  const lightDir = gyroNormalize(gyroV3(-0.55, -0.45, 0.8));
+  const ctx = gyroUI.ctx;
+  function drawRotorFace(center, faceNormal) {
+    const faceLight = 0.60 + 0.40 * Math.max(0, gyroDot(faceNormal, lightDir));
+    const outerPts = [];
+    for (let i = 0; i < segs; i++) {
+      const ang = gyroUI.spinAngle + (i / segs) * Math.PI * 2;
+      outerPts.push(gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(ang) * GYRO_R_ROTOR), gyroScale(e_p, Math.sin(ang) * GYRO_R_ROTOR))));
+    }
+    gyroDrawPolygon3D(outerPts, cam, 'rgba(' + Math.min(255, Math.round(202 * faceLight)) + ',' + Math.min(255, Math.round(160 * faceLight)) + ',' + Math.min(255, Math.round(78 * faceLight)) + ',0.95)', '#b45309', 1.4);
+    const webPts = [];
+    for (let j = 0; j < segs; j++) {
+      const wang = gyroUI.spinAngle + (j / segs) * Math.PI * 2;
+      webPts.push(gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(wang) * rimInnerR), gyroScale(e_p, Math.sin(wang) * rimInnerR))));
+    }
+    gyroDrawPolygon3D(webPts, cam, gyroIsDark() ? 'rgba(24,34,56,0.92)' : 'rgba(51,65,85,0.88)', 'rgba(180,83,9,0.72)', 1.1);
+    for (let s = 0; s < 4; s++) {
+      const sang = gyroUI.spinAngle + s * (Math.PI / 2), halfW = 0.14, a0 = sang - halfW, a1 = sang + halfW;
+      const q0 = gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(a0) * innerR), gyroScale(e_p, Math.sin(a0) * innerR)));
+      const q1 = gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(a1) * innerR), gyroScale(e_p, Math.sin(a1) * innerR)));
+      const q2 = gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(a1) * rimInnerR), gyroScale(e_p, Math.sin(a1) * rimInnerR)));
+      const q3 = gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(a0) * rimInnerR), gyroScale(e_p, Math.sin(a0) * rimInnerR)));
+      gyroDrawPolygon3D([q0, q1, q2, q3], cam, s === 0 ? '#e8c16b' : '#b89448', null, 0);
+    }
+    const dotPt = gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(gyroUI.spinAngle) * (GYRO_R_ROTOR * 0.875)), gyroScale(e_p, Math.sin(gyroUI.spinAngle) * (GYRO_R_ROTOR * 0.875))));
+    const prDot = gyroProject(dotPt, cam);
+    if (prDot) {
+      const dotPx = Math.max(7.5, Math.min(11.5, gyroUI.viewW < 520 ? 8.5 : 10.5));
+      ctx.save(); ctx.beginPath(); ctx.arc(prDot.sx, prDot.sy, dotPx + 3.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,51,68,0.28)'; ctx.fill(); ctx.restore();
+      gyroDrawDot3D(dotPt, cam, dotPx, '#ff2e3d', '#ffffff', 2.2);
+    }
+    const hubPts = [];
+    for (let h = 0; h < 16; h++) {
+      const hang = gyroUI.spinAngle + (h / 16) * Math.PI * 2;
+      hubPts.push(gyroAdd(center, gyroAdd(gyroScale(e_t, Math.cos(hang) * innerR), gyroScale(e_p, Math.sin(hang) * innerR))));
+    }
+    gyroDrawPolygon3D(hubPts, cam, '#e0b965', '#fae3a7', 1.1);
+  }
+  if (drawFrontLast) drawRotorFace(backFaceCenter, gyroScale(e_r, -1)); else drawRotorFace(frontFaceCenter, e_r);
+  const rimQuads = [];
+  for (let i = 0; i < segs; i++) {
+    const a0 = gyroUI.spinAngle + (i / segs) * Math.PI * 2, a1 = gyroUI.spinAngle + ((i + 1) / segs) * Math.PI * 2, am = (a0 + a1) * 0.5;
+    const rad0 = gyroAdd(gyroScale(e_t, Math.cos(a0) * GYRO_R_ROTOR), gyroScale(e_p, Math.sin(a0) * GYRO_R_ROTOR));
+    const rad1 = gyroAdd(gyroScale(e_t, Math.cos(a1) * GYRO_R_ROTOR), gyroScale(e_p, Math.sin(a1) * GYRO_R_ROTOR));
+    const b0 = gyroAdd(backFaceCenter, rad0), b1 = gyroAdd(backFaceCenter, rad1), f1 = gyroAdd(frontFaceCenter, rad1), f0 = gyroAdd(frontFaceCenter, rad0);
+    const mid = gyroScale(gyroAdd(gyroAdd(b0, b1), gyroAdd(f0, f1)), 0.25);
+    const nrm = gyroNormalize(gyroAdd(gyroScale(e_t, Math.cos(am)), gyroScale(e_p, Math.sin(am))));
+    const lit = 0.40 + 0.60 * Math.max(0, gyroDot(nrm, lightDir));
+    const isRedEdge = (i === 0 || i === 31);
+    const col = isRedEdge ? 'rgb(255,' + Math.round(52 * Math.max(0.7, lit)) + ',' + Math.round(68 * Math.max(0.7, lit)) + ')'
+      : 'rgb(' + Math.min(255, Math.round(230 * lit)) + ',' + Math.min(255, Math.round(182 * lit)) + ',' + Math.min(255, Math.round(86 * lit)) + ')';
+    rimQuads.push({ depth: gyroDot(gyroSub(mid, cam.pos), cam.fwd), pts: [b0, b1, f1, f0], fill: col });
+  }
+  rimQuads.sort((a, b) => b.depth - a.depth);
+  rimQuads.forEach(q => gyroDrawPolygon3D(q.pts, cam, q.fill, null));
+  if (drawFrontLast) { drawRotorFace(frontFaceCenter, e_r); gyroDrawLine3D(frontFaceCenter, tipOuter, cam, '#64748b', 5.6); gyroDrawLine3D(frontFaceCenter, tipOuter, cam, '#f8fbff', 1.8); }
+  else { drawRotorFace(backFaceCenter, gyroScale(e_r, -1)); gyroDrawLine3D(phys.O, backFaceCenter, cam, '#64748b', 5.6); gyroDrawLine3D(phys.O, backFaceCenter, cam, '#f8fbff', 1.8); }
+  gyroDrawDot3D(tipOuter, cam, 5.2, '#e0b965', '#fff6d1', 1.6);
+  if (!gyroUI.tipMode) {
+    const arcCenter = gyroAdd(CM, gyroScale(e_r, halfThick + 0.015)), arcR = GYRO_R_ROTOR * 0.60;
+    const startAng = gyroUI.spinAngle - phys.spinSign * 0.9, endAng = gyroUI.spinAngle + phys.spinSign * 0.65, arcSteps = 20;
+    ctx.save(); ctx.strokeStyle = gyroIsDark() ? 'rgba(255,214,130,0.85)' : 'rgba(146,64,14,0.92)'; ctx.lineWidth = 3.0; ctx.beginPath();
+    let lastPt = null, prevPt = null;
+    for (let k = 0; k <= arcSteps; k++) {
+      const aa = startAng + (k / arcSteps) * (endAng - startAng);
+      const pt = gyroAdd(arcCenter, gyroAdd(gyroScale(e_t, Math.cos(aa) * arcR), gyroScale(e_p, Math.sin(aa) * arcR)));
+      const pr = gyroProject(pt, cam); if (!pr) continue;
+      if (k === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy);
+      prevPt = lastPt; lastPt = pr;
+    }
+    ctx.stroke();
+    if (prevPt && lastPt) {
+      const adx = lastPt.sx - prevPt.sx, ady = lastPt.sy - prevPt.sy, al = Math.sqrt(adx * adx + ady * ady);
+      if (al > 0.5) {
+        const ux = adx / al, uy = ady / al, px = -uy, py = ux;
+        ctx.fillStyle = gyroIsDark() ? 'rgba(255,214,130,0.98)' : 'rgba(146,64,14,0.98)';
+        ctx.beginPath(); ctx.moveTo(lastPt.sx + ux * 3, lastPt.sy + uy * 3);
+        ctx.lineTo(lastPt.sx - ux * 8 + px * 5, lastPt.sy - uy * 8 + py * 5);
+        ctx.lineTo(lastPt.sx - ux * 8 - px * 5, lastPt.sy - uy * 8 - py * 5);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+}
+function gyroLowestZ(theta) {
+  return GYRO_R_ARM * Math.cos(theta) - GYRO_R_ROTOR * Math.abs(Math.sin(theta));
+}
+function gyroTipLimit() {
+  let lo = 20 * Math.PI / 180, hi = 1.45;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (gyroLowestZ(mid) > GYRO_FLOOR_Z + 0.002) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+function gyroUpdateReadouts(phys) {
+  const set = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+  const rpmS = Math.round((gyroUI.tipMode ? 0 : phys.omega_s) * 60 / (2 * Math.PI));
+  const rpmP = phys.Omega_p * 60 / (2 * Math.PI);
+  set('gyro-val-omega', gyroUI.tipMode ? '0 rad/s (no spin)' : phys.omega_s.toFixed(0) + ' rad/s (' + rpmS + ' RPM)');
+  set('gyro-val-theta', Math.round(gyroUI.thetaDeg) + '°');
+  set('gyro-val-mass', gyroUI.mass.toFixed(2) + ' kg');
+  set('gyro-eq-n', (phys.m * GYRO_G).toFixed(2) + ' N');
+  set('gyro-eq-tau', phys.tau_mag.toFixed(3) + ' N·m');
+  set('gyro-eq-ls', phys.L_s_mag.toFixed(3) + ' kg·m²/s');
+  const signStr = phys.Omega_p >= 0 ? '+' : '';
+  set('gyro-eq-op', gyroUI.tipMode ? '0 (tip-over mode)' : signStr + phys.Omega_p.toFixed(2) + ' rad/s (' + signStr + rpmP.toFixed(1) + ' RPM)');
+  set('gyro-eq-fc', phys.fc_mag.toFixed(3) + ' N toward the axis');
+  set('gyro-eq-err', gyroUI.tipMode ? 'tip-over' : phys.checks.cross_err.toExponential(2));
+  const banner = $('gyro-tip-banner');
+  if (banner) {
+    banner.hidden = !gyroUI.tipMode;
+    banner.textContent = gyroUI.fallen ? 'The wheel stopped spinning, so gravity tipped it over. Press Spin again to stand it back up.' : 'No spin: gravity is tipping the gyroscope over. Watch it fall!';
+  }
+  const status = $('gyro-status');
+  if (status) status.textContent = gyroUI.tipMode ? (gyroUI.fallen ? 'Tipped over — gravity won.' : 'Tip-over mode: ω_s = 0') : (phys.spinSign > 0 ? 'Steady precession · CCW spin' : 'Steady precession · CW spin');
+}
+function gyroRender() {
+  if (!gyroUI.ctx || !gyroUI.canvas) return;
+  const phys = gyroCurrentPhysics();
+  gyroUI.lastPhys = phys;
+  const pal = gyroPalette(), ctx = gyroUI.ctx, cam = gyroCamera();
+  const g = ctx.createLinearGradient(0, 0, 0, gyroUI.viewH);
+  g.addColorStop(0, pal.bg1); g.addColorStop(0.55, pal.bg2); g.addColorStop(1, pal.bg0);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, gyroUI.viewW, gyroUI.viewH);
+  gyroDrawFloor(cam, pal);
+  const cmRingCenter = gyroV3(0, 0, phys.CM.z), cmRingRadius = GYRO_R_ARM * Math.sin(phys.theta);
+  if (!gyroUI.tipMode) gyroDrawCircle3D(cmRingCenter, cmRingRadius, gyroV3(0, 0, 1), cam, pal.ring, 1.5, [6, 6], 72);
+  if (gyroUI.trail.length > 1 && !gyroUI.tipMode) {
+    ctx.save();
+    for (let t = 1; t < gyroUI.trail.length; t++) {
+      const p0 = gyroProject(gyroUI.trail[t - 1], cam), p1 = gyroProject(gyroUI.trail[t], cam);
+      if (!p0 || !p1) continue;
+      ctx.strokeStyle = 'rgba(' + pal.trail + ',' + ((t / gyroUI.trail.length) * 0.78).toFixed(3) + ')';
+      ctx.lineWidth = 3.0; ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  gyroDrawPedestal(cam);
+  const lsScale = 0.72, lsVecDisp = gyroScale(phys.L_s_vec, lsScale), lsTip = gyroAdd(phys.CM, lsVecDisp);
+  if ((gyroUI.showLs || gyroUI.showDL) && !gyroUI.tipMode) {
+    const tipR = Math.sqrt(lsTip.x * lsTip.x + lsTip.y * lsTip.y);
+    if (tipR > 0.005) gyroDrawCircle3D(gyroV3(0, 0, lsTip.z), tipR, gyroV3(0, 0, 1), cam, pal.tipRing, 1.35, [5, 5], 72);
+  }
+  gyroDrawRotor(phys, cam);
+  const placedLabels = [], forceScale = 0.024, tauScale = 0.33, omegaPScale = 0.048, dLDispScale = 2.0, fcScale = 0.42;
+  if (gyroUI.showLever) gyroDrawArrow3D(phys.O, phys.r_vec, cam, pal.r, 4.2, 'r', placedLabels, { originDot: false });
+  if (gyroUI.showForces) {
+    gyroDrawArrow3D(phys.CM, gyroScale(phys.W_vec, forceScale), cam, pal.W, 4.2, 'W', placedLabels);
+    gyroDrawArrow3D(phys.O, gyroScale(phys.N_vec, forceScale), cam, pal.N, 4.2, 'N', placedLabels, { offsetX: -24, offsetY: 6 });
+  }
+  if (gyroUI.showFc && phys.fc_mag > 1e-6) gyroDrawArrow3D(phys.O, gyroScale(phys.f_c_vec, fcScale), cam, pal.fc, 4.2, 'f_c', placedLabels, { offsetX: 18, offsetY: 10 });
+  if (gyroUI.showOmegaP && !gyroUI.tipMode) gyroDrawArrow3D(phys.O, gyroScale(phys.Omega_p_vec, omegaPScale), cam, pal.Op, 3.8, 'Ω_p', placedLabels, { offsetX: 26, offsetY: -8 });
+  if (gyroUI.showTau) gyroDrawArrow3D(phys.O, gyroScale(phys.tau_vec, tauScale), cam, pal.tau, 4.4, 'τ', placedLabels);
+  if (gyroUI.showLs && !gyroUI.tipMode) gyroDrawArrow3D(phys.CM, lsVecDisp, cam, pal.Ls, 4.4, 'L_s', placedLabels);
+  if (gyroUI.showDL && !gyroUI.tipMode) gyroDrawArrow3D(lsTip, gyroScale(phys.dL_vec, dLDispScale), cam, pal.dL, 4.2, 'dL', placedLabels);
+  const pO = gyroDrawDot3D(phys.O, cam, 6.2, pal.origin, pal.originBd, 2.0);
+  const pCM = gyroDrawDot3D(phys.CM, cam, 5.6, pal.cm, pal.originBd, 2.0);
+  ctx.save(); ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (pO) { ctx.fillStyle = pal.labelBg; ctx.fillRect(pO.sx - 22, pO.sy + 11, 20, 17); ctx.fillStyle = pal.origin; ctx.fillText('O', pO.sx - 12, pO.sy + 19.5); }
+  if (pCM) { ctx.fillStyle = pal.labelBg; ctx.fillRect(pCM.sx - 14, pCM.sy - 29, 28, 17); ctx.fillStyle = pal.cm; ctx.fillText('CM', pCM.sx, pCM.sy - 20.5); }
+  ctx.restore();
+  gyroResolveLabels(placedLabels, pal);
+  gyroUpdateReadouts(phys);
+}
+function gyroStep(dtSec) {
+  const speedMult = gyroUI.slowMo ? 0.25 : 1.0, dtEff = dtSec * speedMult;
+  if (gyroUI.tipMode) {
+    if (gyroUI.fallen) return;
+    const theta = gyroUI.thetaDeg * Math.PI / 180;
+    const I_s = GYRO_I_FACTOR * gyroUI.mass * GYRO_R_ROTOR * GYRO_R_ROTOR;
+    const I_pivot = gyroUI.mass * GYRO_R_ARM * GYRO_R_ARM + 0.5 * I_s;
+    const alpha = (gyroUI.mass * GYRO_G * GYRO_R_ARM * Math.sin(theta)) / I_pivot;
+    const tipDt = dtEff * 0.08; // keep the gravity fall watchable for kids
+    gyroUI.tipOmega += alpha * tipDt;
+    let next = theta + gyroUI.tipOmega * tipDt;
+    const limit = gyroTipLimit();
+    if (next >= limit) { next = limit; gyroUI.tipOmega = 0; gyroUI.fallen = true; try { sfx('thud'); } catch (e) {} }
+    gyroUI.thetaDeg = next * 180 / Math.PI;
+    return;
+  }
+  const phys = gyroCurrentPhysics();
+  gyroUI.phi += phys.Omega_p * dtEff;
+  gyroUI.spinAngle += phys.spinSign * Math.min(phys.omega_s * dtEff * 0.22, 0.30);
+  const newCM = gyroV3(GYRO_R_ARM * Math.sin(phys.theta) * Math.cos(gyroUI.phi), GYRO_R_ARM * Math.sin(phys.theta) * Math.sin(gyroUI.phi), GYRO_R_ARM * Math.cos(phys.theta));
+  const last = gyroUI.trail.length ? gyroUI.trail[gyroUI.trail.length - 1] : null;
+  if (!last || gyroNorm(gyroSub(newCM, last)) > 0.0025) { gyroUI.trail.push(newCM); if (gyroUI.trail.length > 38) gyroUI.trail.shift(); }
+}
+function gyroFrame(ts) {
+  if (!gyroUI.running) { gyroUI.raf = 0; return; }
+  if (gyroUI.lastTime === null) gyroUI.lastTime = ts;
+  const dt = Math.min(0.05, Math.max(0.001, (ts - gyroUI.lastTime) / 1000));
+  gyroUI.lastTime = ts;
+  if (gyroUI.playing) gyroStep(dt);
+  gyroRender();
+  gyroUI.raf = requestAnimationFrame(gyroFrame);
+}
+function gyroStop() {
+  gyroUI.running = false;
+  if (gyroUI.raf) { cancelAnimationFrame(gyroUI.raf); gyroUI.raf = 0; }
+  gyroUI.lastTime = null;
+  if (gyroUI.ro) { try { gyroUI.ro.disconnect(); } catch (e) {} gyroUI.ro = null; }
+  if (gyroUI.unbind) { try { gyroUI.unbind(); } catch (e) {} gyroUI.unbind = null; }
+  gyroUI.canvas = null; gyroUI.ctx = null; gyroUI.stage = null;
+  const box = document.querySelector('.container'); if (box) box.classList.remove('gyro-wide');
+}
+function gyroBind() {
+  const canvas = gyroUI.canvas; if (!canvas) return;
+  const pointers = {};
+  let lastPinch = null, dragX = 0, dragY = 0, dragging = false;
+  const down = e => {
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    const ids = Object.keys(pointers);
+    if (ids.length === 1) { dragging = true; dragX = e.clientX; dragY = e.clientY; canvas.classList.add('dragging'); }
+    else if (ids.length === 2) {
+      dragging = false;
+      const a = pointers[ids[0]], b = pointers[ids[1]];
+      lastPinch = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+    try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+    e.preventDefault();
+  };
+  const move = e => {
+    if (!(e.pointerId in pointers)) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    const ids = Object.keys(pointers);
+    if (ids.length === 1 && dragging) {
+      gyroUI.camAz -= (e.clientX - dragX) * 0.009;
+      gyroUI.camElev = Math.max(-0.22, Math.min(1.55, gyroUI.camElev + (e.clientY - dragY) * 0.009));
+      dragX = e.clientX; dragY = e.clientY; gyroRender();
+    } else if (ids.length === 2) {
+      const a = pointers[ids[0]], b = pointers[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastPinch !== null && d > 5) { gyroUI.camDist = Math.max(0.26, Math.min(0.90, gyroUI.camDist + (lastPinch - d) * 0.0014)); gyroRender(); }
+      lastPinch = d;
+    }
+    e.preventDefault();
+  };
+  const up = e => {
+    delete pointers[e.pointerId];
+    const ids = Object.keys(pointers);
+    if (ids.length < 2) lastPinch = null;
+    if (ids.length === 1) { const p = pointers[ids[0]]; dragX = p.x; dragY = p.y; dragging = true; }
+    else if (ids.length === 0) { dragging = false; canvas.classList.remove('dragging'); }
+  };
+  const wheel = e => { e.preventDefault(); gyroUI.camDist = Math.max(0.26, Math.min(0.90, gyroUI.camDist + e.deltaY * 0.00035)); gyroRender(); };
+  canvas.addEventListener('pointerdown', down);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', wheel, { passive: false });
+  gyroUI.unbind = () => {
+    canvas.removeEventListener('pointerdown', down);
+    canvas.removeEventListener('pointermove', move);
+    canvas.removeEventListener('pointerup', up);
+    canvas.removeEventListener('pointercancel', up);
+    canvas.removeEventListener('wheel', wheel);
+  };
+}
+function gyroSyncControls() {
+  const spinBtn = $('gyro-flip'), badge = $('gyro-spin-badge');
+  if (spinBtn && badge) {
+    const pos = gyroUI.spinSign > 0;
+    badge.textContent = pos ? 'CCW (+e_r)' : 'CW (−e_r)';
+    spinBtn.classList.toggle('neg', !pos);
+  }
+  const play = $('gyro-play'); if (play) { play.textContent = gyroUI.playing ? 'Pause' : 'Play'; play.classList.toggle('primary', gyroUI.playing); }
+  const slow = $('gyro-slow'); if (slow) slow.classList.toggle('active', gyroUI.slowMo);
+  const tip = $('gyro-tip'); if (tip) tip.classList.toggle('active', gyroUI.tipMode);
+  const spinBack = $('gyro-spin-again'); if (spinBack) spinBack.hidden = !gyroUI.tipMode;
+  const slO = $('gyro-slider-omega'); if (slO) { slO.disabled = gyroUI.tipMode; slO.value = String(Math.max(GYRO_SPIN_MIN, gyroUI.lastSpin)); }
+  const slT = $('gyro-slider-theta'); if (slT) { slT.disabled = gyroUI.tipMode; slT.value = String(Math.round(gyroUI.thetaDeg)); }
+  const slM = $('gyro-slider-mass'); if (slM) slM.value = String(gyroUI.mass);
+  [['gyro-pill-forces', 'showForces'], ['gyro-pill-ls', 'showLs'], ['gyro-pill-tau', 'showTau'], ['gyro-pill-dl', 'showDL'], ['gyro-pill-lever', 'showLever'], ['gyro-pill-op', 'showOmegaP'], ['gyro-pill-fc', 'showFc']].forEach(([id, key]) => {
+    const b = $(id); if (b) b.classList.toggle('on', !!gyroUI[key]);
+  });
+  document.querySelectorAll('.gyro-level').forEach(b => b.classList.toggle('active', +b.dataset.level === gyroLevel()));
+}
+function gyroApplyLevelCards() {
+  const lvl = gyroLevel();
+  const eqHead = $('gyro-eq-toggle'), eqBody = $('gyro-eq-body');
+  const explainHead = $('gyro-explain-toggle'), explainBody = $('gyro-explain-body');
+  if (explainHead && explainBody) { explainHead.classList.add('open'); explainHead.setAttribute('aria-expanded', 'true'); explainBody.hidden = false; }
+  if (eqHead && eqBody) {
+    const open = lvl >= 2;
+    eqHead.classList.toggle('open', open); eqHead.setAttribute('aria-expanded', open ? 'true' : 'false'); eqBody.hidden = !open;
+  }
+}
+function gyroEnterTip() {
+  if (!gyroUI.tipMode) gyroUI.lastSpin = Math.max(GYRO_SPIN_MIN, gyroUI.omega_s);
+  gyroUI.tipMode = true; gyroUI.fallen = false; gyroUI.tipOmega = 0; gyroUI.omega_s = 0; gyroUI.trail = [];
+  gyroSyncControls(); gyroRender(); try { sfx('tap'); } catch (e) {}
+}
+function gyroSpinAgain() {
+  gyroUI.tipMode = false; gyroUI.fallen = false; gyroUI.tipOmega = 0;
+  gyroUI.omega_s = Math.max(GYRO_SPIN_MIN, gyroUI.lastSpin || 120);
+  const slT = $('gyro-slider-theta');
+  gyroUI.thetaDeg = slT ? +slT.value : 60;
+  gyroResetTrail(); gyroSyncControls(); gyroRender(); try { sfx('tap'); } catch (e) {}
+}
+function gyroQuizStars(firstTryCorrect, total) {
+  if (firstTryCorrect >= total) return 3;
+  if (firstTryCorrect >= total - 1) return 2;
+  return 1;
+}
+function gyroShowQuiz(qi) {
+  const host = $('gyro-quiz'); if (!host) return;
+  gyroUI.quizMode = 'quiz'; gyroUI.quizQi = qi; gyroUI.quizWrong = 0;
+  if (qi === 0) { gyroUI.quizPerfect = true; gyroUI.quizFirst = 0; }
+  const q = GYRO_QUIZ[qi];
+  gyroUI.quizOpts = shuffle([q.a, ...q.w]);
+  host.innerHTML = `<div class="problem-area gyro-quiz"><div class="topic-tag">🌀 Gyroscope check · ${qi + 1} of ${GYRO_QUIZ.length}</div>
+    <div class="lab-dots">${GYRO_QUIZ.map((_, i) => `<span class="${i < qi ? 'ok' : i === qi ? 'cur' : ''}"></span>`).join('')}</div>
+    <p class="q">${esc(q.q)}</p><div class="choices lab-choices">${gyroUI.quizOpts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <div id="gyro-hint" class="lab-hint" hidden></div><div id="gyro-fb" class="lab-fb"></div>
+    <div class="lab-row"><button class="practice-button lab-inline" id="gyro-qnext" hidden>Next ➡️</button></div></div>`;
+  host.querySelectorAll('.lab-choices button').forEach(b => b.addEventListener('click', () => gyroAnswer(+b.dataset.i)));
+}
+function gyroAnswer(i) {
+  const q = GYRO_QUIZ[gyroUI.quizQi], pickd = gyroUI.quizOpts[i], btns = document.querySelectorAll('#gyro-quiz .lab-choices button'), btn = btns[i];
+  if (!btn || btn.disabled || gyroUI.quizMode !== 'quiz') return false;
+  const fb = $('gyro-fb'), hint = $('gyro-hint');
+  if (pickd === q.a) {
+    btns.forEach(b => { b.disabled = true; }); btn.classList.add('right'); gyroUI.quizMode = 'quiz-done';
+    if (gyroUI.quizWrong === 0) gyroUI.quizFirst++;
+    labScoreAnswer(true);
+    fb.className = 'lab-fb correct'; fb.textContent = pick(['Correct! 🎉', 'Yes! ⭐', 'You got it! 🙌']) + ' ' + q.ex; sfx('correct');
+    const nx = $('gyro-qnext'); nx.hidden = false; nx.textContent = gyroUI.quizQi + 1 < GYRO_QUIZ.length ? 'Next question ➡️' : 'See my stars ⭐';
+    nx.onclick = () => { if (gyroUI.quizQi + 1 < GYRO_QUIZ.length) gyroShowQuiz(gyroUI.quizQi + 1); else gyroQuizDone(); };
+    return true;
+  }
+  gyroUI.quizWrong++; gyroUI.quizPerfect = false; btn.classList.add('wrong'); btn.disabled = true; sfx('wrong'); labScoreAnswer(false);
+  fb.className = 'lab-fb incorrect'; fb.textContent = 'Not quite — try again! 💪'; hint.hidden = false; hint.textContent = '💡 ' + q.hint;
+  return false;
+}
+function gyroQuizDone() {
+  const rec = gyroRec(), first = gyroUI.quizFirst || 0, st = gyroQuizStars(first, GYRO_QUIZ.length);
+  const prev = rec.stars || 0; rec.quiz = true; if (gyroUI.quizPerfect) rec.perfect = true;
+  if (st > rec.stars) rec.stars = st;
+  const gain = Math.max(0, rec.stars - prev) * LAB_STAR_PTS;
+  if (gain) { state.score += gain; if (state.score > state.best) state.best = state.score; }
+  save(); updateScores(); updateProgress();
+  const host = $('gyro-quiz');
+  if (host) host.innerHTML = `<div class="lab-win"><div class="lab-win-stars" aria-label="${st} of 3 stars">${labStarStr(st)}</div>
+    <h3>🌀 Gyroscope check complete!</h3>
+    <p class="lab-reflect">A fast spin turns gravity’s tip-over push sideways, so the toy walks in a circle. Stop the spin and it falls.</p>
+    ${gain ? `<p class="lab-win-pts">+${gain} points ⭐</p>` : ''}
+    <div class="lab-row"><button class="practice-button lab-inline" id="gyro-quiz-again">Try the check again</button></div></div>`;
+  if ($('gyro-quiz-again')) $('gyro-quiz-again').onclick = () => gyroShowQuiz(0);
+  sfx('levelup'); burst(['⭐', '🎉', '🌀', '✨'], 18);
+  if (overallProgress() >= 100 && !state.fireworksShownAt100) { state.fireworksShownAt100 = true; save(); setTimeout(startFireworks, 1200); }
+}
+function showLabsHub() {
+  labEnter(() => {
+    labUI.mode = 'hub';
+    const chain = labTotalStars(), gyro = gyroRec();
+    $('app-content').innerHTML = `<div class="labs-hub"><div class="learn-section lab-head"><h3>🧪 Science Labs</h3>
+      <p>Pick a lab. Both work in Young Explorer and Big Explorer.</p></div>
+      <div class="labs-hub-grid">
+        <button type="button" class="labs-hub-card" id="hub-chain"><span class="labs-hub-em">🧪</span><b>Chain Reaction Lab</b><small>Learn, quiz, then build a machine. Earn stars on 9 levels.</small><span class="lab-st">${chain} / ${LAB_LEVELS.length * 3} ★</span></button>
+        <button type="button" class="labs-hub-card" id="hub-gyro"><span class="labs-hub-em">🌀</span><b>Gyroscope Lab</b><small>Watch a spinning wheel walk in a circle instead of falling over.</small><span class="lab-st" aria-label="${gyro.stars || 0} of 3 stars">${labStarStr(gyro.stars || 0)}</span></button>
+      </div></div>`;
+    $('hub-chain').onclick = () => { sfx('tap'); showLabMenu(); };
+    $('hub-gyro').onclick = () => { sfx('tap'); showGyroLab(); };
+    focusAnswerArea();
+  });
+}
+function showGyroLab() {
+  cancelAutoNext(); cleanupDemo(); mixMode = false; currentTopic = null; current = null; setActive(null);
+  $('next-problem').style.display = 'none';
+  const box = document.querySelector('.container'); if (box) box.classList.add('gyro-wide');
+  const lvl = gyroLevel();
+  $('app-content').innerHTML = `<div class="gyro-lab" id="gyro-lab">
+    <h3>🌀 Gyroscope Lab</h3>
+    <p class="gyro-lead">Follow the <b class="gyro-red">red dot</b>. A fast spin keeps the wheel from falling over.</p>
+    <div class="gyro-tip-banner" id="gyro-tip-banner" hidden></div>
+    <div class="gyro-layout">
+      <div class="gyro-stage-wrap" id="gyro-stage">
+        <canvas id="gyro-canvas" aria-label="3D gyroscope. Drag to orbit, pinch or scroll to zoom."></canvas>
+        <div class="gyro-hud-top">
+          <div class="gyro-title-badge"><strong>Gyroscope Toy</strong><span>Red dot · +z straight up</span></div>
+          <div class="gyro-cam-bar"><button type="button" class="gyro-hud-btn" id="gyro-top">Top View</button><button type="button" class="gyro-hud-btn" id="gyro-reset-view">Reset View</button></div>
+        </div>
+        <div class="gyro-hud-hint">Drag to spin the camera · Pinch or scroll to zoom</div>
+      </div>
+      <aside class="gyro-panel">
+        <div class="gyro-card">
+          <div class="gyro-card-title">Learning level</div>
+          <div class="gyro-level-row">
+            <button type="button" class="gyro-level" data-level="1">Easy</button>
+            <button type="button" class="gyro-level" data-level="2">Intermediate</button>
+            <button type="button" class="gyro-level" data-level="3">Advanced</button>
+          </div>
+        </div>
+        <div class="gyro-card">
+          <div class="gyro-btn-row"><button type="button" class="gyro-btn primary" id="gyro-play">Pause</button><button type="button" class="gyro-btn" id="gyro-slow">Slow-Mo 0.25×</button></div>
+          <button type="button" class="gyro-btn gyro-flip" id="gyro-flip"><span>Flip Spin Direction</span><span class="gyro-pill" id="gyro-spin-badge">CCW (+e_r)</span></button>
+          <div class="gyro-btn-row" style="margin-top:8px"><button type="button" class="gyro-btn" id="gyro-tip">No Spin / Tip Over</button><button type="button" class="gyro-btn" id="gyro-spin-again" hidden>Spin again</button></div>
+        </div>
+        <div class="gyro-card">
+          <div class="gyro-slider"><div class="gyro-slider-head"><span class="lbl">Spin Speed ω<sub>s</sub></span><span class="val" id="gyro-val-omega">120 rad/s</span></div>
+            <input type="range" id="gyro-slider-omega" min="30" max="280" step="1" value="120" aria-label="Spin speed"></div>
+          <div class="gyro-slider"><div class="gyro-slider-head"><span class="lbl">Tilt Angle θ</span><span class="val" id="gyro-val-theta">60°</span></div>
+            <input type="range" id="gyro-slider-theta" min="20" max="75" step="1" value="60" aria-label="Tilt angle"></div>
+          <div class="gyro-slider"><div class="gyro-slider-head"><span class="lbl">Mass m</span><span class="val" id="gyro-val-mass">0.40 kg</span></div>
+            <input type="range" id="gyro-slider-mass" min="0.20" max="0.80" step="0.02" value="0.40" aria-label="Mass"></div>
+        </div>
+        <div class="gyro-card"><div class="gyro-card-title">Show Arrows</div>
+          <div class="gyro-pill-grid">
+            <button type="button" class="gyro-vp on" id="gyro-pill-forces"><span class="gyro-dot" style="background:#f87171"></span>W &amp; N</button>
+            <button type="button" class="gyro-vp on" id="gyro-pill-ls"><span class="gyro-dot" style="background:#22d3ee"></span>L<sub>s</sub> Spin</button>
+            <button type="button" class="gyro-vp on" id="gyro-pill-tau"><span class="gyro-dot" style="background:#f472b6"></span>τ Torque</button>
+            <button type="button" class="gyro-vp on" id="gyro-pill-dl"><span class="gyro-dot" style="background:#c084fc"></span>dL Push</button>
+            <button type="button" class="gyro-vp" id="gyro-pill-lever"><span class="gyro-dot" style="background:#f5b942"></span>r Arm</button>
+            <button type="button" class="gyro-vp" id="gyro-pill-op"><span class="gyro-dot" style="background:#94a3b8"></span>Ω<sub>p</sub></button>
+            <button type="button" class="gyro-vp" id="gyro-pill-fc"><span class="gyro-dot" style="background:#fb923c"></span>f<sub>c</sub> Pivot</button>
+          </div>
+        </div>
+        <div class="gyro-card gyro-explain">
+          <button type="button" class="gyro-collapse open" id="gyro-explain-toggle" aria-expanded="true"><span>Why Doesn't It Fall Over?</span><span class="chev">▾</span></button>
+          <div class="gyro-explain-body" id="gyro-explain-body">
+            <ul class="gyro-explain-list">
+              <li class="red-step">Watch the <span class="gyro-red">red dot</span> on the top of the wheel.</li>
+              <li>Gravity tries to tip the wheel downward, giving that top edge a push.</li>
+              <li>Because it's spinning so fast, before that dot can fall, it rotates <strong>a quarter turn (90°) to the side</strong> — carrying that push sideways instead of down.</li>
+              <li>Gravity keeps pulling down, the wheel keeps turning that tug sideways, and the toy ends up <strong>steering in a circle</strong> instead of tipping over (just like a fast-moving bicycle wheel!).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gyro-card">
+          <button type="button" class="gyro-collapse eq${lvl >= 2 ? ' open' : ''}" id="gyro-eq-toggle" aria-expanded="${lvl >= 2 ? 'true' : 'false'}"><span>Basic Equations${lvl === 1 ? ' (peek)' : ''}</span><span class="chev">▾</span></button>
+          <div class="gyro-eq-body" id="gyro-eq-body"${lvl >= 2 ? '' : ' hidden'}>
+            <p class="gyro-eq-note">Fast-spin steady-precession formula: Ω<sub>p</sub> = ±mgr / (I<sub>s</sub> ω<sub>s</sub>). Steady spin stays at least 30 rad/s so we never divide by zero.</p>
+            <div class="gyro-eq-grid">
+              <span class="eq-k">N = mg</span><span class="eq-v" id="gyro-eq-n">3.92 N</span>
+              <span class="eq-k">τ = r × W</span><span class="eq-v" id="gyro-eq-tau">0.272 N·m</span>
+              <span class="eq-k">L<sub>s</sub> = I<sub>s</sub> ω<sub>s</sub></span><span class="eq-v" id="gyro-eq-ls">0.146 kg·m²/s</span>
+              <span class="eq-k">Ω<sub>p</sub> = ±mgr / (I<sub>s</sub>ω<sub>s</sub>)</span><span class="eq-v" id="gyro-eq-op">+2.15 rad/s</span>
+              <span class="eq-k">f<sub>c</sub> = m Ω<sub>p</sub>² r sin θ</span><span class="eq-v" id="gyro-eq-fc">0.13 N</span>
+              <span class="eq-k">N + W = 0 (up/down)</span><span class="eq-v">balanced</span>
+              <span class="eq-k">f<sub>c</sub> toward the axis</span><span class="eq-v">circle walk</span>
+            </div>
+            <div class="gyro-eq-verify"><span>✓ Right-hand rule: |Ω<sub>p</sub>×L<sub>s</sub> − τ|</span><span id="gyro-eq-err">0.00e+0</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="gyro-status" id="gyro-status">Steady precession · CCW spin</p>
+    <div class="lab-row"><button type="button" class="practice-button lab-inline" id="gyro-start-quiz">Gyroscope check 🎯</button>
+      <button type="button" class="lab-link" id="gyro-back">← All labs</button></div>
+    <div id="gyro-quiz"></div>
+  </div>`;
+  gyroUI.running = true; gyroUI.playing = true; gyroUI.slowMo = false; gyroUI.tipMode = false; gyroUI.fallen = false;
+  gyroUI.omega_s = 120; gyroUI.lastSpin = 120; gyroUI.thetaDeg = 60; gyroUI.mass = 0.40; gyroUI.spinSign = 1;
+  gyroUI.phi = 0.14; gyroUI.spinAngle = Math.PI; gyroUI.camAz = GYRO_DEFAULT_CAM.az; gyroUI.camElev = GYRO_DEFAULT_CAM.elev; gyroUI.camDist = GYRO_DEFAULT_CAM.dist;
+  gyroUI.showForces = true; gyroUI.showLs = true; gyroUI.showTau = true; gyroUI.showDL = true; gyroUI.showLever = false; gyroUI.showOmegaP = false; gyroUI.showFc = false;
+  gyroResetTrail();
+  gyroUI.stage = $('gyro-stage'); gyroUI.canvas = $('gyro-canvas'); gyroUI.ctx = gyroUI.canvas.getContext('2d');
+  gyroResize(); gyroBind();
+  if (typeof ResizeObserver !== 'undefined') { gyroUI.ro = new ResizeObserver(() => { gyroResize(); gyroRender(); }); gyroUI.ro.observe(gyroUI.stage); }
+  $('gyro-play').onclick = () => { gyroUI.playing = !gyroUI.playing; gyroSyncControls(); sfx('tap'); };
+  $('gyro-slow').onclick = () => { gyroUI.slowMo = !gyroUI.slowMo; gyroSyncControls(); sfx('tap'); };
+  $('gyro-flip').onclick = () => { gyroUI.spinSign = -gyroUI.spinSign; gyroResetTrail(); gyroSyncControls(); gyroRender(); sfx('tap'); };
+  $('gyro-tip').onclick = gyroEnterTip;
+  $('gyro-spin-again').onclick = gyroSpinAgain;
+  $('gyro-top').onclick = () => { gyroUI.camAz = GYRO_TOP_CAM.az; gyroUI.camElev = GYRO_TOP_CAM.elev; gyroUI.camDist = GYRO_TOP_CAM.dist; gyroRender(); sfx('tap'); };
+  $('gyro-reset-view').onclick = () => { gyroUI.camAz = GYRO_DEFAULT_CAM.az; gyroUI.camElev = GYRO_DEFAULT_CAM.elev; gyroUI.camDist = GYRO_DEFAULT_CAM.dist; gyroRender(); sfx('tap'); };
+  $('gyro-slider-omega').oninput = () => { if (gyroUI.tipMode) return; gyroUI.omega_s = Math.max(GYRO_SPIN_MIN, +$('gyro-slider-omega').value); gyroUI.lastSpin = gyroUI.omega_s; gyroRender(); };
+  $('gyro-slider-theta').oninput = () => { if (gyroUI.tipMode) return; gyroUI.thetaDeg = +$('gyro-slider-theta').value; gyroResetTrail(); gyroRender(); };
+  $('gyro-slider-mass').oninput = () => { gyroUI.mass = +$('gyro-slider-mass').value; gyroRender(); };
+  const bindPill = (id, key) => { $(id).onclick = () => { gyroUI[key] = !gyroUI[key]; gyroSyncControls(); gyroRender(); sfx('tap'); }; };
+  bindPill('gyro-pill-forces', 'showForces'); bindPill('gyro-pill-ls', 'showLs'); bindPill('gyro-pill-tau', 'showTau');
+  bindPill('gyro-pill-dl', 'showDL'); bindPill('gyro-pill-lever', 'showLever'); bindPill('gyro-pill-op', 'showOmegaP'); bindPill('gyro-pill-fc', 'showFc');
+  $('gyro-explain-toggle').onclick = () => { const open = $('gyro-explain-toggle').classList.toggle('open'); $('gyro-explain-toggle').setAttribute('aria-expanded', open ? 'true' : 'false'); $('gyro-explain-body').hidden = !open; };
+  $('gyro-eq-toggle').onclick = () => { const open = $('gyro-eq-toggle').classList.toggle('open'); $('gyro-eq-toggle').setAttribute('aria-expanded', open ? 'true' : 'false'); $('gyro-eq-body').hidden = !open; };
+  document.querySelectorAll('.gyro-level').forEach(b => b.onclick = () => { setGyroLevel(+b.dataset.level); gyroSyncControls(); gyroApplyLevelCards(); sfx('tap'); });
+  $('gyro-start-quiz').onclick = () => { sfx('tap'); gyroShowQuiz(0); };
+  $('gyro-back').onclick = () => { sfx('tap'); showLabsHub(); };
+  gyroSyncControls(); gyroApplyLevelCards(); gyroRender();
+  if (gyroUI.raf) cancelAnimationFrame(gyroUI.raf);
+  gyroUI.lastTime = null; gyroUI.raf = requestAnimationFrame(gyroFrame);
+  demoCleanup = gyroStop;
+  const stage = $('gyro-stage');
+  if (stage && stage.scrollIntoView) {
+    try { stage.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); } catch (e) {}
+  }
+}
+function gyroDebug() {
+  const phys = gyroUI.lastPhys || gyroCurrentPhysics();
+  return {
+    running: !!gyroUI.running, raf: gyroUI.raf || 0, tipMode: !!gyroUI.tipMode, fallen: !!gyroUI.fallen,
+    omega_s: gyroUI.tipMode ? 0 : gyroUI.omega_s, spinSign: gyroUI.spinSign, thetaDeg: gyroUI.thetaDeg, mass: gyroUI.mass,
+    showFc: !!gyroUI.showFc, residual: phys.checks.cross_err, Omega_p: phys.Omega_p, fc_mag: phys.fc_mag,
+    level: gyroLevel(), eqOpen: !!($('gyro-eq-body') && !$('gyro-eq-body').hidden)
+  };
+}
+
 window.SMA = {
   APP_VERSION: APP_VERSION,
   LEVEL_UP_STREAK: LEVEL_UP_STREAK,
@@ -5660,7 +6585,14 @@ window.SMA = {
   GEAR_MC: GEAR_MC,
   PULLEY_MC: PULLEY_MC,
   LEVER_MC: LEVER_MC,
-  MOON_MC: MOON_MC
+  MOON_MC: MOON_MC,
+  showLabsHub: showLabsHub,
+  showLabMenu: showLabMenu,
+  showGyroLab: showGyroLab,
+  gyroStop: gyroStop,
+  gyroDebug: gyroDebug,
+  computeGyroPhysics: computeGyroPhysics,
+  GYRO_QUIZ: GYRO_QUIZ
 };
 
 document.addEventListener('DOMContentLoaded', initializeApp);

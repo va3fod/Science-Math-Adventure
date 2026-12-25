@@ -103,7 +103,7 @@ describe('end to end', { concurrency: 1 }, () => {
     const welcome = await page.textContent('#app-content');
     assert.match(welcome, /Answered questions do not come back/);
     assert.match(welcome, /Choose your adventure|Young Explorer/);
-    assert.match(await page.textContent('header'), /V2\.6\.6/);
+    assert.match(await page.textContent('header'), /V2\.7\.0/);
     await openTopic('geo2d');
     await page.waitForSelector('#lvl-badge');
     assert.match(await page.textContent('#lvl-badge'), /Level: Easy/);
@@ -329,7 +329,7 @@ describe('end to end', { concurrency: 1 }, () => {
     await page.waitForSelector('#about-modal[style*="block"], #about-modal');
     await page.waitForFunction(() => document.getElementById('about-modal').style.display === 'block');
     const text = await page.textContent('#about-modal');
-    assert.match(text, /Version 2\.6\.6/);
+    assert.match(text, /Version 2\.7\.0/);
     assert.match(text, /Made by Val, VA3FOD/);
     assert.match(text, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     await page.click('#about-close');
@@ -342,8 +342,32 @@ describe('end to end', { concurrency: 1 }, () => {
     assert.notEqual(before, muted);
     await page.click('#sound-btn');
     await page.click('#lab-btn');
+    await page.waitForSelector('.labs-hub h3');
+    assert.match(await page.textContent('.labs-hub h3'), /Science Labs/);
+    await page.click('#hub-chain');
     await page.waitForSelector('.lab h3');
     assert.match(await page.textContent('.lab h3'), /Chain Reaction Lab/);
     assert.ok(await page.locator('.lab-card').count() >= 9);
+  });
+
+  test('Gyroscope Lab opens, keeps residual near zero, and stops when leaving', async () => {
+    await page.click('#lab-btn');
+    await page.waitForSelector('#hub-gyro');
+    await page.click('#hub-gyro');
+    await page.waitForSelector('#gyro-canvas');
+    await page.waitForFunction(() => SMA.gyroDebug().running && SMA.gyroDebug().residual < 1e-9);
+    await page.click('#gyro-flip');
+    await page.waitForFunction(() => SMA.gyroDebug().spinSign === -1 && SMA.gyroDebug().residual < 1e-9);
+    await page.click('#gyro-pill-fc');
+    assert.equal(await page.evaluate(() => SMA.gyroDebug().showFc), true);
+    await page.click('#gyro-tip');
+    await page.waitForFunction(() => SMA.gyroDebug().tipMode && SMA.gyroDebug().omega_s === 0);
+    await page.click('#gyro-spin-again');
+    await page.waitForFunction(() => !SMA.gyroDebug().tipMode && SMA.gyroDebug().omega_s >= 30);
+    await page.click('#gyro-back');
+    await page.waitForSelector('#hub-chain');
+    const stopped = await page.evaluate(() => SMA.gyroDebug());
+    assert.equal(stopped.running, false);
+    assert.equal(stopped.raf, 0);
   });
 });

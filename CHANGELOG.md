@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.7.0 (release)
+
+Added the Gyroscope Lab as a first-class Science & Math Adventure lab.
+
+- Lab button opens a Science Labs hub with Chain Reaction Lab and Gyroscope Lab
+- Gyroscope Lab uses Val’s audited right-handed 3D engine: orbit camera, `(e_theta, e_phi, e_r)` basis, `τ = r × W`, `Ω_p = ±mgr/(I_s ω_s)` for CCW and CW spin, live `|Ω_p × L_s − τ| = 0` check, and rotor spin by the right-hand rule
+- Kid-friendly “Why Doesn't It Fall Over?” red-dot explanation stays in front; Easy keeps equations behind a peek toggle, Intermediate/Advanced open the Basic Equations card
+- Complete Newton force balance: optional `f_c = m Ω_p² r sin θ` arrow and equation
+- Fast-spin steady-precession label, safe spin floor `ω_s ≥ 30 rad/s`, and a separate `ω_s = 0` No Spin / Tip Over mode
+- Short gyroscope check awards up to 3 stars and feeds Score / Streak; old `sciMathAdventureV2` saves keep Chain Reaction stars
+- Light and Dark canvas colours, touch-safe orbit dragging, and the animation loop stops when leaving the lab
+- Version label is V2.7.0 · single-file build `Science_Math_Adventure_V2.7.0.html`
+
 ## 2.6.6 (release)
 
 Shipped the Chemistry category for ages 6–12 as the main release.
