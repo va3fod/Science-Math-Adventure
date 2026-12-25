@@ -1143,12 +1143,15 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
         return { omega_s, ...SMA.gyroArrowMetrics(phys), vis: SMA.gyroVisualSpinRate(omega_s) };
       });
       const slow = SMA.computeGyroPhysics({ mass: 0.4, thetaRad: 75 * Math.PI / 180, phi: 0, omega_s: 30, spinSign: 1 });
-      return { rows, slow: SMA.gyroArrowMetrics(slow) };
+      const light = SMA.computeGyroPhysics({ mass: 0.2, thetaRad: 60 * Math.PI / 180, phi: 0.2, omega_s: 120, spinSign: 1 });
+      return { rows, slow: SMA.gyroArrowMetrics(slow), light: SMA.gyroArrowMetrics(light) };
     });
     got.rows.forEach(r => {
       assert.ok(r.fc <= r.w * 0.88 + 1e-9, 'f_c longer than cap at ' + r.omega_s);
       assert.ok(r.ls <= 0.125 + 1e-9, 'L_s too long at ' + r.omega_s);
     });
+    assert.ok(got.rows[3].fc + 1e-9 >= 0.035, 'default f_c should stay clearly visible');
+    assert.ok(got.light.fc <= got.light.w * 0.88 + 1e-9, 'light-mass f_c stays under the W cap');
     assert.ok(got.rows[0].fc < got.rows[0].w, 'slow-spin f_c should stay shorter than W');
     assert.ok(got.slow.fc <= got.slow.w * 0.88 + 1e-9);
     assert.ok(got.rows[4].lsCapped, 'L_s should cap at 280 rad/s');

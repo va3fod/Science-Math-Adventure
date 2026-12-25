@@ -481,7 +481,7 @@ html[data-theme="dark"] .gyro-red{color:#fb7185}
 .gyro-eq-note{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--gyro-text)}
 .gyro-eq-verify{margin-top:7px;padding-top:6px;border-top:1px dashed var(--gyro-eq-ok);font-size:12px;color:var(--gyro-eq-ok);display:flex;justify-content:space-between;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
 .gyro-level-row{display:flex;flex-wrap:wrap;gap:6px}
-.gyro-lab button.gyro-level{flex:1 1 0;min-width:0;padding:8px 10px;font-size:13px;white-space:nowrap}
+.gyro-lab button.gyro-level{flex:1 1 6.8em;min-width:6.8em;padding:8px 10px;font-size:13px;white-space:nowrap}
 .gyro-status{margin:8px 0 0;font-weight:800;color:var(--heading);text-align:center;min-height:22px}
 .gyro-quiz{margin-top:12px}
 .gyro-tip-banner{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--hint-bg);border:1px dashed var(--hint-bd);color:var(--hint-fg);font-weight:700;text-align:center}
@@ -494,6 +494,8 @@ html[data-theme="dark"] .gyro-red{color:#fb7185}
 @media (max-width:420px){
   .gyro-stage-wrap{min-height:280px;height:48vh}
   .gyro-title-badge strong{font-size:13.5px}
+  .gyro-level-row{justify-content:stretch}
+  .gyro-lab button.gyro-level{flex:1 1 calc(50% - 6px);min-width:calc(50% - 6px)}
 }
 
 /* ===== About / Support (V2.3.3) ===== */
@@ -5655,7 +5657,7 @@ const GYRO_FLOOR_Z = -0.102;
 const GYRO_I_FACTOR = 0.72;
 const GYRO_SPIN_MIN = 30;
 const GYRO_FORCE_SCALE = 0.024;
-const GYRO_FC_MIN_LEN = 0.012;
+const GYRO_FC_MIN_LEN = 0.035;
 const GYRO_LS_MAX_LEN = 0.125;
 const GYRO_SPIN_MAX = 280;
 const GYRO_DEFAULT_CAM = { az: -1.16, elev: 0.42, dist: 0.45 };
@@ -5739,6 +5741,19 @@ function gyroArrowMetrics(phys) {
   phys = phys || gyroCurrentPhysics();
   const fc = gyroFcDraw(phys), ls = gyroLsDraw(phys);
   return { w: phys.m * GYRO_G * GYRO_FORCE_SCALE, fc: fc.len, fcHonest: fc.honest, fcMagnified: fc.magnified, ls: ls.len, lsRaw: ls.raw, lsCapped: ls.capped };
+}
+function gyroClampArrowVec(origin, vec, cam, margin) {
+  margin = margin == null ? 30 : margin;
+  let scale = 1;
+  for (let i = 0; i < 14; i++) {
+    const tip = gyroAdd(origin, gyroScale(vec, scale));
+    const pr = gyroProject(tip, cam);
+    if (pr && pr.sx >= margin && pr.sx <= gyroUI.viewW - margin && pr.sy >= margin && pr.sy <= gyroUI.viewH - margin) {
+      return { vec: gyroScale(vec, scale), scale };
+    }
+    scale *= 0.84;
+  }
+  return { vec: gyroScale(vec, Math.max(0.18, scale)), scale: Math.max(0.18, scale) };
 }
 
 if (typeof window !== 'undefined') {
@@ -6147,7 +6162,9 @@ function gyroRender() {
     ctx.restore();
   }
   gyroDrawPedestal(cam);
-  const lsDraw = gyroLsDraw(phys), lsVecDisp = lsDraw.vec, lsTip = gyroAdd(phys.CM, lsVecDisp);
+  const lsDraw = gyroLsDraw(phys);
+  const lsClamped = gyroClampArrowVec(phys.CM, lsDraw.vec, cam, 32);
+  const lsVecDisp = lsClamped.vec, lsTip = gyroAdd(phys.CM, lsVecDisp);
   if ((gyroUI.showLs || gyroUI.showDL) && !gyroUI.tipMode) {
     const tipR = Math.sqrt(lsTip.x * lsTip.x + lsTip.y * lsTip.y);
     if (tipR > 0.005) gyroDrawCircle3D(gyroV3(0, 0, lsTip.z), tipR, gyroV3(0, 0, 1), cam, pal.tipRing, 1.35, [5, 5], 72);

@@ -12,6 +12,7 @@ Added the Gyroscope Lab as a first-class Science & Math Adventure lab.
 - Short gyroscope check awards up to 3 stars and feeds Score / Streak; old `sciMathAdventureV2` saves keep Chain Reaction stars
 - Light and Dark canvas colours, touch-safe orbit dragging, and the animation loop stops when leaving the lab
 - Follow-up polish: Spin again restores the pre-tip tilt, `f_c` and `L_s` arrows stay on canvas, quiz Next stays hidden until an answer, and Parent Report lists Gyroscope Lab stars
+- Visual tweaks: larger default `f_c` arrow, `L_s` tip stays inside the canvas through a full turn, and Learning Level buttons wrap on narrow phones
 - Version label is V2.7.0 · single-file build `Science_Math_Adventure_V2.7.0.html`
 
 ## 2.6.6 (release)
