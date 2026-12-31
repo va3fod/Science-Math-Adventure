@@ -1,4 +1,4 @@
-# Science & Math Adventure — by Val, VA3FOD
+# Science & Math Adventure — by Val
 
 Science & Math Adventure is an interactive science and math learning game for kids (ages 6–12). This is a single-file web app you can open in any browser, on your phone, tablet, or computer, including offline.
 
@@ -194,7 +194,7 @@ Gyroscope Lab:
 
 ## Credit
 
-Made by Val, VA3FOD.
+Made by Val.
 
 ## Source and rights
 
