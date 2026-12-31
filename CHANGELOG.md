@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1 (release) — 31 Dec 2026
+
+- Removed callsign from credits (privacy).
+- Version label is V2.7.1 · single-file build `Science_Math_Adventure_V2.7.1.html`
+
 ## 2.7.0 (release)
 
 Added the Gyroscope Lab as a first-class Science & Math Adventure lab.

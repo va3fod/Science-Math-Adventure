@@ -6,7 +6,7 @@ Science & Math Adventure is an interactive science and math learning game for ki
 
 More apps by Val: [Val apps hub](https://va3fod.github.io/)
 
-**Current release: V2.7.0.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, **Chemistry**, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.7.0** adds the **Gyroscope Lab**. **V2.6.6** adds Chemistry with different Young/Big topic lineups. **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
+**Current release: V2.7.1.** Ages **6–12** with two adventures (Young Explorer 6–8 / Big Explorer 9–12), adventure tiles above the section menu, **Chemistry**, Decimals & Percent, Electricity, parent Progress report, and a phone-friendly welcome (scrolls home after onboarding). **V2.7.0** adds the **Gyroscope Lab**. **V2.6.6** adds Chemistry with different Young/Big topic lineups. **V2.6.5** removes the sticky bottom age/score bar so the victory cat stays fully visible. **V2.5.1** moved geometry topics into Geometry; **V2.5.0** added no-repeat questions, Easy / Intermediate / Advanced levels, and Geometry diagrams.
 
 ## What's new in V2.7
 
@@ -136,7 +136,7 @@ That clears answered questions, sets every quiz section back to Easy, and clears
 - Open it in your browser on a phone, tablet, or computer: [https://va3fod.github.io/Science-Math-Adventure/](https://va3fod.github.io/Science-Math-Adventure/)
 - Or download [`index.html`](./index.html) and open it locally — no install, and it works offline once downloaded.
 
-The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.7.0, as `Science_Math_Adventure_V2.7.0.html`).
+The newest build is always attached to the [latest release](https://github.com/va3fod/Science-Math-Adventure/releases/latest) (currently v2.7.1, as `Science_Math_Adventure_V2.7.1.html`).
 
 ## Tests
 

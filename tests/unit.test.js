@@ -14,7 +14,7 @@ async function load() {
   await page.waitForFunction(() => window.SMA && SMA.APP_VERSION);
 }
 
-describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
+describe('Science & Math Adventure V2.7.1', { concurrency: 1 }, () => {
   before(async () => {
     browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
     page = await browser.newPage();
@@ -25,18 +25,18 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
   });
   after(async () => { if (browser) await browser.close(); });
 
-  test('version label is 2.7.0', async () => {
+  test('version label is 2.7.1', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Science &amp; Math Adventure! V2\.7\.0/);
-    assert.match(html, /V2\.7\.0 · Ages 6–12/);
+    assert.match(html, /<title>Science &amp; Math Adventure! V2\.7\.1/);
+    assert.match(html, /V2\.7\.1 · Ages 6–12/);
     assert.doesNotMatch(html, /APP_VERSION = '2\.6\.6'/);
     const version = await page.evaluate(() => SMA.APP_VERSION);
-    assert.equal(version, '2.7.0');
+    assert.equal(version, '2.7.1');
   });
 
   test('credits and the Interac line stay, with no home address', async () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    assert.equal((html.match(/Made by Val, VA3FOD/g) || []).length >= 1, true);
+    assert.equal((html.match(/Made by Val/g) || []).length >= 1, true);
     assert.match(html, /If you enjoy it, you can send a tip by Interac e-Transfer to aschiuta@gmail.com/);
     assert.doesNotMatch(html, /\b\d{1,5}\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Boulevard|Blvd)\b/);
   });
@@ -753,7 +753,7 @@ describe('Science & Math Adventure V2.7.0', { concurrency: 1 }, () => {
       bad: SMA.normalizeAgeBand('teen'),
       title: document.title
     }));
-    assert.equal(got.version, '2.7.0');
+    assert.equal(got.version, '2.7.1');
     assert.equal(got.schema, 5);
     assert.equal(got.bands.younger.ages, '6–8');
     assert.equal(got.bands.older.ages, '9–12');
